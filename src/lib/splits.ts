@@ -72,7 +72,14 @@ export function moveFinding(
     edited: true,
     title: autoTitle(p.route, p.finding_ids.map((id) => byId.get(id)!).filter(Boolean)),
   })
-  let next = plans.map((p) => (p.finding_ids.includes(findingId) ? retitle({ ...p, finding_ids: p.finding_ids.filter((id) => id !== findingId) }) : p))
+  let next = plans.map((p) =>
+    p.finding_ids.includes(findingId)
+      ? retitle({
+          ...p,
+          finding_ids: p.finding_ids.filter((id) => id !== findingId),
+        })
+      : p,
+  )
   if (toIndex != null && next[toIndex]) {
     next = next.map((p, i) => (i === toIndex ? retitle({ ...p, finding_ids: [...p.finding_ids, findingId] }) : p))
   } else {
@@ -105,4 +112,34 @@ export function setArchived(plans: PackagePlan[], index: number, archived: boole
 /** Hand a whole work order to another crew, the contractor, a bid contract or the town. */
 export function setRoute(plans: PackagePlan[], index: number, route: RouteKind, assignee: string | null): PackagePlan[] {
   return plans.map((p, i) => (i === index ? { ...p, route, assignee, edited: true } : p))
+}
+
+/** A new work order holding these deficiencies, taken out of the work orders they were in. */
+export function newWorkOrder(data: RoutingData, report: Report, plans: PackagePlan[], ids: string[], route: RouteKind, assignee: string | null): PackagePlan[] {
+  const byId = new Map(report.findings.map((f) => [f.id, f]))
+  const take = new Set(ids)
+  const retitle = (p: PackagePlan): PackagePlan => ({
+    ...p,
+    edited: true,
+    title: autoTitle(p.route, p.finding_ids.map((id) => byId.get(id)!).filter(Boolean)),
+  })
+  const rest = plans.map((p) =>
+    p.finding_ids.some((id) => take.has(id))
+      ? retitle({
+          ...p,
+          finding_ids: p.finding_ids.filter((id) => !take.has(id)),
+        })
+      : p,
+  )
+  const created = retitle({
+    title: '',
+    finding_ids: ids,
+    route,
+    assignee: assignee !== undefined ? assignee : defaultAssignee(data, report, route),
+    why_together: '',
+    why_separate: '',
+    reasons: [],
+    interim_action: null,
+  })
+  return [...rest.filter((p) => p.finding_ids.length > 0), created]
 }

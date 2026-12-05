@@ -1,11 +1,11 @@
 // "View as" menu on the profile block at the bottom of the sidebar. For the demo: one click switches
-// between the three people who use Déjà Due, the District Maintenance Engineer, a town's highway
+// between the people who use Déjà Due, the District Bridge Inspection Engineer, the District Maintenance Engineer, a town's highway
 // superintendent and a crew or contractor lead, so you can show a work order going from one to the next.
 
 import { useEffect, useRef, useState } from 'react'
 import '../viewswitch.css'
 
-export type ViewAs = { kind: 'dme' } | { kind: 'town'; town: string } | { kind: 'crew'; crew: string }
+export type ViewAs = { kind: 'dbie' } | { kind: 'dme' } | { kind: 'town'; town: string } | { kind: 'crew'; crew: string }
 
 export interface ViewChoice {
   view: ViewAs
@@ -20,7 +20,7 @@ const same = (a: ViewAs, b: ViewAs) =>
 /** Keep the address bar in step, so a refresh or a shared link opens the same view. */
 export function viewUrl(v: ViewAs) {
   const url = new URL(window.location.href)
-  url.search = v.kind === 'dme' ? '' : v.kind === 'town' ? `?view=town&town=${encodeURIComponent(v.town)}` : `?view=crew&crew=${encodeURIComponent(v.crew)}`
+  url.search = v.kind === 'dme' ? '' : v.kind === 'dbie' ? '?view=dbie' : v.kind === 'town' ? `?view=town&town=${encodeURIComponent(v.town)}` : `?view=crew&crew=${encodeURIComponent(v.crew)}`
   window.history.replaceState(null, '', url)
 }
 

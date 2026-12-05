@@ -107,6 +107,13 @@ export const ownerLabel = (owner: string) =>
 
 export const isMunicipal = (owner: string) => /Town|City|Municipal/.test(owner)
 
+/** A report's reference: the bridge and the inspection date, e.g. A-13-023-20250331. */
+export const reportRef = (f: Pick<Finding, 'bridge' | 'report'>) => `${f.bridge.bdept}-${f.report.date.replace(/-/g, '')}`
+
+/** A deficiency's reference: its report and its item number there, e.g. A-13-023-20250331-3. It stays the same when
+ * the deficiency moves to another work order, so a crew, the DME and the next inspection can all point to it. */
+export const findingRef = (f: Pick<Finding, 'bridge' | 'report' | 'n'>) => `${reportRef(f)}-${f.n}`
+
 export function formatDate(iso: string) {
   return new Date(`${iso}T12:00:00`).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })
 }
@@ -118,5 +125,8 @@ export function formatSpan(days: number) {
   return `${(d / 365.25).toFixed(1)} years`
 }
 
+/** Object URLs of reports the DBIE uploaded in this browser (lib/intake.ts), by report file. */
+export const uploadedPdfs = new Map<string, string>()
+
 export const reportUrl = (f: { report: { file: string; page: number } }) =>
-  `/reports/${encodeURIComponent(f.report.file)}#page=${f.report.page}`
+  `${uploadedPdfs.get(f.report.file) ?? `/reports/${encodeURIComponent(f.report.file)}`}#page=${f.report.page}`

@@ -2148,3 +2148,606 @@ select.stack-crew {
   font-size: 11px;
   font-weight: 500;
 }
+
+/* Deficiency reference on a board card: report + item number, e.g. A-13-023-20250331-3. */
+.dcard-text .d-ref {
+  display: block;
+  margin-bottom: 1px;
+  color: var(--fg-subtle);
+  font: 500 10.5px var(--font-mono);
+  letter-spacing: -0.01em;
+}
+
+/* ------------------------------------------------------------------ */
+/* DME report review after release: each work order as the crew works it */
+/* ------------------------------------------------------------------ */
+
+.tracking {
+  margin: 4px 24px 16px;
+}
+
+.tracking h3 {
+  margin: 0 0 10px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.tracking h3 .muted {
+  color: var(--fg-muted);
+  font-weight: 400;
+}
+
+.track-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.track {
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.track-started {
+  border-left-color: var(--fg);
+}
+
+.track-done {
+  border-left-color: var(--green-fg);
+}
+
+.track-head {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.track-head code {
+  flex: none;
+  font: 600 12px var(--font-mono);
+}
+
+.track-head strong {
+  flex: 1;
+  min-width: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.track-head .state {
+  margin-top: 0;
+}
+
+.track-meta {
+  margin: 4px 0 8px;
+  color: var(--fg-muted);
+  font-size: 12.5px;
+}
+
+.track-meta .late {
+  color: var(--red-fg);
+}
+
+.track-bar {
+  height: 5px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--border);
+}
+
+.track-bar span {
+  display: block;
+  height: 100%;
+  background: var(--green-fg);
+  transition: width 0.3s;
+}
+
+.track-items {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.track-items li {
+  display: grid;
+  grid-template-columns: 14px auto minmax(0, 1fr);
+  gap: 8px;
+  align-items: baseline;
+  font-size: 12.5px;
+}
+
+.track-items .tick {
+  color: var(--fg-subtle);
+}
+
+.track-items li.fixed .tick {
+  color: var(--green-fg);
+  font-weight: 700;
+}
+
+.track-items li.fixed span:last-child {
+  color: var(--fg-muted);
+}
+
+.track-items code {
+  color: var(--fg-subtle);
+  font: 500 11px var(--font-mono);
+}
+
+.track-items li span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.track-note {
+  margin: 8px 0 0;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  font-size: 12.5px;
+}
+
+.track-photos {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.track-photos img {
+  width: 72px;
+  height: 54px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+}
+
+.track-foot {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.track-foot small {
+  color: var(--fg-subtle);
+  font-size: 11.5px;
+}
+
+.track-foot .undo {
+  color: var(--fg-muted);
+  font-size: 12px;
+}
+
+.track-foot .undo:hover {
+  color: var(--red-fg);
+}
+
+.show-board {
+  margin: 0 24px 12px;
+  font-size: 12.5px;
+}
+
+/* ---------------------------------------------------------------------------
+   Review panel polish: one proposal card, a board toolbar, an Archived column.
+   --------------------------------------------------------------------------- */
+
+/* Bridge number on its own line above the name. */
+.folder-title {
+  white-space: normal;
+}
+
+.folder-title strong {
+  display: block;
+  margin: 0 0 1px;
+  color: var(--fg-muted);
+  font: 600 12px var(--font-mono);
+}
+
+.folder-title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-height: 1.35;
+}
+
+.review-head .mono {
+  display: block;
+  margin: 0 0 2px;
+  color: var(--fg-muted);
+  font: 600 13px var(--font-mono);
+  letter-spacing: 0.02em;
+}
+
+.review-head h2 {
+  font-size: 21px;
+  line-height: 1.25;
+}
+
+.proposal {
+  margin: 16px 0 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.proposal-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.proposal-kicker {
+  margin: 0 !important;
+  color: var(--fg-subtle);
+  font-size: 12px !important;
+}
+
+.proposal-title h3 {
+  margin: 2px 0 0;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.proposal-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.btn-quiet {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  height: 30px;
+  padding: 0 11px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--fg);
+  font-size: 13px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.btn-quiet:hover {
+  border-color: var(--fg);
+}
+
+.btn-quiet:disabled {
+  color: var(--fg-muted);
+  cursor: progress;
+}
+
+.btn-quiet .spin {
+  display: grid;
+  animation: spin 1s linear infinite;
+}
+
+.proposal-check {
+  margin: 12px 0 0 !important;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 13px !important;
+  line-height: 1.45;
+}
+
+.proposal-check.ok {
+  background: var(--green-tint);
+  color: var(--fg);
+}
+
+.proposal-check.ok strong {
+  color: var(--green-fg);
+}
+
+.proposal-check.bad {
+  border: 1px solid var(--red-border);
+  background: var(--red-tint);
+}
+
+.proposal-check.bad strong {
+  color: var(--red-fg);
+}
+
+.proposal-check ul {
+  margin: 4px 0 0;
+  padding-left: 18px;
+}
+
+.proposal-merges {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 12px 0 0;
+  padding: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  list-style: none;
+}
+
+.proposal-merges li {
+  padding-left: 12px;
+  border-left: 2px solid var(--border-strong);
+}
+
+.proposal-merges .linkish {
+  color: var(--fg);
+  font-weight: 600;
+  text-align: left;
+}
+
+.proposal-note {
+  margin: 12px 0 0 !important;
+  color: var(--fg-muted);
+  font-size: 13px !important;
+}
+
+.proposal-more {
+  margin-top: 10px;
+  font-size: 13px;
+}
+
+.proposal-more summary {
+  color: var(--fg-muted);
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.proposal-more p {
+  margin: 8px 0 0 !important;
+  font-size: 13px !important;
+}
+
+.proposal-more .checks {
+  margin-top: 8px;
+}
+
+/* Board toolbar: colour key on the left, the one action on the right. */
+.board-toolbar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 24px 10px;
+}
+
+.board-toolbar .urgency-legend {
+  margin: 0 !important;
+}
+
+.btn-new {
+  flex: none;
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid var(--fg);
+  border-radius: var(--radius-sm);
+  background: var(--fg);
+  color: var(--on-fg);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.btn-new.on,
+.btn-new:hover {
+  opacity: 0.88;
+}
+
+.new-wo {
+  margin: 0 24px 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+}
+
+.new-wo-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+}
+
+.new-wo-row label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.new-wo-row select {
+  height: 30px;
+  padding: 0 6px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  font: 500 13px var(--font-mono);
+}
+
+.new-wo-list {
+  max-height: 220px;
+  margin: 10px 0 0;
+  padding: 0;
+  overflow-y: auto;
+  border-top: 1px solid var(--border);
+  list-style: none;
+}
+
+.new-wo-list li {
+  border-bottom: 1px solid var(--border);
+}
+
+.new-wo-list label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 7px 2px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.new-wo-list li.blocked label {
+  color: var(--fg-subtle);
+  cursor: not-allowed;
+}
+
+.new-wo-desc {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.d-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--border-strong);
+}
+
+.d-dot.d-Immediate {
+  background: var(--red);
+}
+
+.d-dot.d-ASAP {
+  background: var(--orange-fg);
+}
+
+.d-dot.d-Prioritize {
+  background: #eaaa08;
+}
+
+.new-wo-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 10px;
+}
+
+/* Deficiency number and déjà due on one small line above the text. */
+.board-wrap .d-meta {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  margin-bottom: 2px;
+}
+
+.board-wrap .d-meta .deja-tag,
+.board-wrap .dcard-text .d-meta .deja-tag {
+  display: inline-block;
+  margin: 0;
+}
+
+.d-ref {
+  color: var(--fg-subtle);
+  font: 600 11px var(--font-mono);
+  cursor: help;
+}
+
+.tag-warn {
+  background: var(--amber-tint);
+  color: var(--amber-fg);
+}
+
+/* Archived column, always last. */
+.archive-col {
+  border-style: dashed;
+  background: transparent;
+}
+
+.archive-col > header h3 span:first-child {
+  color: var(--fg-muted);
+}
+
+.board-wrap .stack.archived {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  padding: 10px;
+  border-style: solid;
+  background: var(--surface);
+  opacity: 0.8;
+}
+
+.board-wrap .stack.archived .stack-title {
+  color: var(--fg-muted);
+  text-decoration: line-through;
+}
+
+.archived-meta {
+  margin: 0 !important;
+  color: var(--fg-subtle);
+  font-size: 11.5px !important;
+}
+
+.stack-restore {
+  align-self: flex-start;
+  height: 26px;
+  margin-top: 4px;
+  padding: 0 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.stack-restore:hover {
+  border-color: var(--fg);
+}
+
+/* Cards: a touch more air, softer deficiency rows. */
+.board-wrap .stack {
+  gap: 10px;
+  padding: 12px;
+  border-radius: 10px;
+}
+
+.board-wrap .stack-title {
+  font-size: 13.5px;
+}
+
+.board-wrap .dcard {
+  padding: 6px 8px 6px 9px;
+  border-radius: 6px;
+}
+
+.board-wrap .split-col {
+  border-radius: 12px;
+}
+
+.proposal .proposal-title h3 {
+  color: var(--fg);
+  font-family: var(--font-sans, inherit);
+  text-transform: none;
+}
+
+.board-wrap .split-col.empty .new-zone {
+  min-height: 30px;
+  font-size: 11px;
+}
+
+.proposal-check.ok strong {
+  font-weight: 500;
+}

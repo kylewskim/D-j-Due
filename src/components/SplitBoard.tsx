@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import { type Approval } from '../lib/approvals'
 import { moveWarning } from '../lib/assignments'
-import { crewsForReport, daysLate, isApproved, type Review, toPlan } from '../lib/packaging'
-import { formatDate, formatSpan, isMunicipal } from '../lib/punchlist'
+import { crewsForReport, daysLate, isApproved, isUrgentFinding, type Review, toPlan } from '../lib/packaging'
+import { findingRef, formatDate, formatSpan, isMunicipal } from '../lib/punchlist'
 import { addDays, type Crew, DAY, maxDate, type RouteKind, type RoutingData } from '../lib/routing'
-import { moveFinding, saveSplit, setArchived, setRoute } from '../lib/splits'
+import { moveFinding, newWorkOrder, saveSplit, setArchived, setRoute } from '../lib/splits'
 import { Icon } from './Icon'
 
 // A report's work orders as a board with one column per party that can take a work order: the
@@ -62,7 +62,11 @@ const formatCompact = (iso: string) => {
   return `${d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} ’${String(d.getFullYear()).slice(2)}`
 }
 
-const formatShort = (iso: string) => new Date(`${iso}T12:00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+const formatShort = (iso: string) =>
+  new Date(`${iso}T12:00:00`).toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+  })
 
 /** A short label for a cited source: "finding:B-16-061-4RM-20240320-03" → "Item 03", "rule:crew-limits" → "Rule: crew limits". */
 const citeLabel = (src: string) => {
@@ -91,11 +95,17 @@ export function SplitBoard({
 }) {
   const { report, packages } = review
   const plans = packages.map(toPlan)
-  const [message, setMessage] = useState<{ tone: 'bad' | 'warn' | 'ok'; text: string } | null>(null)
+  const [message, setMessage] = useState<{
+    tone: 'bad' | 'warn' | 'ok'
+    text: string
+  } | null>(null)
   const [over, setOver] = useState<string | null>(null)
   /** A deficiency is being dragged: only then show where a new work order can start. */
   const [dragging, setDragging] = useState(false)
   const [open, setOpen] = useState<Set<string>>(new Set())
+  const [creating, setCreating] = useState(false)
+  const [pickCol, setPickCol] = useState('')
+  const [picked, setPicked] = useState<Set<string>>(new Set())
   const toggle = (key: string) =>
     setOpen((s) => {
       const n = new Set(s)
@@ -108,9 +118,10 @@ export function SplitBoard({
   const crews = crewsForReport(routing, report)
   const crewIds = crews.filter((c) => c.kind === 'district_crew').map((c) => c.crew)
   const locked = (i: number) => isApproved(packages[i], approvals)
+  const mixed = (fs: { urgency: string; severity: string }[]) =>
+    fs.some((f) => isUrgentFinding(f as never)) && fs.some((f) => !isUrgentFinding(f as never) && f.urgency !== 'ASAP')
   const daysPast = (due: string) => Math.round((Date.parse(asOf) - Date.parse(due)) / DAY)
-  const hoursFor = (crew: string) =>
-    packages.filter((p) => !p.archived && p.assignee === crew).reduce((h, p) => h + (p.estHours ?? 0), 0)
+  const hoursFor = (crew: string) => packages.filter((p) => !p.archived && p.assignee === crew).reduce((h, p) => h + (p.estHours ?? 0), 0)
 
   const columns: Column[] = [
     ...crews
@@ -144,13 +155,23 @@ export function SplitBoard({
       hint: 'Advertised for bids, like the bid tabulations: months before work starts.',
     },
     ...(ownerIsTown
-      ? [{ key: 'town', route: 'municipality' as const, assignee: null, label: report.bridge.town, sub: 'Town owns the bridge', hint: 'The town repairs it.' }]
+      ? [
+          {
+            key: 'town',
+            route: 'municipality' as const,
+            assignee: null,
+            label: report.bridge.town,
+            sub: 'Town owns the bridge',
+            hint: 'The town repairs it.',
+          },
+        ]
       : []),
   ]
 
+  const archivedOnes = packages.map((p, i) => ({ p, i })).filter(({ p }) => p.archived)
+
   const inColumn = (col: Column, route: RouteKind, assignee: string | null) =>
-    route === col.route &&
-    (col.route !== 'district_crew' || assignee === col.assignee || (!crewIds.includes(assignee ?? '') && col.assignee === crewIds[0]))
+    route === col.route && (col.route !== 'district_crew' || assignee === col.assignee || (!crewIds.includes(assignee ?? '') && col.assignee === crewIds[0]))
 
   function canTake(route: RouteKind, findingId: string): string | null {
     const f = byId.get(findingId)
@@ -165,19 +186,59 @@ export function SplitBoard({
     const from = packages.findIndex((p) => p.finding_ids.includes(findingId))
     if (from === toIndex) return
     if ((from >= 0 && locked(from)) || (toIndex != null && locked(toIndex)))
-      return setMessage({ tone: 'bad', text: 'This report is already released. Undo the release to change it.' })
+      return setMessage({
+        tone: 'bad',
+        text: 'This report is already released. Undo the release to change it.',
+      })
     const blocked = canTake(col.route, findingId)
     if (blocked) return setMessage({ tone: 'bad', text: blocked })
     const f = byId.get(findingId)!
     saveSplit(report.file, moveFinding(routing, report, plans, findingId, col.route, toIndex, col.assignee))
     const warn = moveWarning([f], { route: col.route, assignee: col.assignee })
-    setMessage(warn ? { tone: 'warn', text: warn } : { tone: 'ok', text: `Moved “${f.description}”. Dates and checks updated.` })
+    setMessage(
+      warn
+        ? { tone: 'warn', text: warn }
+        : {
+            tone: 'ok',
+            text: `Moved “${f.description}”. Dates and checks updated.`,
+          },
+    )
+  }
+
+  function archive(i: number) {
+    if (locked(i))
+      return setMessage({
+        tone: 'bad',
+        text: 'This report is already released. Undo the release to change it.',
+      })
+    saveSplit(report.file, setArchived(plans, i, true))
+    setMessage({
+      tone: 'ok',
+      text: `“${packages[i].title}” archived. It won’t be sent; Restore brings it back.`,
+    })
+  }
+
+  function create() {
+    const col = columns.find((c) => c.key === pickCol) ?? columns[0]
+    const ids = [...picked].filter((id) => !canTake(col.route, id))
+    if (!ids.length) return
+    saveSplit(report.file, newWorkOrder(routing, report, plans, ids, col.route, col.assignee))
+    setMessage({
+      tone: 'ok',
+      text: `New work order for ${col.label} with ${ids.length} ${ids.length === 1 ? 'deficiency' : 'deficiencies'}.`,
+    })
+    setCreating(false)
+    setPicked(new Set())
   }
 
   function reassign(i: number, col: Column) {
     const p = packages[i]
     if (inColumn(col, p.route, p.assignee)) return
-    if (locked(i)) return setMessage({ tone: 'bad', text: 'This report is already released. Undo the release to change it.' })
+    if (locked(i))
+      return setMessage({
+        tone: 'bad',
+        text: 'This report is already released. Undo the release to change it.',
+      })
     const blocked = p.finding_ids.map((id) => canTake(col.route, id)).find(Boolean)
     if (blocked)
       return setMessage({
@@ -185,11 +246,17 @@ export function SplitBoard({
         text: p.finding_ids.length > 1 ? `${blocked} Drag the deficiencies a crew can do one at a time instead.` : blocked,
       })
     saveSplit(report.file, setRoute(plans, i, col.route, col.assignee))
-    const warn = moveWarning(p.findings, { route: col.route, assignee: col.assignee })
+    const warn = moveWarning(p.findings, {
+      route: col.route,
+      assignee: col.assignee,
+    })
     setMessage(
       warn
         ? { tone: 'warn', text: warn }
-        : { tone: 'ok', text: `“${p.title}” now goes to ${col.label}. Dates and checks updated.` },
+        : {
+            tone: 'ok',
+            text: `“${p.title}” now goes to ${col.label}. Dates and checks updated.`,
+          },
     )
   }
 
@@ -229,6 +296,7 @@ export function SplitBoard({
     },
   })
 
+  const movable = packages.flatMap((p, i) => (p.archived || locked(i) ? [] : p.findings))
   const colOf = (route: RouteKind, assignee: string | null) => columns.find((c) => inColumn(c, route, assignee))
   const targets = [
     ...packages
@@ -240,7 +308,12 @@ export function SplitBoard({
         col: colOf(p.route, p.assignee)!,
         index: i as number | null,
       })),
-    ...columns.map((c) => ({ value: `new:${c.key}`, label: `New work order for ${c.label}`, col: c, index: null as number | null })),
+    ...columns.map((c) => ({
+      value: `new:${c.key}`,
+      label: `New work order for ${c.label}`,
+      col: c,
+      index: null as number | null,
+    })),
   ]
 
   return (
@@ -252,18 +325,84 @@ export function SplitBoard({
       onDragEnd={() => setDragging(false)}
       onDropCapture={() => setDragging(false)}
     >
-      <p className="urgency-legend" aria-label="Colour key">
-        <span className="legend-title">Left edge = urgency</span>
-        {(['Immediate', 'ASAP', 'Prioritize', 'Schedule'] as const).map((u) => (
-          <span key={u} className="legend-item">
-            <span className={`legend-swatch d-${u}`} aria-hidden />
-            {u}
+      <div className="board-toolbar">
+        <p className="urgency-legend" aria-label="Colour key">
+          <span className="legend-title">Left edge = urgency</span>
+          {(['Immediate', 'ASAP', 'Prioritize', 'Schedule'] as const).map((u) => (
+            <span key={u} className="legend-item">
+              <span className={`legend-swatch d-${u}`} aria-hidden />
+              {u}
+            </span>
+          ))}
+          <span className="legend-item">
+            <span className="deja-tag">Déjà due</span> written up before, never fixed
           </span>
-        ))}
-        <span className="legend-item">
-          <span className="deja-tag">Déjà due</span> written up before, never fixed
-        </span>
-      </p>
+        </p>
+        {movable.length > 0 && (
+          <button className={`btn-new${creating ? ' on' : ''}`} onClick={() => (setCreating((v) => !v), setPickCol((k) => k || columns[0].key))}>
+            + New work order
+          </button>
+        )}
+      </div>
+      {creating && (
+        <div className="new-wo">
+          <div className="new-wo-row">
+            <label>
+              <span>Who does it</span>
+              <select value={pickCol} onChange={(e) => setPickCol(e.target.value)}>
+                {columns.map((c) => (
+                  <option key={c.key} value={c.key}>
+                    {c.label}
+                    {c.cap ? ` · ${c.cap.label.toLowerCase()}` : ''}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <span className="muted small">Pick the deficiencies to take out of their work orders.</span>
+          </div>
+          <ul className="new-wo-list">
+            {movable.map((f) => {
+              const col = columns.find((c) => c.key === pickCol) ?? columns[0]
+              const why = canTake(col.route, f.id)
+              return (
+                <li key={f.id} className={why ? 'blocked' : ''} title={why ?? undefined}>
+                  <label>
+                    <input
+                      type="checkbox"
+                      disabled={!!why}
+                      checked={picked.has(f.id) && !why}
+                      onChange={(e) =>
+                        setPicked((s) => {
+                          const n = new Set(s)
+                          if (e.target.checked) n.add(f.id)
+                          else n.delete(f.id)
+                          return n
+                        })
+                      }
+                    />
+                    <span className={`d-dot d-${f.urgency}`} aria-hidden />
+                    <span className="d-ref">#{f.n}</span>
+                    <span className="new-wo-desc">{f.description}</span>
+                    {why && <span className="muted small"> · not for {col.label}</span>}
+                  </label>
+                </li>
+              )
+            })}
+          </ul>
+          <div className="new-wo-actions">
+            <button className="ghost" onClick={() => (setCreating(false), setPicked(new Set()))}>
+              Cancel
+            </button>
+            <button
+              className="primary"
+              disabled={![...picked].some((id) => !canTake((columns.find((c) => c.key === pickCol) ?? columns[0]).route, id))}
+              onClick={create}
+            >
+              Create work order
+            </button>
+          </div>
+        </div>
+      )}
       {message && (
         <p className={`board-msg ${message.tone}`} role="status">
           {message.text}
@@ -276,19 +415,16 @@ export function SplitBoard({
         className="split-board"
         style={{
           gridTemplateColumns: columns
-            .map((c) => (packages.some((p) => !p.archived && inColumn(c, p.route, p.assignee)) ? 'minmax(170px, 1fr)' : 'minmax(92px, 0.45fr)'))
+            .map((c): string => (packages.some((p) => !p.archived && inColumn(c, p.route, p.assignee)) ? 'minmax(150px, 1fr)' : 'minmax(78px, 0.4fr)'))
+            .concat(archivedOnes.length ? 'minmax(140px, 0.8fr)' : 'minmax(78px, 0.4fr)')
             .join(' '),
         }}
       >
         {columns.map((col) => {
-          const stacks = packages.map((p, i) => ({ p, i })).filter(({ p }) => inColumn(col, p.route, p.assignee))
-          const live = stacks.filter(({ p }) => !p.archived)
+          const stacks = packages.map((p, i) => ({ p, i })).filter(({ p }) => !p.archived && inColumn(col, p.route, p.assignee))
+          const live = stacks
           return (
-            <section
-              key={col.key}
-              className={`split-col${live.length ? '' : ' empty'}${over === `col-${col.key}` ? ' over' : ''}`}
-              {...colDrop(col)}
-            >
+            <section key={col.key} className={`split-col${live.length ? '' : ' empty'}${over === `col-${col.key}` ? ' over' : ''}`} {...colDrop(col)}>
               <header title={col.hint}>
                 <h3>
                   <span className={col.assignee ? 'mono' : ''}>{col.label}</span>
@@ -297,9 +433,7 @@ export function SplitBoard({
                 {col.cap ? (
                   <p className={`cap cap-${col.cap.level}`} title={col.cap.tip}>
                     <b>{col.cap.label}</b>
-                    <span className="cap-from">
-                      from {formatShort(col.cap.from)}
-                    </span>
+                    <span className="cap-from">from {formatShort(col.cap.from)}</span>
                   </p>
                 ) : (
                   <p>{col.sub}</p>
@@ -313,19 +447,6 @@ export function SplitBoard({
                 const zone = `wo-${i}`
                 const isOpen = open.has(p.key)
 
-                if (p.archived)
-                  return (
-                    <article key={p.key} id={`pkg-${p.key}`} className="stack archived">
-                      <Icon name="archive" size={13} />
-                      <span className="stack-archived-title" title={`Archived: ${p.title}`}>
-                        {p.title}
-                      </span>
-                      <button className="linkish" onClick={() => saveSplit(report.file, setArchived(plans, i, false))}>
-                        Restore
-                      </button>
-                    </article>
-                  )
-
                 return (
                   <article
                     key={p.key}
@@ -338,10 +459,15 @@ export function SplitBoard({
                     }}
                     {...(approved ? {} : dropProps(zone, col, i))}
                   >
-                    {(approved || p.urgent) && (
+                    {(approved || p.urgent || mixed(p.findings)) && (
                       <div className="stack-tags">
                         {approved && a && <span className="tag tag-ok">{a.workOrderId}</span>}
                         {p.urgent && !approved && <span className="tag tag-bad">Urgent</span>}
+                        {!approved && mixed(p.findings) && (
+                          <span className="tag tag-warn" title="Urgent work would wait for the routine work in this work order. Move the routine items out.">
+                            ⚠ Mixes urgent and routine
+                          </span>
+                        )}
                       </div>
                     )}
                     <p className="stack-title">{p.title}</p>
@@ -363,14 +489,19 @@ export function SplitBoard({
                             }}
                           >
                             <span className="dcard-text">
-                              {f.seen_before.length > 0 && (
-                                <span
-                                  className="deja-tag"
-                                  title={`Déjà due: also written up in ${f.seen_before.length} earlier report${f.seen_before.length > 1 ? 's' : ''} and never fixed`}
-                                >
-                                  Déjà due
+                              <span className="d-meta">
+                                <span className="d-ref" title={`Deficiency ${findingRef(f)}`}>
+                                  #{f.n}
                                 </span>
-                              )}
+                                {f.seen_before.length > 0 && (
+                                  <span
+                                    className="deja-tag"
+                                    title={`Déjà due: also written up in ${f.seen_before.length} earlier report${f.seen_before.length > 1 ? 's' : ''} and never fixed`}
+                                  >
+                                    Déjà due
+                                  </span>
+                                )}
+                              </span>
                               {f.description}
                               {daysPast(f.due) > 0 && <small className="d-late">{formatSpan(daysPast(f.due))} late</small>}
                             </span>
@@ -418,7 +549,7 @@ export function SplitBoard({
                       {!approved && (
                         <button
                           className="stack-icon"
-                          onClick={() => saveSplit(report.file, setArchived(plans, i, true))}
+                          onClick={() => archive(i)}
                           title="Archive: don’t send this work order. Its deficiencies stay open on the punch list."
                           aria-label="Archive work order"
                         >
@@ -431,8 +562,7 @@ export function SplitBoard({
                       <div className="stack-detail">
                         {p.start && (
                           <p>
-                            <b>{p.finish ? 'Work' : 'Start'}</b>{' '}
-                            {p.finish ? `${formatDate(p.start)} → ${formatDate(p.finish)}` : `from ${formatDate(p.start)}`}
+                            <b>{p.finish ? 'Work' : 'Start'}</b> {p.finish ? `${formatDate(p.start)} → ${formatDate(p.finish)}` : `from ${formatDate(p.start)}`}
                             {p.estHours != null && ` · ${p.estHours} h`}
                           </p>
                         )}
@@ -479,6 +609,45 @@ export function SplitBoard({
             </section>
           )
         })}
+
+        <section
+          className={`split-col archive-col${archivedOnes.length ? '' : ' empty'}${over === 'col-archive' ? ' over' : ''}`}
+          onDragOver={(e) => {
+            if (!e.dataTransfer.types.includes(DRAG_WO)) return
+            e.preventDefault()
+            setOver('col-archive')
+          }}
+          onDragLeave={(e) => {
+            if (!e.currentTarget.contains(e.relatedTarget as Node)) setOver((z) => (z === 'col-archive' ? null : z))
+          }}
+          onDrop={(e) => {
+            const i = e.dataTransfer.getData(DRAG_WO)
+            if (i === '') return
+            e.preventDefault()
+            setOver(null)
+            archive(Number(i))
+          }}
+        >
+          <header title="Work orders you set aside. They are not sent; their deficiencies stay open on the punch list.">
+            <h3>
+              <span>Archived</span>
+              {archivedOnes.length > 0 && <span className="n">{archivedOnes.length}</span>}
+            </h3>
+            <p>Not sent</p>
+          </header>
+          {archivedOnes.map(({ p, i }) => (
+            <article key={p.key} id={`pkg-${p.key}`} className="stack archived">
+              <p className="stack-title">{p.title}</p>
+              <p className="archived-meta">
+                {p.finding_ids.length} {p.finding_ids.length === 1 ? 'deficiency' : 'deficiencies'} · stays on the punch list
+              </p>
+              <button className="stack-restore" onClick={() => saveSplit(report.file, setArchived(plans, i, false))}>
+                Restore
+              </button>
+            </article>
+          ))}
+          {archivedOnes.length === 0 && <div className="new-zone">Drag a work order here to set it aside</div>}
+        </section>
       </div>
     </div>
   )

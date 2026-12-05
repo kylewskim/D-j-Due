@@ -10,6 +10,7 @@ import {
   ownerLabel,
   reportUrl,
   unhandled,
+  findingRef,
 } from '../lib/punchlist'
 import { RoutePanel } from './RoutePanel'
 
@@ -87,7 +88,7 @@ export function FindingDetail({
         </div>
         <h2>{f.description}</h2>
         <p className="muted">
-          {f.component} / {f.element} · {f.qty} {f.unit} · <code>{f.id}</code>
+          {f.component} / {f.element} · {f.qty} {f.unit} · <code>{findingRef(f)}</code>
         </p>
       </header>
 

@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "functions": {
+    "api/grok.ts": { "maxDuration": 300 }
+  },
+  "rewrites": [{ "source": "/api/grok/:path*", "destination": "/api/grok?path=:path*" }]
+}

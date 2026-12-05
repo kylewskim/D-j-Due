@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { AllFindings } from './components/AllFindings'
 import { CrewScreen } from './components/CrewScreen'
+import { IntakeScreen } from './components/IntakeScreen'
 import { DmeDecision, TownDecision } from './components/DecisionPanel'
 import { FindingDetail } from './components/FindingDetail'
 import { Icon, type IconName } from './components/Icon'
@@ -9,6 +10,7 @@ import { Splitter, useSplit } from './components/Splitter'
 import { type ViewAs, type ViewChoice, ViewSwitcher, viewUrl } from './components/ViewSwitcher'
 import { type ReportGroup, ReportList, ReportReview, WorkQueue } from './components/Reports'
 import { approve, resetApprovals, useApprovals } from './lib/approvals'
+import { isUploadedReport, restorePdfUrls, toFindings, useUploads } from './lib/intake'
 import { useSplits } from './lib/splits'
 import { type Finding, formatDate, isMunicipal, loadPunchList, type PunchListData } from './lib/punchlist'
 import {
@@ -72,6 +74,8 @@ export default function App() {
   /** Crew screen: ?view=crew&crew=D6-BRG1, or opened by the DME from the work queue. */
   const [crewView, setCrewView] = useState<string | null>(params.get('view') === 'crew' ? (params.get('crew') ?? 'D6-BRG1') : null)
   const [crewFromDme, setCrewFromDme] = useState(false)
+  /** Bridge inspection screen: ?view=dbie. The DBIE uploads and signs reports for the DME. */
+  const [dbieView, setDbieView] = useState(params.get('view') === 'dbie')
   const [tab, setTab] = useState<Tab>('inbox')
   /** Desktop: sidebar shrinks to icons. Small screens: sidebar is a drawer, closed by default. */
   const [navCollapsed, setNavCollapsed] = useState(() => window.innerWidth < 1200)
@@ -89,6 +93,8 @@ export default function App() {
   const approvals = useApprovals()
   /** The DME's own splits, made on a report's review board: they replace Grok's split everywhere. */
   const splits = useSplits()
+  /** Reports the DBIE uploaded in this browser; signed ones join the punch list. */
+  const uploads = useUploads()
 
   useEffect(() => {
     loadPunchList()
@@ -98,10 +104,17 @@ export default function App() {
       .then(setRouting)
       .catch((e: Error) => setError(e.message))
     loadPrepared().then(setPrepared)
+    restorePdfUrls()
   }, [])
 
   const asOf = data?.as_of ?? ''
-  const all = useMemo(() => data?.findings ?? [], [data])
+  const all = useMemo(() => {
+    const base = data?.findings ?? []
+    const signed = Object.values(uploads).flatMap((u) => toFindings(u, base))
+    // A re-signed report replaces the findings of the prepared one with the same id.
+    const ids = new Set(signed.map((f) => f.id))
+    return [...base.filter((f) => !ids.has(f.id)), ...signed]
+  }, [data, uploads])
   const scope = useMemo(() => ({ role, value: role === 'dme' ? district : town }), [role, district, town])
   const scoped = useMemo(() => all.filter((f) => inScope(f, scope)), [all, scope])
   const sections = useMemo(() => sectionsFor(role, scoped, approvals, asOf), [role, scoped, approvals, asOf])
@@ -143,7 +156,8 @@ export default function App() {
     if (!routing || role !== 'dme') return []
     void runs
     return groupReports(all)
-      .filter((r) => dmeReport(r, district))
+      // Reports signed in the DBIE screen go to the DME whoever owns the bridge (the demo's real reports are town bridges).
+      .filter((r) => dmeReport(r, district) || (isUploadedReport(r.file) && (district === 'all' || r.bridge.district === district)))
       .map((report) => {
         const proposed = runFor(routing, report, prepared)
         const own = splits[report.file]
@@ -310,12 +324,15 @@ export default function App() {
   const [split, setSplit] = useSplit(reportsView ? 'review' : 'list', splitDefault)
 
   // "View as" menu on the profile block: DME, a town, or a crew / contractor lead.
-  const currentView: ViewAs = crewView ? { kind: 'crew', crew: crewView } : role === 'dme' ? { kind: 'dme' } : { kind: 'town', town }
+  const currentView: ViewAs = dbieView ? { kind: 'dbie' } : crewView ? { kind: 'crew', crew: crewView } : role === 'dme' ? { kind: 'dme' } : { kind: 'town', town }
   const shownTowns = towns.slice(0, 6).some(([name]) => name === town) || role !== 'town' ? towns.slice(0, 6) : [...towns.slice(0, 5), ...towns.filter(([name]) => name === town)]
   const viewGroups: { title: string; choices: ViewChoice[] }[] = [
     {
       title: 'MassDOT',
-      choices: [{ view: { kind: 'dme' }, avatar: 'DME', title: 'District Maintenance Engineer', sub: DISTRICTS.find((d) => d.value === district)?.label ?? '' }],
+      choices: [
+        { view: { kind: 'dbie' }, avatar: 'DBIE', title: 'District Bridge Inspection Engineer', sub: 'Uploads and signs inspection reports' },
+        { view: { kind: 'dme' }, avatar: 'DME', title: 'District Maintenance Engineer', sub: DISTRICTS.find((d) => d.value === district)?.label ?? '' },
+      ],
     },
     {
       title: 'Town (bridge owner)',
@@ -339,6 +356,11 @@ export default function App() {
 
   function pickView(v: ViewAs) {
     viewUrl(v)
+    setDbieView(v.kind === 'dbie')
+    if (v.kind === 'dbie') {
+      setCrewView(null)
+      return
+    }
     if (v.kind === 'crew') {
       setCrewFromDme(false)
       setCrewView(v.crew)
@@ -350,6 +372,33 @@ export default function App() {
   }
 
   const crewInfo = crewView ? routing?.crews.find((c) => c.crew === crewView) : undefined
+
+  if (dbieView && data && routing)
+    return (
+      <IntakeScreen
+        routing={routing}
+        findings={data.findings}
+        profile={
+          <ViewSwitcher
+            current={currentView}
+            me={{ avatar: 'DBIE', title: 'Bridge Inspection Engineer', sub: 'MassDOT District Bridge Inspection' }}
+            groups={viewGroups}
+            onPick={pickView}
+          />
+        }
+        onOpenDme={(d, file) => {
+          viewUrl({ kind: 'dme' })
+          setDbieView(false)
+          setCrewView(null)
+          switchRole('dme')
+          setFromDistrict(false)
+          if (d) setDistrict(d)
+          setDetailOpen(true)
+          setReportFile(file)
+          setFocusKey(null)
+        }}
+      />
+    )
 
   if (crewView && data && routing)
     return (
@@ -604,6 +653,17 @@ export default function App() {
                       approver={`MassDOT District ${Number(review.report.bridge.district)} Maintenance Engineer`}
                       queue={`District ${Number(review.report.bridge.district)} work queue`}
                       onRerun={() => setRuns((n) => n + 1)}
+                      // Released: move to the work queue, where the same report now shows each work order's progress.
+                      onReleased={() => {
+                        setReportFile(review.report.file)
+                        setFocusKey(null)
+                        setTab('orders')
+                        requestAnimationFrame(() => document.querySelector('.detailpane')?.scrollTo({ top: 0 }))
+                      }}
+                      onOpenCrew={(c) => {
+                        setCrewFromDme(true)
+                        setCrewView(c)
+                      }}
                     />
                   ) : (
                     <p className="empty">{tab === 'orders' ? 'Select a work order to see its report.' : 'No reports to review.'}</p>

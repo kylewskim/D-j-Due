@@ -1,21 +1,138 @@
 import { useState } from 'react'
 import { type Approval, approvePackages, undoApproval } from '../lib/approvals'
 import { daysLate, grokPackages, isApproved, type Package, pendingOf, type Review, saveLiveRun } from '../lib/packaging'
-import { formatDate, formatSpan, reportUrl } from '../lib/punchlist'
+import { findingRef, formatDate, formatSpan, reportUrl } from '../lib/punchlist'
 import { type RoutingData } from '../lib/routing'
 import { Icon } from './Icon'
 import { SplitBoard } from './SplitBoard'
 import { clearSplit } from '../lib/splits'
-import { FIELD_LABEL, useFieldwork } from '../lib/fieldwork'
-
+import { type FieldRecord, FIELD_LABEL, useFieldwork } from '../lib/fieldwork'
 
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`
-const KIND: Record<string, string> = { routine: 'Routine inspection', special: 'Special inspection' }
-
+const KIND: Record<string, string> = {
+  routine: 'Routine inspection',
+  special: 'Special inspection',
+}
 
 function Due({ p, asOf }: { p: Package; asOf: string }) {
   const late = daysLate(p, asOf)
   return late > 0 ? <span className="due late">{formatSpan(late)} past due</span> : <span className="due">Due {formatDate(p.due)}</span>
+}
+
+const stamp = (iso: string) =>
+  new Date(iso).toLocaleString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit',
+  })
+
+/** Has the crew done anything on this work order yet? Undoing it then pulls work out from under them. */
+const touched = (rec?: FieldRecord) => !!rec && (rec.status !== 'todo' || Object.values(rec.fixed).some(Boolean) || rec.photos.length > 0)
+
+function confirmUndo(wos: { wo: string; assignee: string; rec?: FieldRecord }[]) {
+  const started = wos.filter((w) => touched(w.rec))
+  if (!started.length) return true
+  return window.confirm(
+    `${started.map((w) => `${w.assignee} has already started ${w.wo}`).join('. ')}.\n\nUndo anyway? The work order leaves their queue and its deficiencies go back to waiting for your approval.`,
+  )
+}
+
+/** After release: each work order as the crew works it, with its deficiency IDs, and an undo. */
+function Tracking({
+  released,
+  approvals,
+  asOf,
+  onOpenCrew,
+}: {
+  released: Package[]
+  approvals: Record<string, Approval>
+  asOf: string
+  onOpenCrew?: (crew: string) => void
+}) {
+  const field = useFieldwork()
+  const items = released.map((p) => {
+    const a = approvals[p.findings[0].id]
+    const rec = field[a.workOrderId]
+    const fixed = p.findings.filter((f) => rec?.fixed[f.id]).length
+    return { p, a, rec, fixed, st: rec?.status ?? 'todo' }
+  })
+  const done = items.filter((i) => i.st === 'done').length
+  const started = items.filter((i) => i.st === 'started').length
+
+  return (
+    <section className="tracking">
+      <h3>
+        Tracking {plural(items.length, 'work order')}
+        <span className="muted">
+          {' '}
+          · {done} done · {started} in progress · {items.length - done - started} not started
+        </span>
+      </h3>
+      <ol className="track-list">
+        {items.map(({ p, a, rec, fixed, st }) => {
+          const late = a.due ? Math.round((Date.parse(asOf) - Date.parse(a.due)) / 86_400_000) : 0
+          const crew = a.route === 'district_crew' || a.route === 'on_call_contractor'
+          return (
+            <li key={a.workOrderId} id={`pkg-${p.key}`} className={`track track-${st}`}>
+              <div className="track-head">
+                <code>{a.workOrderId}</code>
+                <strong>{a.title ?? p.title}</strong>
+                <span className={`state ${st === 'done' ? 'done' : st === 'started' ? 'pending' : 'none'}`}>{FIELD_LABEL[st]}</span>
+              </div>
+              <p className="track-meta">
+                {crew && onOpenCrew ? (
+                  <button className="linkish" onClick={() => onOpenCrew(a.assignee)} title={`Open ${a.assignee}'s screen`}>
+                    {a.assignee} ↗
+                  </button>
+                ) : (
+                  a.assignee
+                )}
+                {a.due && <> · due {formatDate(a.due)}</>}
+                {late > 0 && st !== 'done' && <span className="late"> · {formatSpan(late)} past due</span>}
+              </p>
+              <div className="track-bar" aria-label={`${fixed} of ${p.findings.length} fixed`}>
+                <span style={{ width: `${(100 * fixed) / p.findings.length}%` }} />
+              </div>
+              <ul className="track-items">
+                {p.findings.map((f) => (
+                  <li key={f.id} className={rec?.fixed[f.id] ? 'fixed' : ''}>
+                    <span className="tick" aria-label={rec?.fixed[f.id] ? 'Fixed' : 'Open'}>
+                      {rec?.fixed[f.id] ? '✓' : '○'}
+                    </span>
+                    <code>{findingRef(f)}</code>
+                    <span>{f.description}</span>
+                  </li>
+                ))}
+              </ul>
+              {rec?.note && <p className="track-note">“{rec.note}”</p>}
+              {rec && rec.photos.length > 0 && (
+                <div className="track-photos">
+                  {rec.photos.map((src, i) => (
+                    <img key={i} src={src} alt={`Crew photo ${i + 1} for ${a.workOrderId}`} />
+                  ))}
+                </div>
+              )}
+              <div className="track-foot">
+                <small>
+                  Released {stamp(a.approvedAt)}
+                  {rec?.startedAt && <> · started {stamp(rec.startedAt)}</>}
+                  {rec?.doneAt && <> · finished {stamp(rec.doneAt)}</>}
+                </small>
+                <button
+                  className="linkish undo"
+                  onClick={() => confirmUndo([{ wo: a.workOrderId, assignee: a.assignee, rec }]) && undoApproval(p.findings[0].id)}
+                  title="Take this work order back: its deficiencies return to waiting for approval"
+                >
+                  Undo release
+                </button>
+              </div>
+            </li>
+          )
+        })}
+      </ol>
+    </section>
+  )
 }
 
 // ---------------------------------------------------------------------------
@@ -97,11 +214,7 @@ export function ReportList({
                           </span>
                         </button>
                         <span className={`state ${r.packages.length === 0 ? 'none' : pending.length ? 'pending' : 'done'}`}>
-                          {r.packages.length === 0
-                            ? 'Nothing new'
-                            : pending.length
-                              ? `${pending.length} to approve`
-                              : 'Released'}
+                          {r.packages.length === 0 ? 'Nothing new' : pending.length ? `${pending.length} to approve` : 'Released'}
                         </span>
                       </div>
                       {expanded && r.packages.length > 0 && (
@@ -155,6 +268,8 @@ export function ReportReview({
   approver,
   queue,
   onRerun,
+  onReleased,
+  onOpenCrew,
 }: {
   review: Review
   routing: RoutingData
@@ -165,8 +280,14 @@ export function ReportReview({
   /** Where approved work orders go, e.g. "District 6 work queue". */
   queue: string
   onRerun: () => void
+  /** Called after release, e.g. to move on to the work queue where it is tracked. */
+  onReleased?: () => void
+  onOpenCrew?: (crew: string) => void
 }) {
   const { report, run, packages } = review
+  const field = useFieldwork()
+  /** Once released, the split board steps aside for tracking; this brings it back. */
+  const [showBoard, setShowBoard] = useState(false)
   const pending = pendingOf(review, approvals)
   const released = packages.filter((p) => isApproved(p, approvals))
   const archived = packages.filter((p) => p.archived)
@@ -190,11 +311,22 @@ export function ReportReview({
         due: p.due,
       })),
     )
+    onReleased?.()
   }
 
   function undoRelease() {
+    const wos = released.map((p) => {
+      const a = approvals[p.findings[0].id]
+      return {
+        wo: a.workOrderId,
+        assignee: a.assignee,
+        rec: field[a.workOrderId],
+      }
+    })
+    if (!confirmUndo(wos)) return
     for (const p of released) undoApproval(p.findings[0].id)
   }
+  const showSplit = pending.length > 0 || released.length === 0 || showBoard
 
   async function rerun() {
     setBusy(true)
@@ -229,112 +361,133 @@ export function ReportReview({
           <span className="mono">{report.bridge.bdept}</span> {report.bridge.name}
         </h2>
         <p className="muted small">
-          {report.bridge.town} · lowest rating {report.bridge.lowest_rating ?? '?'} · {report.bridge.daily_traffic?.toLocaleString() ?? '?'}{' '}
-          vehicles a day
+          {report.bridge.town} · lowest rating {report.bridge.lowest_rating ?? '?'} · {report.bridge.daily_traffic?.toLocaleString() ?? '?'} vehicles a day
         </p>
       </header>
 
-      <div className="split-line">
-        <span>
-          <strong>{report.open.length}</strong> open {report.open.length === 1 ? 'deficiency' : 'deficiencies'}
-        </span>
-        <span className="arrow" aria-hidden="true">
-          →
-        </span>
-        <span>
-          <strong>{packages.length}</strong> {packages.length === 1 ? 'work order' : 'work orders'}
-        </span>
-        <span className="by">{review.edited ? 'Regrouped by you' : run.source === 'grok' ? `Grok · ${run.model}` : 'Rules'}</span>
-        <span className={`check-chip ${failed.length ? 'bad' : 'ok'}`} title={run.checks.map((c) => `${c.ok ? '✓' : '✗'} ${c.text}`).join('\n')}>
-          {failed.length ? `✗ ${failed.length} check${failed.length > 1 ? 's' : ''} failed` : `✓ ${run.checks.length} checks passed`}
-        </span>
-        {review.edited && (
-          <button className="linkish" onClick={() => clearSplit(report.file)}>
-            Back to Grok’s split
-          </button>
-        )}
-        {released.length === 0 && (
-          <button className="resplit" onClick={rerun} disabled={busy} title="Ask Grok for a new split of this report">
-            <span className={busy ? 'spin' : ''}>
-              <Icon name="refresh" size={14} />
-            </span>
-            {busy ? 'Grok is splitting…' : 'Ask Grok again'}
-          </button>
-        )}
-      </div>
-      {error && <p className="error inline">{error}</p>}
+      {packages.length > 0 && showSplit && (
+        <section className={`proposal${failed.length ? ' has-bad' : ''}`}>
+          <div className="proposal-top">
+            <div className="proposal-title">
+              <p className="proposal-kicker">
+                {review.edited ? 'Your regrouping' : run.source === 'grok' ? `Proposed by Grok · ${run.model}` : 'Proposed by the rules'}
+              </p>
+              <h3>
+                {plural(report.open.length, 'open deficiency', 'open deficiencies')} → {plural(packages.length, 'work order')}
+              </h3>
+            </div>
+            {released.length === 0 && (
+              <div className="proposal-actions">
+                {review.edited && (
+                  <button className="btn-quiet" onClick={() => clearSplit(report.file)} title="Throw away your changes and go back to Grok’s proposal">
+                    Undo my changes
+                  </button>
+                )}
+                <button className="btn-quiet" onClick={rerun} disabled={busy} title="Ask Grok for a fresh split of this report">
+                  <span className={busy ? 'spin' : ''}>
+                    <Icon name="refresh" size={14} />
+                  </span>
+                  {busy ? 'Grok is splitting…' : 'Ask Grok again'}
+                </button>
+              </div>
+            )}
+          </div>
 
-      {packages.length > 0 && (
-        <section className="split-why">
-          <h3>
-            Why {report.open.length} → {packages.length}
-          </h3>
-          {review.edited ? (
-            <p className="muted">You regrouped this report, so Grok’s reasons below were for its own split. Dates and checks are recomputed for yours.</p>
-          ) : merges.length === 0 ? (
-            <p>Nothing merged: each deficiency needs a different crew, contract or timing.</p>
+          {failed.length ? (
+            <div className="proposal-check bad">
+              <strong>⚠ {failed.length === 1 ? 'One thing to fix before approving' : `${failed.length} things to fix before approving`}</strong>
+              <ul>
+                {failed.map((c, i) => (
+                  <li key={i}>{c.text}</li>
+                ))}
+              </ul>
+            </div>
           ) : (
-            <ul>
+            <p className="proposal-check ok">
+              <strong>✓ Checked by code.</strong> Every deficiency is in one work order, crews only get work they can do, and nothing urgent waits on routine
+              work.
+            </p>
+          )}
+
+          {review.edited ? (
+            <p className="proposal-note">You moved things around, so the dates and checks above are for your version. Grok’s reasons were for its own.</p>
+          ) : merges.length > 0 ? (
+            <ul className="proposal-merges">
               {merges.map((p) => (
                 <li key={p.key}>
-                  <button className="linkish" onClick={() => document.getElementById(`pkg-${p.key}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' })}>
+                  <button
+                    className="linkish"
+                    onClick={() =>
+                      document.getElementById(`pkg-${p.key}`)?.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'center',
+                      })
+                    }
+                  >
                     {p.title}
                   </button>{' '}
-                  <span className="merge-n">{p.finding_ids.length} merged</span>
-                  <span className="merge-why">{p.why_together}</span>
+                  <span className="muted">groups {p.finding_ids.length}:</span> {p.why_together}
                 </li>
               ))}
             </ul>
+          ) : (
+            <p className="proposal-note">Nothing was merged: each deficiency needs a different crew, contract or timing.</p>
           )}
-          <details>
-            <summary>{run.source === 'grok' ? 'Grok’s full reasoning' : 'How the rules split it'}</summary>
+
+          <details className="proposal-more">
+            <summary>{run.source === 'grok' ? 'Grok’s full reasoning and all checks' : 'How the rules split it, and all checks'}</summary>
             <p>{run.summary}</p>
+            <ul className="checks">
+              {run.corrected.length > 0 && <li className="fixed">↻ Grok’s first answer failed {plural(run.corrected.length, 'check')}; sent back to fix</li>}
+              {run.checks.map((c, i) => (
+                <li key={i} className={c.ok ? 'ok' : 'bad'}>
+                  {c.ok ? '✓' : '✗'} {c.text}
+                </li>
+              ))}
+            </ul>
             <p className="muted small">
               {run.source === 'grok'
-                ? `Proposed by Grok (${run.model}${run.seconds ? `, ${run.seconds}s` : ''}). Dates, hours and due dates are computed by our code from the crew calendar.`
-                : 'Proposed by the rules: Grok has not split this report yet.'}
+                ? `Grok (${run.model}${run.seconds ? `, ${run.seconds}s` : ''}) proposed the grouping and reasons. Dates, hours and due dates are computed by our code from the crew calendar.`
+                : 'Grok has not split this report yet.'}
             </p>
           </details>
         </section>
+      )}
+      {error && <p className="error inline">{error}</p>}
+
+      {released.length > 0 && <Tracking released={released} approvals={approvals} asOf={asOf} onOpenCrew={onOpenCrew} />}
+      {released.length > 0 && pending.length === 0 && (
+        <button className="linkish show-board" onClick={() => setShowBoard((v) => !v)}>
+          {showBoard ? 'Hide how it was split' : 'Show how Grok split it'}
+        </button>
       )}
 
       {packages.length === 0 ? (
         <p className="muted">Every deficiency in this report already has a matching work order.</p>
       ) : (
-        <SplitBoard review={review} routing={routing} asOf={asOf} approvals={approvals} focusKey={focusKey} />
+        showSplit && <SplitBoard review={review} routing={routing} asOf={asOf} approvals={approvals} focusKey={focusKey} />
       )}
 
-      <div className="review-more">
-        <details open={failed.length > 0}>
-          <summary>Checked by code ({failed.length ? `${failed.length} failed` : `all ${run.checks.length} passed`})</summary>
-          <ul className="checks">
-            {run.corrected.length > 0 && (
-              <li className="fixed">↻ Grok’s first answer failed {plural(run.corrected.length, 'check')}; sent back to fix</li>
-            )}
-            {run.checks.map((c, i) => (
-              <li key={i} className={c.ok ? 'ok' : 'bad'}>
-                {c.ok ? '✓' : '✗'} {c.text}
-              </li>
-            ))}
-          </ul>
-        </details>
-        {report.onRecord.length > 0 && (
-          <details>
-            <summary>Already has a matching work order ({report.onRecord.length})</summary>
-            <ul className="pkg-items">
-              {report.onRecord.map((f) => (
-                <li key={f.id}>
-                  <span className={`pill u-${f.urgency}`}>{f.urgency}</span>
-                  <span>
-                    {f.description}
-                    <small>{f.work_orders.map((w) => `${w.id} (${w.status.toLowerCase()})`).join(', ')}</small>
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </details>
-        )}
-      </div>
+      {report.onRecord.length > 0 && (
+        <div className="review-more">
+          {
+            <details>
+              <summary>Already has a matching work order ({report.onRecord.length})</summary>
+              <ul className="pkg-items">
+                {report.onRecord.map((f) => (
+                  <li key={f.id}>
+                    <span className={`pill u-${f.urgency}`}>{f.urgency}</span>
+                    <span>
+                      {f.description}
+                      <small>{f.work_orders.map((w) => `${w.id} (${w.status.toLowerCase()})`).join(', ')}</small>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          }
+        </div>
+      )}
 
       {packages.length > 0 && (
         <div className={`release-bar${pending.length === 0 && released.length > 0 ? ' done' : ''}`}>
@@ -392,7 +545,12 @@ export function WorkQueue({
   for (const a of Object.values(approvals)) byWo.set(a.workOrderId, [...(byWo.get(a.workOrderId) ?? []), a])
   const files = new Map(reviews.flatMap((r) => r.report.findings.map((f) => [f.id, r] as const)))
   const rows = [...byWo.entries()]
-    .map(([wo, as]) => ({ wo, a: as[0], ids: as.map((x) => x.findingId), review: files.get(as[0].findingId) }))
+    .map(([wo, as]) => ({
+      wo,
+      a: as[0],
+      ids: as.map((x) => x.findingId),
+      review: files.get(as[0].findingId),
+    }))
     .filter((r) => r.review)
     .sort((x, y) => y.wo.localeCompare(x.wo))
 
@@ -450,7 +608,8 @@ export function WorkQueue({
                       <span className={`state ${st === 'done' ? 'done' : st === 'started' ? 'pending' : 'none'}`}>{FIELD_LABEL[st]}</span>
                       {rec && (
                         <small>
-                          {fixed}/{ids.length} fixed{rec.photos.length ? ` · ${rec.photos.length} photo${rec.photos.length > 1 ? 's' : ''}` : ''}
+                          {fixed}/{ids.length} fixed
+                          {rec.photos.length ? ` · ${rec.photos.length} photo${rec.photos.length > 1 ? 's' : ''}` : ''}
                         </small>
                       )}
                     </>

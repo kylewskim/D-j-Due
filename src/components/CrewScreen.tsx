@@ -1,7 +1,7 @@
 import { type ReactNode, useMemo, useState } from 'react'
 import { type Approval } from '../lib/approvals'
 import { EMPTY, FIELD_LABEL, type FieldRecord, type FieldStatus, shrinkPhoto, updateField, useFieldwork } from '../lib/fieldwork'
-import { type Finding, formatDate, formatSpan, reportUrl } from '../lib/punchlist'
+import { type Finding, findingRef, formatDate, formatSpan, reportUrl } from '../lib/punchlist'
 import { type RoutingData } from '../lib/routing'
 import { Icon, type IconName } from './Icon'
 
@@ -280,7 +280,7 @@ function WorkOrderDetail({ wo, onStatus }: { wo: WorkOrder; onStatus: (s: FieldS
                     {f.component} · {f.element} · {f.qty} {f.unit} · {f.severity} · {f.urgency}
                   </small>
                   <small>
-                    Deficiency <code>{f.id}</code>
+                    Deficiency <code>{findingRef(f)}</code>
                     {f.seen_before.length > 0 && ` · written up ${f.seen_before.length + 1} times since ${formatDate(f.first_seen)}`}
                   </small>
                 </span>

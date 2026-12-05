@@ -1,0 +1,1053 @@
+/* District Bridge Inspection Engineer: upload, review next to the PDF, sign (components/IntakeScreen.tsx). */
+
+.intake-app .topbar .icon-btn {
+  display: none;
+}
+
+.intake-app .org-text strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.intake-app .upload-item {
+  height: auto;
+  min-height: 38px;
+  padding-top: 5px;
+  padding-bottom: 5px;
+}
+
+.upload-item .nav-label {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.upload-item .st {
+  color: var(--fg-subtle);
+  font-size: 11px;
+}
+
+.upload-item .st-review {
+  color: var(--amber-fg);
+}
+
+.upload-item .st-signed {
+  color: var(--green-fg);
+}
+
+.upload-item .st-error {
+  color: var(--red-fg);
+}
+
+.nav-empty {
+  margin: 0 10px;
+  color: var(--fg-subtle);
+  font-size: 12.5px;
+}
+
+/* Upload page ---------------------------------------------------------- */
+
+.intake-upload {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.dropzone {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: center;
+  justify-content: center;
+  margin: 20px;
+  padding: 44px 20px;
+  border: 1.5px dashed var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.12s, background 0.12s;
+}
+
+.dropzone:hover,
+.dropzone.over {
+  border-color: var(--fg-subtle);
+  background: var(--surface-hover);
+}
+
+.dropzone input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.dropzone strong {
+  font-size: 15px;
+}
+
+.dropzone span {
+  color: var(--fg-muted);
+  font-size: 13px;
+}
+
+.samples-title {
+  margin: 8px 20px 8px;
+  color: var(--fg-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.samples {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0 20px 24px;
+  list-style: none;
+}
+
+.samples button {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 100%;
+  height: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  color: var(--fg);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.samples button:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-hover);
+}
+
+.samples strong {
+  font-size: 13px;
+  font-weight: 550;
+}
+
+.samples small {
+  color: var(--fg-subtle);
+  font-size: 12px;
+}
+
+/* Review: PDF on the left, Grok's list on the right ------------------------ */
+
+.intake-body {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) minmax(420px, 0.9fr);
+  min-height: 0;
+}
+
+.pdf-pane {
+  display: flex;
+  min-height: 0;
+  border-right: 1px solid var(--border);
+  background: #525659;
+}
+
+.pdf-pane iframe {
+  flex: 1;
+  border: 0;
+}
+
+.pdf-pane .empty {
+  margin: auto;
+  color: #fff;
+}
+
+.review-pane {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+  background: var(--surface);
+}
+
+.review-head {
+  padding: 16px 18px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.review-head .small,
+.intake-app .small {
+  font-size: 12px;
+}
+
+.review-head p {
+  margin: 0;
+}
+
+.review-head h2 {
+  margin: 2px 0 2px;
+  font: 600 17px/1.3 var(--font-sans);
+  letter-spacing: -0.01em;
+}
+
+.review-head code {
+  font-family: var(--font-mono);
+  font-size: 15px;
+}
+
+.intake-app .muted {
+  color: var(--fg-muted);
+}
+
+.working {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin: 16px 18px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-subtle);
+}
+
+.working p {
+  margin: 2px 0 0;
+}
+
+.working.bad {
+  border-color: var(--red-border);
+  background: var(--red-tint);
+}
+
+.working.bad button {
+  margin-top: 8px;
+}
+
+.spinner {
+  display: inline-block;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-top: 1px;
+  border: 2px solid var(--border-strong);
+  border-top-color: var(--fg);
+  border-radius: 50%;
+  vertical-align: -3px;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.extract-meta {
+  margin: 12px 18px 0;
+  color: var(--fg-muted);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.extract-meta strong {
+  color: var(--fg);
+}
+
+.ok-text {
+  color: var(--green-fg);
+}
+
+.warn-text {
+  color: var(--amber-fg);
+}
+
+.report-fields {
+  display: grid;
+  grid-template-columns: 150px 110px minmax(0, 1fr);
+  gap: 10px;
+  margin: 12px 18px 4px;
+}
+
+.report-fields label {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.report-fields dt {
+  color: var(--fg-subtle);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.report-fields dd {
+  margin: 0;
+}
+
+.intake-app input,
+.intake-app select,
+.intake-app textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 30px;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--fg);
+  font: inherit;
+  font-size: 13px;
+}
+
+.intake-app textarea {
+  height: auto;
+  padding: 6px 8px;
+  line-height: 1.4;
+  resize: vertical;
+}
+
+.intake-app input:disabled,
+.intake-app select:disabled,
+.intake-app textarea:disabled {
+  border-color: transparent;
+  background: transparent;
+  color: var(--fg);
+  opacity: 1;
+}
+
+.intake-app input:focus,
+.intake-app select:focus,
+.intake-app textarea:focus {
+  border-color: var(--fg-subtle);
+  outline: none;
+  box-shadow: var(--focus);
+}
+
+/* One row per deficiency; the left edge is urgency, as on the DME board. */
+.xrows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0 18px;
+  list-style: none;
+}
+
+.xrow {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 10px 10px 12px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.xrow.d-Immediate {
+  border-left-color: var(--red);
+}
+
+.xrow.d-ASAP {
+  border-left-color: var(--orange-fg);
+}
+
+.xrow.d-Prioritize {
+  border-left-color: #eaaa08;
+}
+
+.xrow-top {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.xrow-top select {
+  width: auto;
+}
+
+.xrow-n {
+  width: 18px;
+  color: var(--fg-subtle);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.xcode {
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--bg-subtle);
+  color: var(--fg-muted);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+}
+
+.page-link {
+  margin-left: auto;
+  padding: 2px 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--fg-muted);
+  font-size: 12px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.page-link:hover {
+  border-color: var(--border-strong);
+  color: var(--fg);
+}
+
+.page-link.check-found {
+  border-color: var(--green-border);
+  background: var(--green-tint);
+  color: var(--green-fg);
+}
+
+.page-link.check-not-found {
+  border-color: var(--amber-border);
+  background: var(--amber-tint);
+  color: var(--amber-fg);
+}
+
+.xrow-del {
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--fg-subtle);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.xrow-del:hover {
+  background: var(--red-tint);
+  color: var(--red-fg);
+}
+
+.xrow-where {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) 90px;
+  gap: 6px;
+}
+
+.add-row {
+  align-self: flex-start;
+  margin: 10px 18px 0;
+}
+
+.sign-bar {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding: 12px 18px;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.sign-bar > p {
+  margin: 0;
+  font-size: 12.5px;
+}
+
+.sign-bar button.primary {
+  flex: none;
+}
+
+.sign-bar .blocks {
+  color: var(--red-fg);
+}
+
+.signed {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.signed p {
+  margin: 0;
+  font-size: 13px;
+}
+
+.signed strong {
+  color: var(--green-fg);
+}
+
+.split-note {
+  color: var(--fg-muted);
+}
+
+.split-note.running {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+@media (max-width: 900px) {
+  .intake-app .topbar .icon-btn {
+    display: grid;
+  }
+
+  .intake-body {
+    grid-template-columns: 1fr;
+    grid-template-rows: 50vh auto;
+    overflow-y: auto;
+  }
+
+  .report-fields {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Reports list: what the DBIE signed and how far it has got. */
+.intake-reports {
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 24px 28px 48px;
+}
+
+.reports-head {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.reports-head p {
+  max-width: 620px;
+}
+
+.report-filters {
+  display: flex;
+  gap: 4px;
+  margin: 18px 0 12px;
+}
+
+.report-filters button {
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--fg-muted);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.report-filters button.on {
+  border-color: var(--fg);
+  background: var(--fg);
+  color: var(--on-fg);
+}
+
+.report-filters .n {
+  margin-left: 4px;
+  opacity: 0.7;
+}
+
+.report-table {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--surface);
+  font-size: 13px;
+}
+
+.report-table th {
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--fg-subtle);
+  font-size: 11.5px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.report-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.report-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.report-table tr.clickable {
+  cursor: pointer;
+}
+
+.report-table tr.clickable:hover td {
+  background: var(--surface-hover);
+}
+
+.report-table td small {
+  display: block;
+  margin-top: 2px;
+  color: var(--fg-muted);
+  font-size: 12px;
+}
+
+.report-table td:first-child strong {
+  font-weight: 600;
+}
+
+.report-table code {
+  font: 600 12.5px var(--font-mono);
+}
+
+.progress-cell {
+  width: 38%;
+}
+
+.pbar {
+  display: flex;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--border);
+}
+
+.pbar-fixed {
+  background: var(--green-fg);
+}
+
+.pbar-released {
+  background: var(--fg);
+}
+
+.deja-n {
+  color: var(--accent-fg);
+}
+
+.stage {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--surface-hover);
+  color: var(--fg-muted);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.stage-review,
+.stage-failed {
+  background: var(--amber-tint);
+  color: var(--amber-fg);
+}
+
+.stage-failed {
+  background: var(--red-tint);
+  color: var(--red-fg);
+}
+
+.stage-partly,
+.stage-field {
+  background: var(--fg);
+  color: var(--on-fg);
+}
+
+.stage-fixed {
+  background: var(--green-tint);
+  color: var(--green-fg);
+}
+
+.err-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+/* Deficiency boxes: read-only until Edit. */
+.xrow.view .xrow-top {
+  gap: 8px;
+}
+
+.xrow-sev {
+  color: var(--fg-muted);
+  font-size: 12.5px;
+}
+
+.xrow-edit {
+  margin-left: auto;
+  height: 26px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--fg-muted);
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.xrow-edit:hover {
+  border-color: var(--fg);
+  color: var(--fg);
+}
+
+.xrow-what {
+  margin: 8px 0 2px !important;
+  font-size: 13px !important;
+}
+
+.xrow-what b {
+  font-weight: 600;
+}
+
+.xrow-desc {
+  margin: 0 !important;
+  font-size: 13.5px !important;
+  line-height: 1.5;
+}
+
+.xrow.editing {
+  border-color: var(--fg);
+}
+
+.xrow-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+}
+
+.linkish.danger {
+  color: var(--red-fg);
+}
+
+.photo-line {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin: 0 0 10px !important;
+  color: var(--fg-muted);
+  font-size: 12.5px !important;
+}
+
+.thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.thumb {
+  position: relative;
+  width: 132px;
+  height: 99px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  cursor: zoom-in;
+}
+
+.thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.thumb-wait {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--bg-subtle), var(--surface-hover), var(--bg-subtle));
+}
+
+.thumb-n {
+  position: absolute;
+  bottom: 4px;
+  left: 4px;
+  padding: 0 5px;
+  border-radius: 3px;
+  background: rgb(0 0 0 / 0.6);
+  color: #fff;
+  font-size: 10.5px;
+  line-height: 16px;
+}
+
+.intake-reports {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.photo-line {
+  margin: 10px 18px 0 !important;
+}
+
+.xrow.view {
+  gap: 0;
+}
+
+/* ------------------------------------------------------------------ */
+/* Loading: toasts, a progress bar on the review pane, a sidebar spinner */
+/* ------------------------------------------------------------------ */
+
+.busy-toasts {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: min(340px, calc(100vw - 40px));
+}
+
+.busy-toast {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  padding: 12px 14px 14px;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--fg);
+  box-shadow: var(--shadow-lg);
+  color: var(--on-fg);
+  font: inherit;
+  text-align: left;
+  animation: busy-in 160ms ease-out;
+}
+
+button.busy-toast {
+  cursor: pointer;
+}
+
+button.busy-toast:hover {
+  background: var(--fg-hover);
+}
+
+@keyframes busy-in {
+  from {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+}
+
+.busy-toast .spinner {
+  margin: 0;
+  border-color: rgb(255 255 255 / 0.25);
+  border-top-color: #fff;
+}
+
+.busy-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.busy-text strong {
+  font-size: 13px;
+  font-weight: 550;
+}
+
+.busy-text small {
+  overflow: hidden;
+  color: rgb(255 255 255 / 0.65);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Indeterminate bar in the theme colours, along the bottom of the toast and the top of the review pane. */
+.busy-bar,
+.review-pane.busy::before {
+  background: linear-gradient(90deg, transparent, var(--accent) 35%, #3b82f6 65%, transparent) 0 0 / 50% 100% no-repeat;
+  animation: busy-sweep 1.3s ease-in-out infinite;
+}
+
+.busy-bar {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+}
+
+.review-pane.busy::before {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: block;
+  flex: none;
+  height: 3px;
+  margin-bottom: -3px;
+  content: '';
+}
+
+@keyframes busy-sweep {
+  from {
+    background-position: -100% 0;
+  }
+  to {
+    background-position: 200% 0;
+  }
+}
+
+.upload-item .st-busy {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  color: var(--accent-fg);
+}
+
+.upload-item .st-busy .spinner {
+  width: 10px;
+  height: 10px;
+  margin: 0;
+  border-width: 1.5px;
+  border-top-color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .busy-bar,
+  .review-pane.busy::before {
+    animation-duration: 4s;
+  }
+}
+
+/* On the review screen, sit just above the sign bar so its buttons stay clickable. */
+.intake-app:has(.sign-bar) .busy-toasts {
+  bottom: 84px;
+}
+
+/* Reports list: sortable headers, a four-step track per report, the last action. */
+.report-table th:has(.th-sort) {
+  padding: 4px 8px;
+}
+
+.th-sort {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  height: 26px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--fg-subtle);
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.th-sort:hover {
+  background: var(--surface-hover);
+  color: var(--fg);
+}
+
+.th-sort.on {
+  color: var(--fg);
+}
+
+.th-sort span {
+  opacity: 0.6;
+  font-size: 11px;
+}
+
+.status-col {
+  width: 190px;
+}
+
+.last-col {
+  width: 200px;
+}
+
+.last-text {
+  display: block;
+  font-size: 12.5px;
+}
+
+.report-table .last-col small {
+  font-variant-numeric: tabular-nums;
+}
+
+.steps {
+  display: flex;
+  gap: 3px;
+  width: 112px;
+  margin-top: 6px;
+}
+
+.steps i {
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--border);
+}
+
+.steps i.done {
+  background: var(--fg);
+}
+
+.steps.steps-fixed i.done {
+  background: var(--green-fg);
+}
+
+.steps i.now {
+  background: var(--amber-fg);
+}
+
+.steps.steps-dme i.now,
+.steps.steps-partly i.now,
+.steps.steps-field i.now,
+.steps.steps-reading i.now {
+  background: var(--border-strong);
+}
+
+.steps.steps-failed i.now {
+  background: var(--red-fg);
+}
+
+.report-table td small.next {
+  margin-top: 4px;
+  color: var(--fg-subtle);
+  font-size: 11.5px;
+}
+
+.stage-dme,
+.stage-reading {
+  background: var(--blue-tint);
+  color: var(--blue-fg);
+}
+
+.stage-onrecord {
+  background: transparent;
+  color: var(--fg-subtle);
+}
+
+.report-table .progress-cell {
+  width: 24%;
+}
+
+/* Bridge number on its own line above the name. */
+.report-table td:first-child code {
+  display: block;
+  margin-bottom: 1px;
+  color: var(--fg-muted);
+  font: 600 12px var(--font-mono);
+}
