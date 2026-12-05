@@ -42,6 +42,7 @@ export interface Finding {
     condition: string
     lowest_rating: number | null
     daily_traffic: number | null
+    max_span_ft: number | null
   }
   report: { file: string; kind: string; date: string; page: number; team_leader: string; unit: string }
   urgency_rule: string
@@ -52,6 +53,8 @@ export interface Finding {
   route: 'crew' | 'contract'
   crew_work_type: string | null
   work_orders: WorkOrderMatch[]
+  /** Matching work orders closed between the previous report and this one, yet the finding came back. */
+  closed_then_recurred: WorkOrderMatch[]
 }
 
 export interface PunchListData {

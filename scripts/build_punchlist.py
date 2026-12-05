@@ -133,6 +133,7 @@ def load_bridges() -> dict:
                 "condition": {"G": "Good", "F": "Fair", "P": "Poor"}.get(r["BRIDGE_CONDITION"], r["BRIDGE_CONDITION"]),
                 "lowest_rating": int(r["LOWEST_RATING"]) if r["LOWEST_RATING"].strip().isdigit() else None,
                 "daily_traffic": int(r["ADT_029"]) if r["ADT_029"].strip().isdigit() else None,
+                "max_span_ft": round(float(r["MAX_SPAN_LEN_MT_048"]) * 3.28084, 1) if r["MAX_SPAN_LEN_MT_048"].strip() else None,
             }
     return out
 
@@ -176,6 +177,17 @@ def main():
                     if w["WORK_TYPE"] == work_type and w["DATE_OPENED"] >= rep["date"]
                 ]
                 matches.sort(key=lambda w: w["opened"])
+            # A matching work order was closed between the previous report and this one,
+            # yet the finding is back: the work order says done, the bridge says otherwise.
+            closed_then_recurred = []
+            if work_type and seen_before:
+                closed_then_recurred = [
+                    {"id": w["WORK_ORDER_ID"], "opened": w["DATE_OPENED"], "closed": w["DATE_CLOSED"] or None,
+                     "status": w["STATUS"], "crew": w["CREW"], "work_type": w["WORK_TYPE"]}
+                    for w in work_orders.get(rep["bdept"], [])
+                    if w["WORK_TYPE"] == work_type and w["STATUS"] == "Closed"
+                    and seen_before[-1]["date"] <= w["DATE_OPENED"] < rep["date"]
+                ]
             due = report_day + timedelta(days=DUE_DAYS[row["urgency"]])
             findings.append({
                 "id": f'{rep["bdept"]}-{rep["bin"]}-{rep["date"].replace("-", "")}-{row["n"]:02d}',
@@ -191,6 +203,7 @@ def main():
                 "route": "crew" if work_type else "contract",
                 "crew_work_type": work_type,
                 "work_orders": matches,
+                "closed_then_recurred": closed_then_recurred,
             })
 
     # A finding can appear in a routine report and again in a later special report: keep the latest,
@@ -229,6 +242,7 @@ def main():
     print("deja due:", sum(1 for f in findings if f["seen_before"]))
     print("crew findings with a possible work order:", sum(1 for f in findings if f["work_orders"]))
     print("past due with no work order:", len(past_due), dict(Counter(f["urgency"] for f in past_due)))
+    print("closed work order, finding came back:", sum(1 for f in findings if f["closed_then_recurred"]))
     print("bridges missing from DERIVED_bridges:", sorted({f["bridge"]["bdept"] for f in findings if "name" not in f["bridge"]}))
 
 
