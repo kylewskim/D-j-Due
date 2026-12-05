@@ -1,3 +1,4 @@
+import { type ReactNode } from 'react'
 import {
   ACTION_LABEL,
   actionState,
@@ -51,14 +52,26 @@ function timeline(f: Finding, asOf: string): Event[] {
     label: 'Today',
     detail: unhandled(f)
       ? days > 0
-        ? `${formatSpan(days)} past due · nothing on record`
-        : `due in ${formatSpan(days)} · nothing on record yet`
-      : 'a possible work order is on record',
+        ? `${formatSpan(days)} past due · no matching work order`
+        : `due in ${formatSpan(days)} · no matching work order yet`
+      : 'a possible matching work order (same bridge and work type)',
   })
   return events.sort((a, b) => a.date.localeCompare(b.date))
 }
 
-export function FindingDetail({ f, asOf }: { f: Finding; asOf: string }) {
+export function FindingDetail({
+  f,
+  asOf,
+  lead,
+  children,
+}: {
+  f: Finding
+  asOf: string
+  /** Shown right under the heading (the town screen puts the plain-language summary here). */
+  lead?: ReactNode
+  /** The role's decision panel. Without one, the Grok routing panel is shown. */
+  children?: ReactNode
+}) {
   const b = f.bridge
   const action = actionState(f)
   const first = f.seen_before[0]
@@ -78,6 +91,15 @@ export function FindingDetail({ f, asOf }: { f: Finding; asOf: string }) {
         </p>
       </header>
 
+      {lead}
+
+      {f.closed_then_recurred.length > 0 && (
+        <section className="callout back">
+          Work order {f.closed_then_recurred.map((w) => w.id).join(', ')} ({f.closed_then_recurred[0].work_type}) was closed on{' '}
+          {formatDate(f.closed_then_recurred[0].closed ?? f.closed_then_recurred[0].opened)}, yet the next inspection found this again.
+        </section>
+      )}
+
       {first && (
         <section className="callout">
           Written up {f.seen_before.length + 1} times since {formatDate(first.date)} ({formatSpan(ageDays)} ago).{' '}
@@ -86,6 +108,8 @@ export function FindingDetail({ f, asOf }: { f: Finding; asOf: string }) {
             : `Then ${first.qty} ${first.unit}, ${first.urgency}; now ${f.qty} ${f.unit}, ${f.urgency}.`}
         </section>
       )}
+
+      {children ?? <RoutePanel f={f} />}
 
       <section>
         <h3>Timeline</h3>
@@ -109,7 +133,7 @@ export function FindingDetail({ f, asOf }: { f: Finding; asOf: string }) {
       </section>
 
       <section>
-        <h3>What is on record</h3>
+        <h3>Matching work orders</h3>
         <p className={`action a-${action}`}>{ACTION_LABEL[action]}</p>
         {f.route === 'crew' ? (
           <p className="muted">
@@ -120,13 +144,11 @@ export function FindingDetail({ f, asOf }: { f: Finding; asOf: string }) {
           </p>
         ) : (
           <p className="muted">
-            Structural or scour work. The crew calendar lists this as “contract required”, and no contract work order
+            Structural or scour work. The crew calendar lists this as “contract required”, and no matching contract work order
             exists in the work order system.
           </p>
         )}
       </section>
-
-      <RoutePanel f={f} />
 
       <section>
         <h3>Bridge</h3>

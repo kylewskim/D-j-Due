@@ -3,7 +3,7 @@
 //
 // Grok decides and explains. The facts and date math come from our code: every number it uses
 // comes back from one of the tools below, which read public/data/routing.json
-// (built by scripts/build_routing.py). The District Bridge Engineer approves; the agent only recommends.
+// (built by scripts/build_routing.py). The District Maintenance Engineer approves; the agent only recommends.
 
 import { config } from '../config'
 import { type AgentStep, type AgentTool, type InputItem, type JsonSchema, runAgent } from './grok'
@@ -61,7 +61,7 @@ export interface Recommendation {
   interim_action: string | null
   reasons: { text: string; source: string }[]
   alternatives: { option: string; why_not: string }[]
-  dbe_decision: string
+  dme_decision: string
   confidence: 'low' | 'medium' | 'high'
 }
 
@@ -92,12 +92,12 @@ export function loadRouting(): Promise<RoutingData> {
   return routingData
 }
 
-const DAY = 86_400_000
-const addDays = (iso: string, days: number) => new Date(Date.parse(iso) + days * DAY).toISOString().slice(0, 10)
-const maxDate = (a: string, b: string) => (a > b ? a : b)
+export const DAY = 86_400_000
+export const addDays = (iso: string, days: number) => new Date(Date.parse(iso) + days * DAY).toISOString().slice(0, 10)
+export const maxDate = (a: string, b: string) => (a > b ? a : b)
 
 /** If `iso` falls in the Dec 1 - Mar 31 window, the next April 1; otherwise `iso`. */
-function afterWinter(iso: string, w: RoutingData['winter_window']): string {
+export function afterWinter(iso: string, w: RoutingData['winter_window']): string {
   const md = iso.slice(5)
   const year = Number(iso.slice(0, 4))
   if (md >= w.start) return `${year + 1}-04-01`
@@ -131,7 +131,7 @@ const RECOMMENDATION_SCHEMA: JsonSchema = {
   additionalProperties: false,
   required: [
     'route', 'assignee', 'work_type', 'headline', 'start_date', 'finish_date', 'meets_due', 'est_hours',
-    'cost_low_usd', 'cost_high_usd', 'cost_basis', 'interim_action', 'reasons', 'alternatives', 'dbe_decision',
+    'cost_low_usd', 'cost_high_usd', 'cost_basis', 'interim_action', 'reasons', 'alternatives', 'dme_decision',
     'confidence',
   ],
   properties: {
@@ -171,13 +171,13 @@ const RECOMMENDATION_SCHEMA: JsonSchema = {
         properties: { option: { type: 'string' }, why_not: { type: 'string' } },
       },
     },
-    dbe_decision: { type: 'string', description: 'What the District Bridge Engineer has to decide or approve.' },
+    dme_decision: { type: 'string', description: 'What the District Maintenance Engineer has to decide or approve.' },
     confidence: { type: 'string', enum: ['low', 'medium', 'high'] },
   },
 }
 
 function instructions(asOf: string) {
-  return `You are the routing assistant for a MassDOT District Bridge Engineer (DBE). Today is ${asOf}.
+  return `You are the routing assistant for a MassDOT District Maintenance Engineer (DME). Today is ${asOf}.
 For ONE deficiency from an approved inspection report, recommend who should fix it and when.
 
 Options:
@@ -198,7 +198,7 @@ How to work:
    numbers that no tool returned: no invented lead times, durations, crews or prices.
 6. Only crews returned by list_crews exist. An advertised contract has no schedule in our data: leave its
    dates null and say the lead time is unknown.
-7. You recommend; the DBE decides. Say plainly what the DBE must decide.
+7. You recommend; the DME decides. Say plainly what the DME must decide.
 Keep text short and concrete.`
 }
 
@@ -373,7 +373,12 @@ const cacheKey = (id: string) => `dejadue:route:${id}`
 export function cachedRoute(id: string): RouteRun | null {
   try {
     const raw = localStorage.getItem(cacheKey(id))
-    return raw ? (JSON.parse(raw) as RouteRun) : null
+    if (!raw) return null
+    const run = JSON.parse(raw) as RouteRun
+    // Runs saved before the DBE -> DME rename carry the old field name.
+    const rec = run.recommendation as (RouteRun['recommendation'] & { dbe_decision?: string }) | undefined
+    if (rec && rec.dme_decision == null && rec.dbe_decision) rec.dme_decision = rec.dbe_decision
+    return run
   } catch {
     return null
   }

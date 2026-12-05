@@ -31,12 +31,12 @@ PDF_OUT = Path("public/reports")
 AS_OF = date(2026, 12, 5)  # "today" for the hackathon
 
 # Urgency legend printed on every report:
-#   Immediate (I) - act now, notify District Bridge Engineer; ASAP (A) - within weeks;
+#   Immediate (I) - act now, notify District Maintenance Engineer; ASAP (A) - within weeks;
 #   Prioritize (P) - next maintenance cycle; Schedule (S) - routine maintenance.
 # The report gives words, not days. These day counts are OUR assumption, shown in the app.
 DUE_DAYS = {"Immediate": 7, "ASAP": 30, "Prioritize": 365, "Schedule": 730}
 URGENCY_RULE = {
-    "Immediate": "Act now, notify District Bridge Engineer",
+    "Immediate": "Act now, notify District Maintenance Engineer",
     "ASAP": "Within weeks",
     "Prioritize": "Next maintenance cycle",
     "Schedule": "Routine maintenance",

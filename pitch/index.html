@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Déjà Due pitch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  a pitch told as one story, presented slide by slide with the arrow keys
+   IDEA   the paper trail of one deficiency, drawn as a route map from the bridge to the work order
+   PICTURE a side-view bridge and four stations; the finding travels as a card across consecutive slides
+   COLOUR brand paper #F7F5F0 and ink #15171C; violet only for "déjà due", red for late, green for fixed
+   TYPE   Space Grotesk for titles and numbers, Public Sans for text (the deck's pair)
+   LAYOUT a fixed 1600x900 slide scaled to the window; story slides share one animated stage */
+:root{color-scheme:light;--bg:#f7f5f0;--ink:#15171c;--body:#454b57;--muted:#5e6472;--card:#ece8df;--line:#cfc9bc;--sky:#ebe7de;--land:#d9d2c3;--steel:#4a505c;--concrete:#b9b2a3;--paper:#fff;--violet:#6d28d9;--violet-l:#c4b5fd;--red:#b42318;--red-l:#fca5a5;--green:#067647}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:#0d0e11;color:var(--ink);font:24px/1.45 'Public Sans',Arial,sans-serif;overflow:hidden}
+h1,h2,h3,.num{font-family:'Space Grotesk',Arial,sans-serif;letter-spacing:-.02em;margin:0;font-weight:700}
+p{margin:0}
+#deck{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center;overflow:hidden;background:var(--bg)}
+.slide{position:absolute;inset:0;padding:96px 112px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s .45s}
+.slide.on{opacity:1;visibility:visible;transition:opacity .45s ease}
+.dark{background:var(--ink);color:#f2f0eb}
+.dark p,.dark td{color:#c9cdd6}
+h1{font-size:132px;line-height:1}
+h2{font-size:68px;line-height:1.08;margin-bottom:40px;text-wrap:balance}
+h3{font-size:36px;line-height:1.15}
+.lead{font-size:40px;line-height:1.3;color:var(--ink);max-width:28ch}
+.dark .lead{color:#f2f0eb}
+.over{font-size:26px;font-weight:600;color:var(--muted);margin-bottom:20px}
+.dark .over{color:#9ea4b0}
+.deja{color:var(--violet);font-weight:700}
+.dark .deja{color:var(--violet-l)}
+.late{color:var(--red);font-weight:700}
+.dark .late{color:var(--red-l)}
+.src{font-size:20px;color:var(--muted);margin-top:auto}
+.dark .src{color:#9ea4b0}
+.spacer{flex:1}
+.figs{display:grid;gap:28px}
+.f3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.f4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.fig{background:var(--card);border-radius:18px;padding:36px}
+.fig .num{font-size:84px;line-height:1;white-space:nowrap}
+.fig .num.sm{font-size:62px;line-height:84px}
+.fig p{margin-top:18px;color:var(--body);font-size:26px}
+.f4 .fig{padding:30px}
+.f4 .fig p{font-size:23px}
+.hero{font-size:260px;line-height:.9}
+table{border-collapse:collapse;width:100%;font-size:26px}
+th,td{text-align:left;padding:14px 18px;border-bottom:2px solid #353a44;vertical-align:top}
+th{color:#f2f0eb;font-weight:600}
+td.no{color:var(--red-l);font-weight:700}
+.tag{display:inline-block;margin-top:18px;font-size:19px;color:var(--muted);border:2px solid var(--line);border-radius:999px;padding:2px 14px}
+/* story layer */
+#story{position:absolute;inset:0;padding:28px 40px 0;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s .45s;background:var(--bg)}
+#story.on{opacity:1;visibility:visible;transition:opacity .45s ease}
+#world{display:block;width:1520px;height:600px;border-radius:18px;background:var(--sky)}
+.cap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:start;padding:22px 8px 0}
+.when{font:700 22px 'Space Grotesk',sans-serif;color:var(--muted)}
+#capTitle{font-size:44px;margin:2px 0 8px}
+#capText{font-size:24px;color:var(--body);max-width:72ch}
+.acts{display:flex;gap:10px;justify-content:flex-end}
+.acts span{padding:8px 20px;border-radius:999px;border:2px solid var(--line);font-size:20px;font-weight:600;color:var(--muted)}
+.acts span.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.pips{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+.pips i{width:14px;height:14px;border-radius:50%;background:var(--line)}
+.pips i.on{background:var(--ink)}
+#capSrc{font-size:18px;color:var(--muted);margin-top:10px;text-align:right;max-width:34ch;margin-left:auto}
+.el{opacity:0;transition:opacity .6s ease,transform .9s cubic-bezier(.3,.7,.2,1)}
+.el.on{opacity:1}
+.mv{transition:transform .9s cubic-bezier(.3,.7,.2,1),opacity .6s ease}
+.st-label{font:600 20px 'Public Sans',Arial,sans-serif;fill:var(--ink)}
+.st-sub{font:400 16px 'Public Sans',Arial,sans-serif;fill:var(--muted)}
+.tok-t{font:600 18px 'Public Sans',Arial,sans-serif;fill:var(--ink)}
+.tok-s{font:400 15px 'Public Sans',Arial,sans-serif;fill:var(--muted)}
+.who{font:700 18px 'Public Sans',Arial,sans-serif;fill:var(--ink)}
+.bt{font:400 17px 'Public Sans',Arial,sans-serif;fill:var(--ink)}
+.bt.b{font-weight:600}
+.big-t{font:700 22px 'Space Grotesk',Arial,sans-serif;fill:var(--ink)}
+.pulse{transform-box:fill-box;transform-origin:center}
+.pulse.on{animation:pulse 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{50%{transform:scale(1.6);opacity:.35}}
+/* decision slides */
+.slide.tight{padding-top:64px;padding-bottom:52px}
+.lanes{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:28px}
+.lane{border-radius:18px;padding:30px 32px;background:var(--card)}
+.lane.grok{background:var(--ink);color:#f2f0eb}
+.lane.dme{background:var(--paper);border:3px solid var(--green)}
+.lane .who-k{font:600 20px 'Public Sans',sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.lane.grok .who-k{color:#9ea4b0}
+.lane h3{margin:6px 0 18px}
+.lane ul{margin:0;padding:0;list-style:none}
+.lane li{font-size:22px;line-height:1.35;color:var(--body);padding:10px 0;border-top:2px solid var(--line)}
+.lane.grok li{color:#d6d9e0;border-color:#353a44}
+.lane.dme li{border-color:#d9e8df}
+.lane li b{color:var(--ink)}
+.lane.grok li b{color:#fff}
+.bottomline{margin-top:26px;font-size:28px;line-height:1.35;color:var(--ink);font-weight:600}
+.split{display:grid;grid-template-columns:1fr 1.08fr;gap:44px;align-items:start}
+.qs{counter-reset:q;display:grid;gap:16px}
+.q{display:grid;grid-template-columns:52px 1fr;gap:4px 16px;align-items:start}
+.q::before{counter-increment:q;content:counter(q);grid-row:span 2;width:52px;height:52px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:700 26px 'Space Grotesk',sans-serif}
+.q h4{margin:0;font:700 27px/1.2 'Space Grotesk',sans-serif}
+.q p{font-size:20px;line-height:1.35;color:var(--body)}
+.q code{font:600 16px ui-monospace,Menlo,monospace;color:var(--muted);background:var(--card);border-radius:6px;padding:1px 7px;white-space:nowrap}
+.out{background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:18px 22px}
+.out .hd{display:flex;justify-content:space-between;align-items:baseline;font-size:18px;color:var(--muted);margin-bottom:12px}
+.out .hd b{color:var(--ink);font-size:21px}
+.wo{border-left:6px solid var(--line);padding:4px 0 4px 16px;margin-bottom:10px}
+.wo.r{border-color:var(--red)}.wo.k{border-color:var(--ink)}
+.wo h5{margin:0;font:700 21px/1.25 'Space Grotesk',sans-serif}
+.wo .to{font-size:16px;font-weight:600;color:var(--muted)}
+.wo p{font-size:16px;line-height:1.35;color:var(--body);margin-top:2px}
+.wo .cite{font:600 14px ui-monospace,Menlo,monospace;color:var(--muted)}
+.checks{margin-top:6px;padding-top:10px;border-top:2px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:2px 14px;font-size:15px;line-height:1.35;color:var(--body)}
+.checks span::before{content:"✓ ";color:var(--green);font-weight:700}
+.rise{opacity:0;transform:translateY(14px)}
+.slide.on .rise{animation:rise .55s ease both;animation-delay:calc(var(--d,0) * .18s)}
+@keyframes rise{to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.rise{opacity:1;transform:none}.slide.on .rise{animation:none}}
+/* chrome */
+#bar{position:absolute;left:0;bottom:0;height:6px;background:var(--violet);transition:width .4s ease;z-index:3}
+#count{position:absolute;right:28px;bottom:18px;font:600 18px 'Public Sans',sans-serif;color:var(--muted);z-index:3}
+#count.lt{color:#9ea4b0}
+.ui{position:fixed;right:14px;top:14px;display:flex;gap:8px;z-index:9;opacity:.25;transition:opacity .2s}
+.ui:hover,.ui:focus-within{opacity:1}
+.ui button{min-width:44px;min-height:44px;border:1px solid #353a44;border-radius:10px;background:#15171c;color:#f2f0eb;font:600 15px 'Public Sans',sans-serif;cursor:pointer;padding:0 12px}
+.ui button:focus-visible{outline:2px solid #f2f0eb;outline-offset:2px}
+#notes{position:fixed;left:16px;right:16px;bottom:16px;max-width:900px;margin:0 auto;padding:16px 20px;border-radius:12px;background:#15171c;color:#f2f0eb;font:16px/1.5 'Public Sans',sans-serif;z-index:9;display:none;box-shadow:0 10px 30px rgb(0 0 0 / .35)}
+#notes.on{display:block}
+#notes b{display:block;font-size:13px;color:#9ea4b0;margin-bottom:4px}
+#inspector,#doc,#doc2,#truck{transition-duration:1.4s}
+.nomove .el,.nomove .mv{transition:none!important}
+@media(prefers-reduced-motion:reduce){.slide,#story,.el,.mv{transition:none}.pulse{animation:none}}
+</style>
+</head>
+<body>
+<div class="ui">
+  <button id="bPrev" type="button" aria-label="Previous slide">←</button>
+  <button id="bNext" type="button" aria-label="Next slide">→</button>
+  <button id="bNotes" type="button" aria-label="Speaker notes" title="Speaker notes (N)">Notes</button>
+  <button id="bFull" type="button" aria-label="Full screen" title="Full screen (F)">Full screen</button>
+</div>
+<div id="notes" aria-live="polite"><b>Speaker notes · N to hide</b><span id="noteText"></span></div>
+<main id="deck" aria-live="polite">
+
+  <section class="slide dark" data-note="인사하고 프로젝트 이름과 한 줄 요약. 5초 안에 넘어가요.">
+    <p class="over">Grok Bot Massachusetts Infrastructure Hackathon · Bridges track</p>
+    <div class="spacer"></div>
+    <h1>Déjà Due</h1>
+    <p class="lead" style="margin-top:28px">Stop finding the same crack twice. From inspection report to repair, before it’s due again.</p>
+    <div class="spacer"></div>
+    <p class="src">December 5, 2026 · github.com/kylewskim/D-j-Due</p>
+  </section>
+
+  <section class="slide" data-note="같은 다리를 2년 뒤에 다시 점검했더니 76개 중 75개가 그대로 다시 적혔다. 점검은 잘 됐는데 수리가 안 됐다.">
+    <p class="over">Same bridges, next inspection, two years later</p>
+    <div class="spacer"></div>
+    <p class="hero num deja">75 of 76</p>
+    <p class="lead" style="margin-top:36px">deficiencies from the last inspection were written up again, unchanged. Only one was fixed in between.</p>
+    <div class="spacer"></div>
+    <p class="src">Hackathon sample: 28 bridges with two inspection cycles (simulated MassDOT-style reports).</p>
+  </section>
+
+  <section class="slide story" data-step="0" data-note="한 결함을 따라가 볼게요. 2022년 4월, 점검자가 I-90 다리 밑에서 하부 플랜지 단면손실 5곳을 찾아요."></section>
+  <section class="slide story" data-step="1" data-note="점검자가 이걸 보고서 결함 표 #02 행에 적어요. 긴급도 Prioritize."></section>
+  <section class="slide story" data-step="2" data-note="점검자가 보고서를 들고 가서 DBIE에게 넘기고, DBIE가 검토하고 서명해요."></section>
+  <section class="slide story" data-step="3" data-note="서명된 보고서는 DME에게 “시정 조치를 위해” 넘어가요. 여기까지는 잘 돌아가요."></section>
+  <section class="slide story" data-step="4" data-note="그런데 DME에서 크루로 넘어가는 연결이 없어요. 크루가 받는 work order에는 어떤 결함 때문인지 적는 칸이 없어요. 보고서는 서랍으로."></section>
+  <section class="slide story" data-step="5" data-note="2년 뒤 다음 점검자가 같은 결함을 같은 수량으로 또 적어요. 이게 déjà due. 오늘까지도 work order 없음."></section>
+
+  <section class="slide" data-note="첫날부터 보이는 숫자: 225건 기한 초과·조치 없음, ASAP에서 work order까지 중간값 1년, 30일 안에 된 건 28개 중 2개.">
+    <p class="over">In the hackathon reports</p>
+    <h2>A backlog nobody could see</h2>
+    <div class="figs f3">
+      <div class="fig"><div class="num late">225</div><p>of 307 findings in 61 approved reports are past due with nothing on record.</p></div>
+      <div class="fig"><div class="num">1 year</div><p>median wait from an ASAP finding, “within weeks”, to any work order.</p></div>
+      <div class="fig"><div class="num late">2 of 28</div><p>ASAP findings got a work order within 30 days.</p></div>
+    </div>
+    <p class="src">Simulated reports and 3,043 work orders with no deficiency ID; matched by bridge and work type.</p>
+  </section>
+
+  <section class="slide" data-note="샘플은 가짜 데이터라 진짜 데이터로 확인했어요. Poor 등급 다리는 중간값 11년째 Poor, North Adams는 16년째 3점 이하, Plymouth는 2010년 권고가 2020년에 그대로.">
+    <p class="over">Not just our sample data</p>
+    <h2>Real records: problems sit for years</h2>
+    <div class="figs f3">
+      <div class="fig"><div class="num">11 years</div><p>median time Poor for the 39 of 200 bridges rated Poor today. The longest: 29 years.</p></div>
+      <div class="fig"><div class="num late">16 years</div><p>Brown St over the Hoosic River, North Adams: rated 3 or worse since 2010, 2 (critical) since 2024.</p></div>
+      <div class="fig"><div class="num sm">2010 → 2020</div><p>Brook Rd, Plymouth: vegetation, wingwall movement and approach settlement flagged in 2010, back in 2020.</p></div>
+    </div>
+    <p class="src">National Bridge Inventory rating history 1992–2025; Plymouth Brook Rd condition assessment 2010 and routine inspection 2020.</p>
+  </section>
+
+  <section class="slide dark" data-note="핵심 인사이트. Critical은 이미 1달 확인·독촉 루프가 있어요. ASAP·Prioritize는 없어요. 새 제도를 만드는 게 아니라 기존 루프를 모든 결함으로 넓힙니다.">
+    <p class="over">What the rules already say</p>
+    <h2>MassDOT already follows up. Only on critical findings.</h2>
+    <table>
+      <thead><tr><th>Urgency</th><th>What the handbook requires</th><th>Follow-up</th></tr></thead>
+      <tbody>
+        <tr><td>Immediate (critical)</td><td>Call it in, file a Critical Deficiency form</td><td>Checked within 1 month, escalated until fixed</td></tr>
+        <tr><td>ASAP</td><td>“Initiated … upon receipt of the Inspection Report”</td><td class="no">None</td></tr>
+        <tr><td>Prioritize</td><td>“When funds and/or manpower available”</td><td class="no">None</td></tr>
+      </tbody>
+    </table>
+    <p class="lead" style="margin-top:32px;font-size:34px;max-width:none">Déjà Due extends the loop MassDOT already trusts to every finding.</p>
+    <p class="src">Source: MassDOT Bridge Inspection Handbook, ch. 4.</p>
+  </section>
+
+  <section class="slide story" data-step="6" data-note="Déjà Due가 있었다면: 2024년 보고서가 DME에게 오는 날 Déjà Due가 읽고, 모든 행에 ID와 기한을 붙이고, #02를 2022년 기록과 매칭해 déjà due로 표시해요."></section>
+  <section class="slide story" data-step="7" data-note="Grok이 열린 결함 4개를 work order 3개로 나누고 이유를 보여줘요. 코드가 검증해요."></section>
+  <section class="slide story" data-step="8" data-note="DME가 한 번에 승인하면 work order가 결함 ID를 달고 크루와 업체에게 가요. 사람 승인 없이는 아무것도 안 나가요."></section>
+  <section class="slide story" data-step="9" data-note="크루가 고치고 사진과 수량으로 work order를 닫으면 결함도 닫혀요."></section>
+  <section class="slide story" data-step="10" data-note="다음 점검자는 수리를 확인만 하고 넘어가요. 남아 있었다면 첫날 déjà due로 잡혀요."></section>
+
+  <section class="slide" data-note="Grok이 어디서 무엇을 정하는지. 사실(기한, déjà due 매칭, 날짜·시간·가격)은 코드가 계산해요. Grok은 판단만: 어떤 결함을 한 work order로 묶을지, 누가 할지, 임시 조치, 그리고 근거. 최종 결정은 DME. Grok은 날짜나 금액을 직접 쓰지 않아요.">
+    <p class="over">Inside Déjà Due</p>
+    <h2>Grok judges. Code keeps the facts.</h2>
+    <div class="lanes">
+      <div class="lane rise" style="--d:1"><div class="who-k">Code computes</div><h3>The facts</h3><ul>
+        <li><b>Due date</b> from the urgency code: Immediate 7 days, ASAP 30, Prioritize 1 year, Schedule 2 years</li>
+        <li><b>Déjà due</b>: the same finding in the bridge’s previous report</li>
+        <li><b>Start and finish</b> from crew bookings and the winter rule</li>
+        <li><b>Hours and prices</b> from past work orders and 2026 bid tabs</li></ul></div>
+      <div class="lane grok rise" style="--d:2"><div class="who-k">Grok decides</div><h3>The judgment calls</h3><ul>
+        <li><b>Which findings go together</b> in one work order</li>
+        <li><b>Who does it</b>: district crew, on-call contractor, advertised contract, or the town</li>
+        <li><b>A stopgap</b> (signs, shoring, lane closure) when the repair can’t meet the due date</li>
+        <li><b>Why</b>: every reason cites a rule, a record, or says “judgment”</li></ul></div>
+      <div class="lane dme rise" style="--d:3"><div class="who-k">The DME approves</div><h3>The final say</h3><ul>
+        <li><b>Approve</b>, regroup or reassign any work order</li>
+        <li>Nothing is released <b>without a person</b></li>
+        <li>Each decision records whether it came from <b>Grok, the rules, or the DME</b></li></ul></div>
+    </div>
+    <p class="bottomline rise" style="--d:4">Grok never writes a date, an hour or a price. Our code checks every answer, and sends failed checks back to Grok once.</p>
+  </section>
+
+  <section class="slide tight" data-note="Grok이 보고서 하나를 work order로 나누는 기준 4가지: 누가 할 수 있나, 얼마나 급한가, 겨울 규칙, 한 번에 갈 수 있나. 오른쪽은 B-16-061 2024 보고서에 대한 Grok의 실제 결과예요. 코드 검사 5개 모두 통과, 12.9초. 48개 보고서 전부 통과했고, 1개만 한 번 재시도했어요.">
+    <p class="over">How Grok splits a report into work orders</p>
+    <h2 style="margin-bottom:26px">Four questions, asked of every deficiency</h2>
+    <div class="split">
+      <div class="qs">
+        <div class="q rise" style="--d:1"><h4>Who can do it?</h4><p>A district crew only for work on its list: joints, deck patching, drains, railing, bearing cleaning, signs. Steel, substructure and scour need a contractor. <code>rule:crew-limits</code></p></div>
+        <div class="q rise" style="--d:2"><h4>How soon is it due?</h4><p>Critical and ASAP work never waits on routine work: it goes to the on-call contractor now. Work that isn’t urgent goes into an advertised contract. <code>rule:urgency-codes</code></p></div>
+        <div class="q rise" style="--d:3"><h4>Does the winter rule hold it?</h4><p>No deck concrete or joint work Dec 1 – Mar 31, so that crew work is kept apart from work that can start now. <code>rule:winter</code></p></div>
+        <div class="q rise" style="--d:4"><h4>Can it be done in one go?</h4><p>Same assignee and similar deadlines: one crew visit, one bid, one lane closure.</p></div>
+      </div>
+      <div class="out rise" style="--d:5">
+        <div class="hd"><b>Grok’s answer: B-16-061, Mar 20, 2024 report</b><span>grok-4.3 · 12.9 s</span></div>
+        <div class="wo r"><span class="to">On-call contractor · D6-CONTRACTOR</span><h5>#05 Repair critical fascia beam section loss</h5><p>“Critical severity and ASAP urgency on compromised load path.” Stopgap: shoring or lane closure.</p><span class="cite">finding:…-05 · rule:crew-limits</span></div>
+        <div class="wo k"><span class="to">District crew · D6-BRG1</span><h5>#03 Spot paint corroded fascia beams</h5><p>“Spot-paint work type allowed for district crew.”</p><span class="cite">finding:…-03 · rule:crew-limits</span></div>
+        <div class="wo"><span class="to">Advertised contract</span><h5>#02 Steel flanges + #04 abutment cracks</h5><p>“Both require structural or substructure work that must be advertised; deadlines are comparable.”</p><span class="cite">rule:crew-limits · finding:…-02 · finding:…-04</span></div>
+        <div class="checks"><span>Each deficiency in one work order</span><span>Assignees are real District 6 crews</span><span>Crews get only crew work</span><span>No urgent work waits on routine work</span><span>All 7 citations point at real records</span></div>
+      </div>
+    </div>
+    <p class="src">All 48 reports: 173 open deficiencies → 97 proposed work orders. Every split passed all five checks; one needed a second try.</p>
+  </section>
+
+  <section class="slide" data-note="흐름: 읽기(보고서 표 파싱+긴급도 규칙, 코드), 나누기(Grok 판단+코드 검증), 승인은 사람, 종료는 증거로.">
+    <p class="over">How it works</p>
+    <h2>Read. Split. Approve. Close.</h2>
+    <div class="figs f4">
+      <div class="fig"><h3>Read</h3><p>Each signed report is read into deficiencies with a due date and a link to the source page. Repeats are flagged <span class="deja">déjà due</span>.</p><span class="tag">Report parser + urgency rules</span></div>
+      <div class="fig"><h3>Split</h3><p>Grok groups a report’s open deficiencies into work orders by who can do them, how soon, and the winter rule, and says why.</p><span class="tag">Tool calling + code checks</span></div>
+      <div class="fig"><h3>Approve</h3><p>The District Maintenance Engineer reviews each report as a folder and approves. Work orders carry their deficiency IDs.</p><span class="tag">Human sign-off</span></div>
+      <div class="fig"><h3>Close</h3><p>A work order closes with an after photo and the quantity repaired, which closes its deficiencies.</p><span class="tag">Audit trail</span></div>
+    </div>
+  </section>
+
+  <section class="slide" data-note="정부가 도입할 수 있는 이유: 사람 승인, 감사 기록, 기존 work order 시스템에 칸 하나 추가, 개인정보 없음.">
+    <p class="over">Adoptable in government</p>
+    <h2>Built for how MassDOT already works</h2>
+    <div class="figs f4">
+      <div class="fig"><h3>Human sign-off</h3><p>Grok recommends; the District Maintenance Engineer approves. Nothing becomes a work order without a person.</p></div>
+      <div class="fig"><h3>Audit trail</h3><p>Every finding links to its report page. Every decision records who approved it and which rule it cited.</p></div>
+      <div class="fig"><h3>Fits what exists</h3><p>Adds one field to the work order: the finding ID. Crews keep the system they use today.</p></div>
+      <div class="fig"><h3>No personal data</h3><p>Inspection and asset data only, from files MassDOT and towns already have.</p></div>
+    </div>
+  </section>
+
+  <section class="slide dark" data-note="점검은 이미 문제를 찾아요. 우리는 모든 결함에 담당자·기한·work order를 붙여서 다음 점검에서 같은 걸 또 찾지 않게 해요. 감사합니다.">
+    <div class="spacer"></div>
+    <h1>Déjà Due</h1>
+    <p class="lead" style="margin-top:28px">Every finding gets an owner, a due date and a work order that closes it.</p>
+    <div class="spacer"></div>
+    <p class="src">github.com/kylewskim/D-j-Due · Thank you</p>
+  </section>
+
+  <div id="story">
+    <svg id="world" viewBox="0 0 1200 526" role="img" aria-label="Who carries one deficiency from the bridge to the work order">
+          <defs>
+            <g id="body">
+              <path d="M-8 -16l-3 16h7l4-14 4 14h7l-3-16z" fill="var(--ink)"/>
+              <path d="M-11 -47h22l4 31h-30z" fill="currentColor"/>
+              <path d="M-11 -47l-7 22M11 -47l7 22" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+              <circle cx="0" cy="-58" r="10" fill="var(--ink)"/>
+            </g>
+            <g id="hat"><path d="M-12 -63a12 10 0 0 1 24 0z" fill="currentColor"/><rect x="-14" y="-64" width="28" height="4" rx="2" fill="currentColor"/></g>
+            <g id="vest"><path d="M-10 -38h20" stroke="#f2f0eb" stroke-width="3" opacity=".8"/></g>
+            <g id="paper">
+              <rect width="48" height="62" rx="4" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.5"/>
+              <path d="M9 14h30M9 23h30M9 41h30M9 50h20" stroke="var(--muted)" stroke-width="2.5"/>
+              <path d="M9 32h30" stroke="var(--red)" stroke-width="4"/>
+            </g>
+            <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker>
+          </defs>
+          <!-- ground and road -->
+          <rect x="0" y="470" width="1200" height="56" fill="var(--land)"/>
+          <rect x="110" y="476" width="320" height="24" fill="var(--concrete)" opacity=".55"/>
+          <path d="M120 488h300" stroke="var(--bg)" stroke-width="2" stroke-dasharray="14 12"/>
+          <text x="270" y="518" text-anchor="middle" class="st-sub">Parsons St</text>
+          <!-- bridge: I-90 WB over Parsons St -->
+          <path d="M40 470V330h70v140z" fill="var(--concrete)"/>
+          <path d="M430 470V330h70v140z" fill="var(--concrete)"/>
+          <rect x="255" y="372" width="30" height="98" fill="var(--concrete)"/>
+          <rect x="30" y="300" width="480" height="18" fill="var(--concrete)"/>
+          <rect x="30" y="318" width="480" height="40" fill="var(--steel)"/>
+          <rect x="248" y="358" width="44" height="14" fill="var(--steel)"/>
+          <rect x="420" y="358" width="24" height="10" fill="var(--ink)" opacity=".7"/>
+          <path d="M40 300v-22M80 300v-22M120 300v-22M160 300v-22M200 300v-22M240 300v-22M280 300v-22M320 300v-22M360 300v-22M400 300v-22M440 300v-22M480 300v-22M30 280h480" stroke="var(--ink)" stroke-width="3" opacity=".6"/>
+          <g opacity=".85"><rect x="120" y="282" width="62" height="18" rx="6" fill="#3d6fb6"/><rect x="300" y="284" width="80" height="16" rx="5" fill="var(--steel)"/></g>
+          <text x="270" y="262" text-anchor="middle" class="st-label">I-90 WB · bridge B-16-061</text>
+          <circle cx="410" cy="352" r="16" fill="var(--red)" opacity=".25" class="pulse el" id="defPulse"/>
+          <path id="defMark" d="M398 346l7 5-4 4 9 3-3 5 8 2" stroke="var(--red)" stroke-width="3" fill="none" class="el"/>
+          <rect id="defFixed" x="396" y="342" width="30" height="16" rx="3" fill="var(--green)" class="el"/>
+          <!-- district office -->
+          <rect x="540" y="160" width="455" height="310" rx="6" fill="var(--paper)" opacity=".6" stroke="var(--line)" stroke-width="2"/>
+          <text x="558" y="190" class="st-label">MassDOT District 6 office</text>
+          <rect x="580" y="412" width="110" height="58" rx="4" fill="var(--concrete)"/><rect x="574" y="406" width="122" height="10" rx="3" fill="var(--steel)"/>
+          <rect x="780" y="412" width="110" height="58" rx="4" fill="var(--concrete)"/><rect x="774" y="406" width="122" height="10" rx="3" fill="var(--steel)"/>
+          <g id="cabinet"><rect x="912" y="372" width="70" height="98" rx="5" fill="var(--steel)"/><rect x="920" y="380" width="54" height="40" rx="3" fill="var(--bg)" opacity=".18"/><rect x="920" y="424" width="54" height="40" rx="3" fill="var(--bg)" opacity=".18"/><rect x="938" y="396" width="18" height="5" rx="2" fill="var(--bg)" opacity=".7"/><rect x="938" y="440" width="18" height="5" rx="2" fill="var(--bg)" opacity=".7"/></g>
+          <!-- people (static) -->
+          <g transform="translate(668 446) scale(1.45)" style="color:#3d6fb6"><use href="#body"/></g>
+          <g transform="translate(868 446) scale(1.45)" style="color:#2f6f5e"><use href="#body"/></g>
+          <rect x="580" y="412" width="110" height="58" rx="4" fill="var(--concrete)"/><rect x="574" y="406" width="122" height="10" rx="3" fill="var(--steel)"/>
+          <rect x="780" y="412" width="110" height="58" rx="4" fill="var(--concrete)"/><rect x="774" y="406" width="122" height="10" rx="3" fill="var(--steel)"/>
+          <text x="635" y="314" text-anchor="middle" class="who">Inspection engineer</text>
+          <text x="635" y="333" text-anchor="middle" class="st-sub">DBIE · signs reports</text>
+          <text x="835" y="314" text-anchor="middle" class="who">Maintenance engineer</text>
+          <text x="835" y="333" text-anchor="middle" class="st-sub">DME · assigns work</text>
+          <!-- crew yard -->
+          <g transform="translate(1048 470) scale(1.45)" style="color:#e8a33d"><use href="#body"/><use href="#vest"/><g style="color:#d9662b"><use href="#hat"/></g></g>
+          <text x="1048" y="314" text-anchor="middle" class="who">District crew</text>
+          <text x="1048" y="333" text-anchor="middle" class="st-sub">does the work</text>
+          <g id="truck" class="el mv" style="transform:translate(1085px,470px)">
+            <rect x="0" y="-40" width="70" height="34" rx="4" fill="#e8a33d"/><rect x="70" y="-30" width="30" height="24" rx="4" fill="#e8a33d"/><rect x="76" y="-26" width="16" height="10" rx="2" fill="var(--bg)" opacity=".8"/>
+            <circle cx="20" cy="-4" r="8" fill="var(--ink)"/><circle cx="80" cy="-4" r="8" fill="var(--ink)"/>
+          </g>
+          <!-- hand-off from DME to crew -->
+          <g id="linkBroken" class="el"><path d="M885 300Q960 262 1012 300" fill="none" stroke="var(--line)" stroke-width="5" stroke-dasharray="10 9"/><path d="M938 270l20 24M958 270l-20 24" stroke="var(--red)" stroke-width="5" stroke-linecap="round"/></g>
+          <path id="linkOk" class="el" d="M885 300Q960 262 1010 298" fill="none" stroke="var(--green)" stroke-width="5" marker-end="url(#ah)"/>
+          <!-- Grok on the DME's desk -->
+          <g id="laptop" class="el"><rect x="822" y="370" width="50" height="34" rx="3" fill="var(--ink)"/><rect x="814" y="404" width="66" height="5" rx="2" fill="var(--ink)"/><text x="847" y="392" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff" font-family="Space Grotesk, Arial, sans-serif">Déjà Due</text></g>
+          <!-- the inspector, who walks -->
+          <g id="inspector" class="el mv" style="transform:translate(380px,470px) scale(1.35)"><g style="color:#e8a33d"><use href="#body"/><use href="#vest"/></g><g style="color:#f2c94c"><use href="#hat"/></g></g>
+          <!-- reports -->
+          <g id="doc" class="el mv" style="transform:translate(392px,396px)"><use href="#paper"/>
+            <g id="stamp" class="el"><circle cx="38" cy="50" r="15" fill="var(--paper)" stroke="var(--green)" stroke-width="3"/><path d="M31 50l5 5 9-10" stroke="var(--green)" stroke-width="3" fill="none"/></g>
+          </g>
+          <g id="doc2" class="el mv" style="transform:translate(392px,396px)"><use href="#paper"/><rect x="-1" y="-1" width="50" height="64" rx="5" fill="none" stroke="var(--violet)" stroke-width="3"/>
+            <rect x="-22" y="-30" width="92" height="24" rx="12" fill="var(--violet)"/><text x="24" y="-13" text-anchor="middle" font-size="14" font-weight="700" fill="#fff" font-family="Public Sans, Arial, sans-serif">Déjà due</text>
+          </g>
+          <!-- work orders -->
+          <g id="wo1" class="el mv" style="transform:translate(560px,62px)"><rect width="200" height="78" rx="9" fill="var(--paper)" stroke="var(--red)" stroke-width="2.5"/><text x="14" y="26" class="tok-t">On-call contractor</text><text x="14" y="49" class="tok-s">#05 fascia flange, critical</text><text x="14" y="68" class="tok-s">urgent, starts first</text></g>
+          <g id="wo2" class="el mv" style="transform:translate(772px,62px)"><rect width="200" height="78" rx="9" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/><text x="14" y="26" class="tok-t">District crew</text><text x="14" y="49" class="tok-s">#03 spot-paint fascia</text><text x="14" y="68" class="tok-s">crew work, one visit</text></g>
+          <g id="wo3" class="el mv" style="transform:translate(984px,62px)"><rect width="200" height="78" rx="9" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/><text x="14" y="26" class="tok-t">Advertised contract</text><text x="14" y="49" class="tok-s">#02 flanges, #04 abutment</text><text x="14" y="68" class="tok-s">not urgent, one bid</text></g>
+          <!-- speech -->
+          <g id="bFind" class="el"><path d="M441 391L404 400L441 409" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.5"/><rect x="440" y="372" width="300" height="66" rx="12" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.5"/><path d="M441 391L404 400L441 409" fill="var(--paper)" stroke="none" transform="translate(0 -3)"/><text x="454" y="401" class="bt b">Section loss on the flanges,</text><text x="454" y="425" class="bt">in 5 places.</text></g>
+          <g id="bWrite" class="el"><path d="M451 391L404 400L451 409" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.5"/><rect x="450" y="372" width="290" height="66" rx="12" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.5"/><path d="M451 391L404 400L451 409" fill="var(--paper)" stroke="none" transform="translate(0 -3)"/><text x="464" y="401" class="bt b">Row #02, urgency Prioritize.</text><text x="464" y="425" class="bt">Into the report it goes.</text></g>
+          <g id="bSign" class="el"><path d="M630 269L640 294L650 269" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.5"/><rect x="560" y="228" width="200" height="42" rx="12" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.5"/><path d="M630 269L640 294L650 269" fill="var(--paper)" stroke="none" transform="translate(0 -3)"/><text x="574" y="257" class="bt b">Reviewed. Signed.</text></g>
+          <g id="bSend" class="el"><path d="M830 269L840 294L850 269" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.5"/><rect x="730" y="228" width="250" height="42" rx="12" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.5"/><path d="M830 269L840 294L850 269" fill="var(--paper)" stroke="none" transform="translate(0 -3)"/><text x="744" y="257" class="bt b">“For corrective action.”</text></g>
+          <g id="bWhich" class="el"><path d="M1030 271L1040 294L1050 271" fill="var(--paper)" stroke="var(--red)" stroke-width="2.5"/><rect x="958" y="206" width="236" height="66" rx="12" fill="var(--paper)" stroke="var(--red)" stroke-width="2.5"/><path d="M1030 271L1040 294L1050 271" fill="var(--paper)" stroke="none" transform="translate(0 -3)"/><text x="972" y="235" class="bt b">Work order for B-16-061.</text><text x="972" y="259" class="bt">Which finding is this?</text></g>
+          <g id="bAgain" class="el"><path d="M451 391L404 400L451 409" fill="var(--paper)" stroke="var(--violet)" stroke-width="2.5"/><rect x="450" y="372" width="300" height="66" rx="12" fill="var(--paper)" stroke="var(--violet)" stroke-width="2.5"/><path d="M451 391L404 400L451 409" fill="var(--paper)" stroke="none" transform="translate(0 -3)"/><text x="464" y="401" class="bt b">Same section loss, 5 places.</text><text x="464" y="425" class="bt">Writing it up again.</text></g>
+          <g id="bGrok" class="el"><path d="M830 271L840 294L850 271" fill="var(--paper)" stroke="var(--violet)" stroke-width="2.5"/><rect x="590" y="206" width="340" height="66" rx="12" fill="var(--paper)" stroke="var(--violet)" stroke-width="2.5"/><path d="M830 271L840 294L850 271" fill="var(--paper)" stroke="none" transform="translate(0 -3)"/><text x="604" y="235" class="bt b">#02 was in the 2022 report too.</text><text x="604" y="259" class="bt">ID …-20240320-02, due date set.</text></g>
+          <g id="bApprove" class="el"><path d="M830 269L840 294L850 269" fill="var(--paper)" stroke="var(--green)" stroke-width="2.5"/><rect x="735" y="228" width="210" height="42" rx="12" fill="var(--paper)" stroke="var(--green)" stroke-width="2.5"/><path d="M830 269L840 294L850 269" fill="var(--paper)" stroke="none" transform="translate(0 -3)"/><text x="749" y="257" class="bt b">Approved. Released.</text></g>
+          <g id="bClosed" class="el"><path d="M451 391L404 400L451 409" fill="var(--paper)" stroke="var(--green)" stroke-width="2.5"/><rect x="450" y="372" width="300" height="66" rx="12" fill="var(--paper)" stroke="var(--green)" stroke-width="2.5"/><path d="M451 391L404 400L451 409" fill="var(--paper)" stroke="none" transform="translate(0 -3)"/><text x="464" y="401" class="bt b">Closed: after photo,</text><text x="464" y="425" class="bt">5 EA repaired.</text></g>
+          <g id="bConfirm" class="el"><path d="M481 391L404 400L481 409" fill="var(--paper)" stroke="var(--green)" stroke-width="2.5"/><rect x="480" y="372" width="260" height="66" rx="12" fill="var(--paper)" stroke="var(--green)" stroke-width="2.5"/><path d="M481 391L404 400L481 409" fill="var(--paper)" stroke="none" transform="translate(0 -3)"/><text x="494" y="401" class="bt b">Repair confirmed.</text><text x="494" y="425" class="bt">Nothing to write up.</text></g>
+          <g id="checkOk" class="el"><circle cx="452" cy="300" r="20" fill="var(--green)"/><path d="M442 300l7 7 13-13" stroke="#fff" stroke-width="3.5" fill="none"/></g>
+          <!-- calendar -->
+          <g transform="translate(24 24)">
+            <rect width="190" height="58" rx="10" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/>
+            <rect width="190" height="16" rx="8" fill="var(--ink)"/>
+            <text id="calDate" x="95" y="46" text-anchor="middle" class="big-t" style="font-size:19px">Apr 20, 2022</text>
+          </g>
+        </svg>
+    <div class="cap">
+      <div>
+        <div class="when" id="capWhen"></div>
+        <h3 id="capTitle"></h3>
+        <p id="capText"></p>
+      </div>
+      <div>
+        <div class="acts"><span id="actToday">Today</span><span id="actDeja">With Déjà Due</span></div>
+        <div class="pips" id="pips"></div>
+        <p id="capSrc"></p>
+      </div>
+    </div>
+  </div>
+  <div id="bar"></div>
+  <div id="count"></div>
+</main>
+<script>
+{
+  const S = [
+    { act: 0, when: 'Apr 20, 2022', title: 'An inspector finds section loss', text: 'Under I-90 WB over Parsons St, the inspector finds section loss on the bottom flanges near the bearings, in 5 places.', src: 'Simulated report B-16-061, finding #02.', on: ['inspector', 'defPulse', 'defMark', 'bFind', 'truck'], pos: { inspector: [380, 470, 0, 1.35] } },
+    { act: 0, when: 'Apr 2022', title: 'It goes into the report', text: 'It becomes row #02 of the report’s deficiency table. Urgency Prioritize: fix “when funds and/or manpower available”.', src: 'MassDOT Bridge Inspection Handbook, ch. 4.', on: ['inspector', 'defMark', 'doc', 'bWrite', 'truck'], pos: { inspector: [380, 470, 0, 1.35], doc: [392, 396] } },
+    { act: 0, when: 'Spring 2022', title: 'The inspection engineer signs it', text: 'The inspector brings the report to the District Bridge Inspection Engineer, who reviews and signs it.', src: 'Handbook 4.7.', on: ['inspector', 'defMark', 'doc', 'stamp', 'bSign', 'truck'], pos: { inspector: [548, 470, 0, 1.35], doc: [590, 360, 0, .75] } },
+    { act: 0, when: 'Spring 2022', title: 'It goes to the maintenance engineer', text: 'The signed report goes to the District Maintenance Engineer “for corrective action”. So far, the process works.', src: 'Handbook 4.7.', on: ['defMark', 'doc', 'stamp', 'bSend', 'truck'], pos: { inspector: [548, 470, 0, 1.35], doc: [780, 360, 0, .75] } },
+    { act: 0, when: '2022 – 2024', title: 'And there the trail breaks', text: 'Nobody turns row #02 into a job. Crews get work orders with a bridge and a work type, but no field for which finding they fix. The report is filed.', src: 'Hackathon work orders: 3,043 orders, no deficiency ID.', on: ['defMark', 'doc', 'stamp', 'linkBroken', 'bWhich', 'truck'], pos: { doc: [923, 372, 4] } },
+    { act: 0, when: 'Mar 20, 2024', title: 'Two years later: déjà due', text: 'The next inspector finds the same section loss, still 5 places, and writes it up again. Today, Dec 5, 2026, there is still no work order on record.', src: 'Simulated reports B-16-061, 2022 and 2024.', on: ['inspector', 'defPulse', 'defMark', 'doc', 'stamp', 'doc2', 'bAgain', 'linkBroken', 'truck'], pos: { inspector: [380, 470, 0, 1.35], doc: [923, 372, 4], doc2: [392, 396] } },
+    { act: 1, when: 'Mar 2024, with Déjà Due', title: 'Déjà Due reads the report the day it arrives', text: 'Every row gets an ID and a due date. Row #02 is matched to the 2022 report and flagged déjà due, so the DME sees the history at once.', src: 'Rows read from the report’s deficiency table; repeats matched against the previous report.', on: ['defMark', 'doc2', 'laptop', 'bGrok', 'truck'], pos: { doc2: [774, 360, 0, .75], wo1: [820, 360, 0, .25], wo2: [820, 360, 0, .25], wo3: [820, 360, 0, .25] } },
+    { act: 1, when: 'Mar 2024', title: 'Grok splits it into work orders, with reasons', text: 'Four open deficiencies become three work orders: the critical fascia flange to the on-call contractor now, paint to the district crew, the rest in one bid. Railing #01 already had a work order.', src: 'Split by who can do the work, how soon it is due, and the winter rule. Code checks every package.', on: ['defMark', 'doc2', 'laptop', 'wo1', 'wo2', 'wo3', 'truck'], pos: { doc2: [774, 360, 0, .75], wo1: [560, 62], wo2: [772, 62], wo3: [984, 62] } },
+    { act: 1, when: 'Mar 2024', title: 'The DME approves, the crew gets it', text: 'The DME approves the report’s work orders in one go. Each reaches the crew or contractor carrying its finding IDs, so nothing is lost in the hand-off.', src: 'Nothing becomes a work order without a person.', on: ['defMark', 'doc2', 'laptop', 'wo1', 'wo2', 'wo3', 'linkOk', 'bApprove', 'truck'], pos: { doc2: [774, 360, 0, .75], wo1: [984, 150], wo2: [988, 162], wo3: [992, 174] } },
+    { act: 1, when: 'After the repair', title: 'Fixed, and closed with proof', text: 'Each work order closes with an after photo and the quantity repaired. Closing it closes the findings it carries, so the record says what was fixed.', src: 'Closure evidence: photo, quantity, the DME’s check.', on: ['defFixed', 'truck', 'bClosed', 'linkOk', 'laptop'], pos: { truck: [270, 470] } },
+    { act: 1, when: 'Next inspection', title: 'The next inspector confirms it', text: 'The inspector checks the repair and moves on. If the deficiency were still there, it would be flagged déjà due on day one, not two years later.', src: 'The loop MassDOT runs for critical findings, for every finding.', on: ['inspector', 'defFixed', 'checkOk', 'bConfirm', 'linkOk', 'laptop', 'truck'], pos: { inspector: [380, 470, 0, 1.35], truck: [1085, 470] } },
+  ]
+  const ids = ['inspector', 'truck', 'defPulse', 'defMark', 'defFixed', 'doc', 'doc2', 'stamp', 'laptop', 'linkBroken', 'linkOk', 'wo1', 'wo2', 'wo3', 'checkOk', 'bFind', 'bWrite', 'bSign', 'bSend', 'bWhich', 'bAgain', 'bGrok', 'bApprove', 'bClosed', 'bConfirm']
+  const $ = (id) => document.getElementById(id)
+  const deck = $('deck')
+  const slides = [...deck.querySelectorAll('.slide')]
+  const move = (id, p) => { if (p) $(id).style.transform = `translate(${p[0]}px,${p[1]}px) rotate(${p[2] || 0}deg) scale(${p[3] || 1})` }
+  let cur = 0
+  let lastStep = -1
+
+  function fit() {
+    const k = Math.min(innerWidth / 1600, innerHeight / 900)
+    deck.style.transform = `translate(-50%,-50%) scale(${k})`
+  }
+
+  function step(k) {
+    const s = S[k]
+    // Arriving from a non-story slide: jump into place without animating from the last story state.
+    const jump = lastStep === -1 || Math.abs(k - lastStep) > 1
+    if (jump) deck.classList.add('nomove')
+    ids.forEach((id) => $(id).classList.toggle('on', s.on.includes(id)))
+    Object.entries({ truck: [1085, 470], ...s.pos }).forEach(([id, p]) => move(id, p))
+    $('calDate').textContent = s.when.replace(', with Déjà Due', '')
+    $('capWhen').textContent = s.when
+    $('capTitle').textContent = s.title
+    $('capText').textContent = s.text
+    $('capSrc').textContent = s.src
+    $('actToday').classList.toggle('on', s.act === 0)
+    $('actDeja').classList.toggle('on', s.act === 1)
+    const inAct = S.filter((x) => x.act === s.act)
+    $('pips').innerHTML = inAct.map((x) => `<i class="${x === s ? 'on' : ''}"></i>`).join('')
+    if (jump) requestAnimationFrame(() => requestAnimationFrame(() => deck.classList.remove('nomove')))
+    lastStep = k
+  }
+
+  function show(n) {
+    cur = Math.max(0, Math.min(slides.length - 1, n))
+    const sl = slides[cur]
+    slides.forEach((x) => x.classList.toggle('on', x === sl))
+    const isStory = sl.classList.contains('story')
+    $('story').classList.toggle('on', isStory)
+    if (isStory) step(Number(sl.dataset.step))
+    else lastStep = -1
+    $('bar').style.width = `${((cur + 1) / slides.length) * 100}%`
+    $('count').textContent = `${cur + 1} / ${slides.length}`
+    $('count').classList.toggle('lt', sl.classList.contains('dark'))
+    $('noteText').textContent = sl.dataset.note || ''
+    try { if (location.hash !== `#s${cur + 1}`) history.replaceState(null, '', `#s${cur + 1}`) } catch (e) {}
+  }
+
+  const next = () => show(cur + 1)
+  const prev = () => show(cur - 1)
+  function full() {
+    const el = document.documentElement
+    try {
+      if (document.fullscreenElement) document.exitFullscreen()
+      else el.requestFullscreen?.().catch(() => {})
+    } catch (e) {}
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return
+    const k = e.key
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(k)) { e.preventDefault(); next() }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(k)) { e.preventDefault(); prev() }
+    else if (k === 'Home') show(0)
+    else if (k === 'End') show(slides.length - 1)
+    else if (k === 'f' || k === 'F') full()
+    else if (k === 'n' || k === 'N') $('notes').classList.toggle('on')
+  })
+  deck.addEventListener('click', (e) => (e.clientX > innerWidth / 3 ? next() : prev()))
+  let x0 = null
+  deck.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX }, { passive: true })
+  deck.addEventListener('touchend', (e) => {
+    if (x0 == null) return
+    const dx = e.changedTouches[0].clientX - x0
+    if (Math.abs(dx) > 40) (dx < 0 ? next() : prev())
+    x0 = null
+  })
+  $('bPrev').onclick = prev
+  $('bNext').onclick = next
+  $('bFull').onclick = full
+  $('bNotes').onclick = () => $('notes').classList.toggle('on')
+  const onResize = () => fit()
+  addEventListener('resize', onResize)
+  fit()
+  const m = /^#s(\d+)$/.exec(location.hash)
+  show(m ? Number(m[1]) - 1 : 0)
+}
+</script>
+</body>
+</html>

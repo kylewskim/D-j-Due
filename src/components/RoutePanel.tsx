@@ -35,7 +35,7 @@ function stepLine({ call, result }: AgentStep): string {
   }
 }
 
-export function RoutePanel({ f }: { f: Finding }) {
+export function RoutePanel({ f, onRun }: { f: Finding; onRun?: (run: RouteRun) => void }) {
   const [run, setRun] = useState<RouteRun | null>(() => cachedRoute(f.id))
   const [steps, setSteps] = useState<AgentStep[]>([])
   const [busy, setBusy] = useState(false)
@@ -49,7 +49,9 @@ export function RoutePanel({ f }: { f: Finding }) {
     setError(null)
     setSteps([])
     try {
-      setRun(await recommendRoute(f, (s) => setSteps((prev) => [...prev, s]), abort.current.signal))
+      const result = await recommendRoute(f, (s) => setSteps((prev) => [...prev, s]), abort.current.signal)
+      setRun(result)
+      onRun?.(result)
     } catch (e) {
       if ((e as Error).name !== 'AbortError') setError((e as Error).message)
     } finally {
@@ -152,7 +154,7 @@ export function RoutePanel({ f }: { f: Finding }) {
             </>
           ) : null}
           <p className="decide">
-            <strong>For the District Bridge Engineer:</strong> {rec.dbe_decision}
+            <strong>For the District Maintenance Engineer:</strong> {rec.dme_decision}
           </p>
         </div>
       )}

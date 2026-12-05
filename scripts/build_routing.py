@@ -44,12 +44,13 @@ BID_KEYWORDS = re.compile(
 RULES = [
     {
         "id": "urgency-codes",
-        "source": "MassDOT Bridge Inspection Handbook 4.6.4",
-        "text": "P = Prioritize: shall be prioritized by District Bridge Engineer or the Responsible Party (if not a "
-        "State bridge) and repairs should be made when funds and/or manpower available. A = As soon as possible: "
-        "action/repair should be initiated by District Bridge Engineer or the Responsible Party (if not a State "
-        "bridge) upon receipt of the Inspection Report. I = Immediate corrective action; only for C-S and C-H "
-        "deficiencies.",
+        "source": "MassDOT inspection report form, deficiency key (handbook 4.6.4)",
+        "text": "P = Prioritize: shall be prioritized by District Maintenance Engineer or the Responsible Party (if "
+        "not a State owned bridge) and repairs made when funds and/or manpower is available. A = ASAP: action/"
+        "repair should be initiated by District Maintenance Engineer or the Responsible Party (if not a State "
+        "owned bridge) upon receipt of the Inspection Report. I = Immediate corrective action; only for C-S and "
+        "C-H deficiencies. (The 2015 handbook names the District Bridge Engineer; the report forms in use name "
+        "the District Maintenance Engineer.)",
     },
     {
         "id": "severity-codes",
@@ -64,8 +65,9 @@ RULES = [
         "id": "corrective-action",
         "source": "MassDOT Bridge Inspection Handbook 4.7",
         "text": "All reports shall be given to the DBIE who after review of the report shall forward it to the "
-        "District Bridge Engineer (DBE) for corrective action. For critical deficiencies the site shall not be "
-        "left unattended until the custodial owners are responding with safety precautions.",
+        "district for corrective action (the handbook names the District Bridge Engineer; the report forms in use "
+        "name the District Maintenance Engineer). For critical deficiencies the site shall not be left "
+        "unattended until the custodial owners are responding with safety precautions.",
     },
     {
         "id": "municipal-bridges",

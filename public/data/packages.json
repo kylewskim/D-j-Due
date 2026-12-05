@@ -1,0 +1,4049 @@
+{
+ "as_of": "2026-12-05",
+ "model": "grok-4.3",
+ "runs": {
+  "B-16-126_3FH_Boston_routine_2024-12-04.pdf": {
+   "report": "B-16-126_3FH_Boston_routine_2024-12-04.pdf",
+   "source": "grok",
+   "model": "grok-4.3",
+   "ranAt": "2026-12-05T17:07:59.074Z",
+   "seconds": 9.4,
+   "summary": "Split the three open deficiencies into two work orders: one district crew package for the railing and bearings (both crew-eligible, similar timing), and one advertised contract for the substructure spall (structural work, non-urgent).",
+   "plans": [
+    {
+     "title": "Railing repair and bearing cleaning",
+     "finding_ids": [
+      "B-16-126-3FH-20241204-02",
+      "B-16-126-3FH-20241204-03"
+     ],
+     "route": "district_crew",
+     "assignee": "D6-BRG1",
+     "why_together": "Both tasks are within district crew capabilities and can be completed in one site visit with similar deadlines.",
+     "why_separate": "The pier cap work is structural substructure repair and must go to contract rather than crew.",
+     "reasons": [
+      {
+       "text": "Railing repair matches crew capabilities and has crew_work_type assigned.",
+       "source": "finding:B-16-126-3FH-20241204-02"
+      },
+      {
+       "text": "Bearings cleaning matches crew capabilities and has crew_work_type assigned.",
+       "source": "finding:B-16-126-3FH-20241204-03"
+      },
+      {
+       "text": "Crew limits allow railing and bearings cleaning but not structural substructure repairs.",
+       "source": "rule:crew-limits"
+      }
+     ],
+     "interim_action": null
+    },
+    {
+     "title": "Pier cap spall repair",
+     "finding_ids": [
+      "B-16-126-3FH-20241204-04"
+     ],
+     "route": "advertised_contract",
+     "assignee": null,
+     "why_together": "Single deficiency.",
+     "why_separate": "Substructure spalling with exposed rebar is structural work; non-urgent so assigned to advertised contract rather than on-call contractor or crew.",
+     "reasons": [
+      {
+       "text": "Substructure element with exposed rebar requires structural repair outside crew scope.",
+       "source": "finding:B-16-126-3FH-20241204-04"
+      },
+      {
+       "text": "Structural, steel, substructure work goes to advertised contract when not ASAP or urgent.",
+       "source": "rule:crew-limits"
+      }
+     ],
+     "interim_action": null
+    }
+   ],
+   "checks": [
+    {
+     "ok": true,
+     "text": "Each of the 3 open deficiencies is in exactly one work order"
+    },
+    {
+     "ok": true,
+     "text": "Every assignee is a District 6 crew or contractor in the crew calendar"
+    },
+    {
+     "ok": true,
+     "text": "Crew work orders hold only work in the crews’ CAN_DO list"
+    },
+    {
+     "ok": true,
+     "text": "No urgent deficiency waits on routine work"
+    },
+    {
+     "ok": true,
+     "text": "All 5 citations point at real records"
+    }
+   ],
+   "corrected": []
+  },
+  "A-13-001_0KB_Ashfield_special_2026-08-07.pdf": {
+   "report": "A-13-001_0KB_Ashfield_special_2026-08-07.pdf",
+   "source": "grok",
+   "model": "grok-4.3",
+   "ranAt": "2026-12-05T17:08:01.602Z",
+   "seconds": 12,
+   "summary": "Split into three work orders: advertised contract merges the three non-urgent structural/substructure/channel items; on-call contractor takes the immediate scour; district crew handles the deck spalls (winter rule defers until April).",
+   "plans": [
+    {
+     "title": "Scour repair and riprap replacement at west abutment",
+     "finding_ids": [
+      "A-13-001-0KB-20260807-05"
+     ],
+     "route": "on_call_contractor",
+     "assignee": "D1-CONTRACTOR",
+     "why_together": "Single critical immediate scour deficiency.",
+     "why_separate": "Urgent scour work requires on-call contractor; cannot wait with routine items.",
+     "reasons": [
+      {
+       "text": "Critical severity with Immediate urgency and scour work.",
+       "source": "finding:A-13-001-0KB-20260807-05"
+      },
+      {
+       "text": "Scour countermeasures with urgency go to on-call contractor.",
+       "source": "rule:crew-limits"
+      }
+     ],
+     "interim_action": "Do not leave site unattended; install barriers and monitor until contractor mobilizes."
+    },
+    {
+     "title": "Section loss, spalled seat, and bank erosion repairs",
+     "finding_ids": [
+      "A-13-001-0KB-20260807-02",
+      "A-13-001-0KB-20260807-03",
+      "A-13-001-0KB-20260807-04"
+     ],
+     "route": "advertised_contract",
+     "assignee": null,
+     "why_together": "All three are minor non-urgent structural, substructure, or channel work that must go to advertised contract.",
+     "why_separate": "Different assignee and urgency from the immediate scour and the deck work.",
+     "reasons": [
+      {
+       "text": "Structural steel, substructure, and channel work without urgency go to advertised contract.",
+       "source": "rule:crew-limits"
+      },
+      {
+       "text": "Minor severity and Schedule urgency.",
+       "source": "finding:A-13-001-0KB-20260807-02"
+      },
+      {
+       "text": "Minor severity and Schedule urgency.",
+       "source": "finding:A-13-001-0KB-20260807-03"
+      },
+      {
+       "text": "Minor severity and Schedule urgency.",
+       "source": "finding:A-13-001-0KB-20260807-04"
+      }
+     ],
+     "interim_action": null
+    },
+    {
+     "title": "Deck spall patching in wheel paths",
+     "finding_ids": [
+      "A-13-001-0KB-20260807-01"
+     ],
+     "route": "district_crew",
+     "assignee": "D1-BRG1",
+     "why_together": "Single deck patching item that district crew can perform.",
+     "why_separate": "Only item assignable to district crew; winter rule defers execution until April.",
+     "reasons": [
+      {
+       "text": "Deck patching with crew_work_type that district crew can do.",
+       "source": "finding:A-13-001-0KB-20260807-01"
+      },
+      {
+       "text": "Winter rule restricts deck concrete work Dec-Mar.",
+       "source": "rule:winter"
+      }
+     ],
+     "interim_action": null
+    }
+   ],
+   "checks": [
+    {
+     "ok": true,
+     "text": "Each of the 5 open deficiencies is in exactly one work order"
+    },
+    {
+     "ok": true,
+     "text": "Every assignee is a District 1 crew or contractor in the crew calendar"
+    },
+    {
+     "ok": true,
+     "text": "Crew work orders hold only work in the crews’ CAN_DO list"
+    },
+    {
+     "ok": true,
+     "text": "No urgent deficiency waits on routine work"
+    },
+    {
+     "ok": true,
+     "text": "All 8 citations point at real records"
+    }
+   ],
+   "corrected": []
+  },
+  "B-16-061_4RM_Boston_routine_2024-03-20.pdf": {
+   "report": "B-16-061_4RM_Boston_routine_2024-03-20.pdf",
+   "source": "grok",
+   "model": "grok-4.3",
+   "ranAt": "2026-12-05T17:08:02.518Z",
+   "seconds": 12.9,
+   "summary": "Split four open deficiencies into three work orders: the critical steel beam failure goes to the on-call contractor for immediate structural repair; the paint failure goes to a district crew because it matches their spot-painting capability; the moderate steel section loss and the abutment cracks both go to an advertised contract because they require structural or substructure work that crews cannot perform and are not urgent enough for the on-call contractor.",
+   "plans": [
+    {
+     "title": "Repair critical fascia beam section loss",
+     "finding_ids": [
+      "B-16-061-4RM-20240320-05"
+     ],
+     "route": "on_call_contractor",
+     "assignee": "D6-CONTRACTOR",
+     "why_together": "Single critical steel defect requiring structural repair.",
+     "why_separate": "Urgency and structural nature prevent combining with routine paint or advertised-contract items.",
+     "reasons": [
+      {
+       "text": "Critical severity and ASAP urgency on compromised load path",
+       "source": "finding:B-16-061-4RM-20240320-05"
+      },
+      {
+       "text": "Structural steel repair assigned to on-call contractor",
+       "source": "rule:crew-limits"
+      }
+     ],
+     "interim_action": "Install lane closure or temporary shoring and post load restriction until repair begins."
+    },
+    {
+     "title": "Spot paint corroded fascia beams",
+     "finding_ids": [
+      "B-16-061-4RM-20240320-03"
+     ],
+     "route": "district_crew",
+     "assignee": "D6-BRG1",
+     "why_together": "Single paint-system deficiency that matches district crew capability.",
+     "why_separate": "Crew work type and moderate priority keep it separate from structural contract work.",
+     "reasons": [
+      {
+       "text": "Spot-paint work type allowed for district crew",
+       "source": "finding:B-16-061-4RM-20240320-03"
+      },
+      {
+       "text": "District crews limited to non-structural items",
+       "source": "rule:crew-limits"
+      }
+     ],
+     "interim_action": null
+    },
+    {
+     "title": "Steel flange repair and abutment crack sealing",
+     "finding_ids": [
+      "B-16-061-4RM-20240320-02",
+      "B-16-061-4RM-20240320-04"
+     ],
+     "route": "advertised_contract",
+     "assignee": null,
+     "why_together": "Both require structural or substructure work that must be advertised; deadlines are comparable.",
+     "why_separate": "Different from the ASAP critical item and from crew-performed painting.",
+     "reasons": [
+      {
+       "text": "Structural steel and substructure work assigned to advertised contract when not ASAP",
+       "source": "rule:crew-limits"
+      },
+      {
+       "text": "Moderate and minor severity with 2025-2026 due dates",
+       "source": "finding:B-16-061-4RM-20240320-02"
+      },
+      {
+       "text": "Minor severity with 2026 due date",
+       "source": "finding:B-16-061-4RM-20240320-04"
+      }
+     ],
+     "interim_action": null
+    }
+   ],
+   "checks": [
+    {
+     "ok": true,
+     "text": "Each of the 4 open deficiencies is in exactly one work order"
+    },
+    {
+     "ok": true,
+     "text": "Every assignee is a District 6 crew or contractor in the crew calendar"
+    },
+    {
+     "ok": true,
+     "text": "Crew work orders hold only work in the crews’ CAN_DO list"
+    },
+    {
+     "ok": true,
+     "text": "No urgent deficiency waits on routine work"
+    },
+    {
+     "ok": true,
+     "text": "All 7 citations point at real records"
+    }
+   ],
+   "corrected": []
+  },
+  "P-10-065_0B3_Pittsfield_routine_2024-09-18.pdf": {
+   "report": "P-10-065_0B3_Pittsfield_routine_2024-09-18.pdf",
+   "source": "grok",
+   "model": "grok-4.3",
+   "ranAt": "2026-12-05T17:08:03.153Z",
+   "seconds": 13.5,
+   "summary": "Split the five open deficiencies into two advertised-contract work orders because all involve structural steel, substructure or scour work that district crews cannot perform and none qualify as ASAP/urgent; grouped the four related abutment-area items together and kept the steel-beam item separate.",
+   "plans": [
+    {
+     "title": "Abutment wingwall, stem, scour and bank repair",
+     "finding_ids": [
+      "P-10-065-0B3-20240918-03",
+      "P-10-065-0B3-20240918-04",
+      "P-10-065-0B3-20240918-05",
+      "P-10-065-0B3-20240918-06"
+     ],
+     "route": "advertised_contract",
+     "assignee": null,
+     "why_together": "All four items are moderate-severity substructure and scour problems at the same abutment that can be addressed under one contract.",
+     "why_separate": "Substructure and scour work cannot be performed by district crews and is not urgent enough for the on-call contractor.",
+     "reasons": [
+      {
+       "text": "Wingwalls, abutments and scour require contract work per crew limits.",
+       "source": "rule:crew-limits"
+      },
+      {
+       "text": "Prioritize urgency does not trigger on-call contractor routing.",
+       "source": "rule:urgency-codes"
+      },
+      {
+       "text": "All items share the same abutment location and similar deadlines.",
+       "source": "judgment"
+      }
+     ],
+     "interim_action": null
+    },
+    {
+     "title": "Steel beam flange section loss repair",
+     "finding_ids": [
+      "P-10-065-0B3-20240918-02"
+     ],
+     "route": "advertised_contract",
+     "assignee": null,
+     "why_together": "Single deficiency requiring structural steel repair.",
+     "why_separate": "Different work type and location from the abutment and channel items.",
+     "reasons": [
+      {
+       "text": "Section loss on steel beams requires structural steel repair, which district crews cannot perform.",
+       "source": "finding:P-10-065-0B3-20240918-02"
+      },
+      {
+       "text": "Rule requires advertised contract for structural steel work that is not ASAP.",
+       "source": "rule:crew-limits"
+      },
+      {
+       "text": "Urgency is Schedule, so not routed to on-call contractor.",
+       "source": "rule:urgency-codes"
+      }
+     ],
+     "interim_action": null
+    }
+   ],
+   "checks": [
+    {
+     "ok": true,
+     "text": "Each of the 5 open deficiencies is in exactly one work order"
+    },
+    {
+     "ok": true,
+     "text": "Every assignee is a District 1 crew or contractor in the crew calendar"
+    },
+    {
+     "ok": true,
+     "text": "Crew work orders hold only work in the crews’ CAN_DO list"
+    },
+    {
+     "ok": true,
+     "text": "No urgent deficiency waits on routine work"
+    },
+    {
+     "ok": true,
+     "text": "All 6 citations point at real records"
+    }
+   ],
+   "corrected": []
+  },
+  "B-16-081_3HP_Boston_routine_2024-12-05.pdf": {
+   "report": "B-16-081_3HP_Boston_routine_2024-12-05.pdf",
+   "source": "grok",
+   "model": "grok-4.3",
+   "ranAt": "2026-12-05T17:08:03.663Z",
+   "seconds": 14,
+   "summary": "Split into four work orders: ASAP substructure repairs to on-call contractor; structural steel section loss to advertised contract; ASAP sign installation and Prioritize bearing cleaning each to separate district crews because different urgency and deadlines prevent merging.",
+   "plans": [
+    {
+     "title": "Install bridge posting signs",
+     "finding_ids": [
+      "B-16-081-3HP-20241205-08"
+     ],
+     "route": "district_crew",
+     "assignee": "D6-BRG1",
+     "why_together": "Single deficiency suitable for one crew visit.",
+     "why_separate": "ASAP urgency and different work type from bearing cleaning.",
+     "reasons": [
+      {
+       "text": "ASAP posting signs must be installed promptly.",
+       "source": "finding:B-16-081-3HP-20241205-08"
+      },
+      {
+       "text": "Signs are within district crew capabilities.",
+       "source": "rule:crew-limits"
+      }
+     ],
+     "interim_action": null
+    },
+    {
+     "title": "Substructure repairs at abutments and wingwalls",
+     "finding_ids": [
+      "B-16-081-3HP-20241205-05",
+      "B-16-081-3HP-20241205-06",
+      "B-16-081-3HP-20241205-07"
+     ],
+     "route": "on_call_contractor",
+     "assignee": "D6-CONTRACTOR",
+     "why_together": "All are substructure defects with ASAP urgency and similar scope requiring structural repair.",
+     "why_separate": "Substructure and steel work cannot be performed by district crews; separate from steel because different repair type and contractor booking.",
+     "reasons": [
+      {
+       "text": "Substructure defects require on-call contractor for ASAP structural repairs.",
+       "source": "rule:crew-limits"
+      },
+      {
+       "text": "Three ASAP substructure findings grouped for single mobilization.",
+       "source": "judgment"
+      }
+     ],
+     "interim_action": "Lane restriction and monitoring until repairs begin."
+    },
+    {
+     "title": "Clean and lubricate bearings",
+     "finding_ids": [
+      "B-16-081-3HP-20241205-03"
+     ],
+     "route": "district_crew",
+     "assignee": "D6-BRG2",
+     "why_together": "Single deficiency suitable for one crew visit.",
+     "why_separate": "Prioritize deadline differs from ASAP items and cannot merge with substructure or steel work.",
+     "reasons": [
+      {
+       "text": "Bearings cleaning allowed for district crew.",
+       "source": "rule:crew-limits"
+      },
+      {
+       "text": "Prioritize urgency allows scheduling flexibility.",
+       "source": "rule:urgency-codes"
+      }
+     ],
+     "interim_action": null
+    },
+    {
+     "title": "Repair section loss on steel beams",
+     "finding_ids": [
+      "B-16-081-3HP-20241205-04"
+     ],
+     "route": "advertised_contract",
+     "assignee": null,
+     "why_together": "Single steel deficiency.",
+     "why_separate": "Structural steel repair not permitted for district crews and not grouped with substructure because different contract type and lower urgency.",
+     "reasons": [
+      {
+       "text": "Section loss is structural steel repair requiring advertised contract.",
+       "source": "rule:crew-limits"
+      },
+      {
+       "text": "Prioritize urgency does not require on-call contractor.",
+       "source": "rule:urgency-codes"
+      }
+     ],
+     "interim_action": null
+    }
+   ],
+   "checks": [
+    {
+     "ok": true,
+     "text": "Each of the 6 open deficiencies is in exactly one work order"
+    },
+    {
+     "ok": true,
+     "text": "Every assignee is a District 6 crew or contractor in the crew calendar"
+    },
+    {
+     "ok": true,
+     "text": "Crew work orders hold only work in the crews’ CAN_DO list"
+    },
+    {
+     "ok": true,
+     "text": "No urgent deficiency waits on routine work"
+    },
+    {
+     "ok": true,
+     "text": "All 8 citations point at real records"
+    }
+   ],
+   "corrected": []
+  },
+  "B-16-649_91G_Boston_routine_2024-12-14.pdf": {
+   "report": "B-16-649_91G_Boston_routine_2024-12-14.pdf",
+   "source": "grok",
+   "model": "grok-4.3",
+   "ranAt": "2026-12-05T17:08:04.346Z",
+   "seconds": 14.7,
+   "summary": "Split into two work orders: district crew handles the railing repair (matches crew capabilities); the diaphragm and pier work go together to advertised contract (both structural/substructure, same priority and assignee, neither urgent enough for on-call).",
+   "plans": [
+    {
+     "title": "Repair collision-damaged bridge railing",
+     "finding_ids": [
+      "B-16-649-91G-20241214-01"
+     ],
+     "route": "district_crew",
+     "assignee": "D6-BRG1",
+     "why_together": "Single deficiency that a district crew can complete in one visit.",
+     "why_separate": "Requires district crew; the other two deficiencies need contract work.",
+     "reasons": [
+      {
+       "text": "Railing repair after collision matches district crew capabilities per crew limits.",
+       "source": "rule:crew-limits"
+      },
+      {
+       "text": "Finding lists explicit crew work type for railing repair.",
+       "source": "finding:B-16-649-91G-20241214-01"
+      },
+      {
+       "text": "Engineering judgment to assign to available district bridge crew.",
+       "source": "judgment"
+      }
+     ],
+     "interim_action": null
+    },
+    {
+     "title": "Repair diaphragm bolts and pier cap spalling",
+     "finding_ids": [
+      "B-16-649-91G-20241214-02",
+      "B-16-649-91G-20241214-03"
+     ],
+     "route": "advertised_contract",
+     "assignee": null,
+     "why_together": "Both are structural and substructure repairs that must go to contract; same schedule urgency and deadline so they can be combined in one advertised contract package.",
+     "why_separate": "Neither can be done by district crew and neither meets ASAP threshold for on-call contractor.",
+     "reasons": [
+      {
+       "text": "Diaphragm and pier work are structural steel and substructure repairs outside district crew scope.",
+       "source": "rule:crew-limits"
+      },
+      {
+       "text": "Both deficiencies are Schedule/minor so use advertised contract rather than on-call.",
+       "source": "rule:crew-limits"
+      },
+      {
+       "text": "Similar deadlines and no urgency difference allows merging under one contract.",
+       "source": "judgment"
+      }
+     ],
+     "interim_action": null
+    }
+   ],
+   "checks": [
+    {
+     "ok": true,
+     "text": "Each of the 3 open deficiencies is in exactly one work order"
+    },
+    {
+     "ok": true,
+     "text": "Every assignee is a District 6 crew or contractor in the crew calendar"
+    },
+    {
+     "ok": true,
+     "text": "Crew work orders hold only work in the crews’ CAN_DO list"
+    },
+    {
+     "ok": true,
+     "text": "No urgent deficiency waits on routine work"
+    },
+    {
+     "ok": true,
+     "text": "All 6 citations point at real records"
+    }
+   ],
+   "corrected": []
+  },
+  "B-16-177_2KY_Boston_routine_2024-11-23.pdf": {
+   "report": "B-16-177_2KY_Boston_routine_2024-11-23.pdf",
+   "source": "grok",
+   "model": "grok-4.3",
+   "ranAt": "2026-12-05T17:08:05.547Z",
+   "seconds": 15.9,
+   "summary": "Three deficiencies split into two work orders: debris removal assigned to a district crew because it matches crew capabilities and work type; steel corrosion and wingwall issues combined into one advertised contract because both require contract work per crew limits and are non-urgent.",
+   "plans": [
+    {
+     "title": "Channel debris removal",
+     "finding_ids": [
+      "B-16-177-2KY-20241123-03"
+     ],
+     "route": "district_crew",
+     "assignee": "D6-BRG3",
+     "why_together": "Single deficiency that district crews can perform.",
+     "why_separate": "Different assignee from the contract work; crew work type matches district crews.",
+     "reasons": [
+      {
+       "text": "Debris removal matches district crew capabilities and has explicit crew work type.",
+       "source": "finding:B-16-177-2KY-20241123-03"
+      },
+      {
+       "text": "District crews cannot perform structural steel or substructure work.",
+       "source": "rule:crew-limits"
+      }
+     ],
+     "interim_action": null
+    },
+    {
+     "title": "Fascia beam painting and wingwall repair",
+     "finding_ids": [
+      "B-16-177-2KY-20241123-01",
+      "B-16-177-2KY-20241123-02"
+     ],
+     "route": "advertised_contract",
+     "assignee": null,
+     "why_together": "Both are steel and substructure items that must go to contract; similar minor schedule urgency and deadlines allow single contract package.",
+     "why_separate": "Requires advertised contract rather than district crew or on-call contractor per rules for non-urgent structural and substructure work.",
+     "reasons": [
+      {
+       "text": "Steel corrosion and wingwall rotation are structural steel and substructure items.",
+       "source": "finding:B-16-177-2KY-20241123-01"
+      },
+      {
+       "text": "Steel corrosion and wingwall rotation are structural steel and substructure items.",
+       "source": "finding:B-16-177-2KY-20241123-02"
+      },
+      {
+       "text": "Non-urgent structural, steel and substructure work goes to advertised contract.",
+       "source": "rule:crew-limits"
+      }
+     ],
+     "interim_action": null
+    }
+   ],
+   "checks": [
+    {
+     "ok": true,
+     "text": "Each of the 3 open deficiencies is in exactly one work order"
+    },
+    {
+     "ok": true,
+     "text": "Every assignee is a District 6 crew or contractor in the crew calendar"
+    },
+    {
+     "ok": true,
+     "text": "Crew work orders hold only work in the crews’ CAN_DO list"
+    },
+    {
+     "ok": true,
+     "text": "No urgent deficiency waits on routine work"
+    },
+    {
+     "ok": true,
+     "text": "All 5 citations point at real records"
+    }
+   ],
+   "corrected": []
+  },
+  "B-16-052_4FE_Boston_routine_2024-08-03.pdf": {
+   "report": "B-16-052_4FE_Boston_routine_2024-08-03.pdf",
+   "source": "grok",
+   "model": "grok-4.3",
+   "ranAt": "2026-12-05T17:08:12.278Z",
+   "seconds": 9.8,
+   "summary": "All six open deficiencies were placed in a single work order for the on-call contractor because they are steel and substructure repairs that district crews cannot perform and all carry ASAP urgency.",
+   "plans": [
+    {
+     "title": "Steel beam corrosion repairs and substructure fixes",
+     "finding_ids": [
+      "B-16-052-4FE-20240803-04",
+      "B-16-052-4FE-20240803-05",
+      "B-16-052-4FE-20240803-06",
+      "B-16-052-4FE-20240803-07",
+      "B-16-052-4FE-20240803-08",
+      "B-16-052-4FE-20240803-09"
+     ],
+     "route": "on_call_contractor",
+     "assignee": "D6-CONTRACTOR",
+     "why_together": "All six items are severe structural steel or substructure defects with the same ASAP deadline and can be completed together by one contractor crew in a single mobilization.",
+     "why_separate": "No other work orders exist; district crews are barred from structural steel and substructure work.",
+     "reasons": [
+      {
+       "text": "Paint failure, rusted bolts, section loss, wingwall rotation, abutment cracks and spalled seats all require structural steel or substructure repair.",
+       "source": "finding:B-16-052-4FE-20240803-04"
+      },
+      {
+       "text": "Structural steel repair, bearing replacement, scour countermeasures (contract required).",
+       "source": "rule:crew-limits"
+      },
+      {
+       "text": "ASAP urgency on all items.",
+       "source": "finding:B-16-052-4FE-20240803-04"
+      }
+     ],
+     "interim_action": null
+    }
+   ],
+   "checks": [
+    {
+     "ok": true,
+     "text": "Each of the 6 open deficiencies is in exactly one work order"
+    },
+    {
+     "ok": true,
+     "text": "Every assignee is a District 6 crew or contractor in the crew calendar"
+    },
+    {
+     "ok": true,
+     "text": "Crew work orders hold only work in the crews’ CAN_DO list"
+    },
+    {
+     "ok": true,
+     "text": "No urgent deficiency waits on routine work"
+    },
+    {
+     "ok": true,
+     "text": "All 3 citations point at real records"
+    }
+   ],
+   "corrected": []
+  },
+  "C-01-031_4DR_Cambridge_routine_2025-02-07.pdf": {
+   "report": "C-01-031_4DR_Cambridge_routine_2025-02-07.pdf",
+   "source": "grok",
+   "model": "grok-4.3",
+   "ranAt": "2026-12-05T17:08:13.299Z",
+   "seconds": 23.7,
+   "summary": "Split six open deficiencies into three work orders by assignee and urgency: district crew handles railing, painting and bearings cleaning together; on-call contractor takes the structural steel diaphragm repair; advertised contract covers the two substructure items.",
+   "plans": [
+    {
+     "title": "Railing repair, spot painting and bearing cleaning",
+     "finding_ids": [
+      "C-01-031-4DR-20250207-03",
+      "C-01-031-4DR-20250207-05",
+      "C-01-031-4DR-20250207-06"
+     ],
+     "route": "district_crew",
+     "assignee": "D6-BRG1",
+     "why_together": "All three items match district crew capabilities and can be completed in one visit.",
+     "why_separate": "The diaphragm repair requires structural steel work that crews cannot perform, and the substructure items must go to advertised contract.",
+     "reasons": [
+      {
+       "text": "Railing repair matches crew scope and has crew work type",
+       "source": "finding:C-01-031-4DR-20250207-03"
+      },
+      {
+       "text": "Spot painting matches crew scope and has crew work type",
+       "source": "finding:C-01-031-4DR-20250207-05"
+      },
+      {
+       "text": "Bearing cleaning matches crew scope and has crew work type",
+       "source": "finding:C-01-031-4DR-20250207-06"
+      },
+      {
+       "text": "Crew limits rule",
+       "source": "rule:crew-limits"
+      }
+     ],
+     "interim_action": null
+    },
+    {
+     "title": "Diaphragm connection repair",
+     "finding_ids": [
+      "C-01-031-4DR-20250207-04"
+     ],
+     "route": "on_call_contractor",
+     "assignee": "D6-CONTRACTOR",
+     "why_together": "Single structural steel deficiency assigned to on-call contractor per rules.",
+     "why_separate": "Requires structural steel repair that district crews cannot do; urgency is ASAP so on-call rather than advertised contract.",
+     "reasons": [
+      {
+       "text": "Rusted-through bolts on diaphragms is structural steel repair",
+       "source": "finding:C-01-031-4DR-20250207-04"
+      },
+      {
+       "text": "Crew limits rule",
+       "source": "rule:crew-limits"
+      },
+      {
+       "text": "ASAP urgency",
+       "source": "finding:C-01-031-4DR-20250207-04"
+      }
+     ],
+     "interim_action": null
+    },
+    {
+     "title": "Abutment and wingwall repairs",
+     "finding_ids": [
+      "C-01-031-4DR-20250207-07",
+      "C-01-031-4DR-20250207-08"
+     ],
+     "route": "advertised_contract",
+     "assignee": null,
+     "why_together": "Both are substructure items with the same Prioritize urgency and no crew work type.",
+     "why_separate": "Substructure work without crew work type goes to advertised contract; differs from crew and on-call assignments.",
+     "reasons": [
+      {
+       "text": "Abutment cracks are substructure",
+       "source": "finding:C-01-031-4DR-20250207-07"
+      },
+      {
+       "text": "Wingwall rotation is substructure",
+       "source": "finding:C-01-031-4DR-20250207-08"
+      },
+      {
+       "text": "Crew limits rule",
+       "source": "rule:crew-limits"
+      }
+     ],
+     "interim_action": null
+    }
+   ],
+   "checks": [
+    {
+     "ok": true,
+     "text": "Each of the 6 open deficiencies is in exactly one work order"
+    },
+    {
+     "ok": true,
+     "text": "Every assignee is a District 6 crew or contractor in the crew calendar"
+    },
+    {
+     "ok": true,
+     "text": "Crew work orders hold only work in the crews’ CAN_DO list"
+    },
+    {
+     "ok": true,
+     "text": "No urgent deficiency waits on routine work"
+    },
+    {
+     "ok": true,
+     "text": "All 10 citations point at real records"
+    }
+   ],
+   "corrected": []
+  },
+  "B-16-671_8TL_Boston_routine_2024-09-05.pdf": {
+   "report": "B-16-671_8TL_Boston_routine_2024-09-05.pdf",
+   "source": "grok",
+   "model": "grok-4.3",
+   "ranAt": "2026-12-05T17:08:16.388Z",
+   "seconds": 17.3,
+   "summary": "Split into two work orders because the deck spalls can be handled by a district crew while the diaphragm bolts and abutment cracks require an advertised contract; the two contract items are combined as they can be addressed together.",
+   "plans": [
+    {
+     "title": "Deck spall patching",
+     "finding_ids": [
+      "B-16-671-8TL-20240905-01"
+     ],
+     "route": "district_crew",
+     "assignee": "D6-BRG1",
+     "why_together": "Single deficiency suitable for one crew visit.",
+     "why_separate": "Requires district crew; the other items need contract work crews cannot perform.",
+     "reasons": [
+      {
+       "text": "Deck patching is within district crew capabilities per crew limits.",
+       "source": "rule:crew-limits"
+      },
+      {
+       "text": "Winter rule restricts deck concrete work until April.",
+       "source": "rule:winter"
+      },
+      {
+       "text": "Only this item has a crew work type for deck patching.",
+       "source": "finding:B-16-671-8TL-20240905-01"
+      }
+     ],
+     "interim_action": null
+    },
+    {
+     "title": "Diaphragm bolt replacement and abutment crack sealing",
+     "finding_ids": [
+      "B-16-671-8TL-20240905-02",
+      "B-16-671-8TL-20240905-03"
+     ],
+     "route": "advertised_contract",
+     "assignee": null,
+     "why_together": "Both are non-urgent structural and substructure repairs that can be completed under one advertised contract.",
+     "why_separate": "Cannot be merged with deck work because district crews are not authorized for steel or substructure repairs.",
+     "reasons": [
+      {
+       "text": "Rusted-through bolts are structural steel repair, outside district crew scope.",
+       "source": "rule:crew-limits"
+      },
+      {
+       "text": "Abutment cracks are substructure work assigned to advertised contract when not urgent.",
+       "source": "rule:crew-limits"
+      },
+      {
+       "text": "Both deficiencies are Schedule urgency and can share one contract.",
+       "source": "judgment"
+      }
+     ],
+     "interim_action": null
+    }
+   ],
+   "checks": [
+    {
+     "ok": true,
+     "text": "Each of the 3 open deficiencies is in exactly one work order"
+    },
+    {
+     "ok": true,
+     "text": "Every assignee is a District 6 crew or contractor in the crew calendar"
+    },
+    {
+     "ok": true,
+     "text": "Crew work orders hold only work in the crews’ CAN_DO list"
+    },
+    {
+     "ok": true,
+     "text": "No urgent deficiency waits on routine work"
+    },
+    {
+     "ok": true,
+     "text": "All 6 citations point at real records"
+    }
+   ],
+   "corrected": []
+  },
+  "C-01-039_4DN_Cambridge_routine_2024-06-03.pdf": {
+   "report": "C-01-039_4DN_Cambridge_routine_2024-06-03.pdf",
+   "source": "grok",
+   "model": "grok-4.3",
+   "ranAt": "2026-12-05T17:10:12.191Z",
+   "seconds": 29.8,
+   "summary": "Split the five open deficiencies into two work orders: one advertised contract for the structural steel and substructure items, and one district-crew work order for the two items that list a crew work type.",
+   "plans": [
+    {
+     "title": "Diaphragm bolt replacement, abutment crack repair, and pier cap spalling repair",
+     "finding_ids": [
+      "C-01-039-4DN-20240603-04",
+      "C-01-039-4DN-20240603-06",
+      "C-01-039-4DN-20240603-07"
+     ],
+     "route": "advertised_contract",
+     "assignee": null,
+     "why_together": "All three are structural steel or substructure repairs that must go to an advertised contract.",
+     "why_separate": "These items cannot be assigned to a district crew because they lack a crew work type and involve structural steel or substructure work.",
+     "reasons": [
+      {
+       "text": "structural steel and substructure work without crew work type goes to advertised contract",
+       "source": "rule:crew-limits"
+      },
+      {
+       "text": "diaphragm, abutment, and pier deficiencies",
+       "source": "finding:C-01-039-4DN-20240603-04"
+      },
+      {
+       "text": "diaphragm, abutment, and pier deficiencies",
+       "source": "finding:C-01-039-4DN-20240603-06"
+      },
+      {
+       "text": "diaphragm, abutment, and pier deficiencies",
+       "source": "finding:C-01-039-4DN-20240603-07"
+      }
+     ],
+     "interim_action": null
+    },
+    {
+     "title": "Spot paint fascia beams and remove channel debris",
+     "finding_ids": [
+      "C-01-039-4DN-20240603-05",
+      "C-01-039-4DN-20240603-08"
+     ],
+     "route": "district_crew",
+     "assignee": "D6-BRG1",
+     "why_together": "Both have an assigned crew work type and can be completed by the same district crew during one site visit.",
+     "why_separate": "These two items are separated from the advertised contract package because they list crew work types and can be performed by district crews.",
+     "reasons": [
+      {
+       "text": "items with crew work type assigned to district crew",
+       "source": "rule:crew-limits"
+      },
+      {
+       "text": "paint and debris removal work types",
+       "source": "finding:C-01-039-4DN-20240603-05"
+      },
+      {
+       "text": "paint and debris removal work types",
+       "source": "finding:C-01-039-4DN-20240603-08"
+      }
+     ],
+     "interim_action": null
+    }
+   ],
+   "checks": [
+    {
+     "ok": true,
+     "text": "Each of the 5 open deficiencies is in exactly one work order"
+    },
+    {
+     "ok": true,
+     "text": "Every assignee is a District 6 crew or contractor in the crew calendar"
+    },
+    {
+     "ok": true,
+     "text": "Crew work orders hold only work in the crews’ CAN_DO list"
+    },
+    {
+     "ok": true,
+     "text": "No urgent deficiency waits on routine work"
+    },
+    {
+     "ok": true,
+     "text": "All 7 citations point at real records"
+    }
+   ],
+   "corrected": []
+  },
+  "B-16-181_4EN_Boston_routine_2024-07-16.pdf": {
+   "report": "B-16-181_4EN_Boston_routine_2024-07-16.pdf",
+   "source": "grok",
+   "model": "grok-4.3",
+   "ranAt": "2026-12-05T17:08:21.656Z",
+   "seconds": 18.5,
+   "summary": "Split into three work orders: on-call contractor handles the three urgent substructure repairs together; two advertised-contract packages cover the steel repairs and the deck crack sealing (winter rule blocks district crews).",
+   "plans": [
+    {
+     "title": "Abutment and wingwall repairs",
+     "finding_ids": [
+      "B-16-181-4EN-20240716-05",
+      "B-16-181-4EN-20240716-06",
+      "B-16-181-4EN-20240716-07"
+     ],
+     "route": "on_call_contractor",
+     "assignee": "D6-CONTRACTOR",
+     "why_together": "All three are severe substructure defects with ASAP urgency that the on-call contractor is equipped to address in one mobilization.",
+     "why_separate": "Urgent substructure work cannot wait for the routine steel and deck items; also requires on-call rather than advertised contract.",
+     "reasons": [
+      {
+       "text": "Three substructure deficiencies are severe and ASAP",
+       "source": "finding:B-16-181-4EN-20240716-05"
+      },
+      {
+       "text": "Substructure and scour work with ASAP goes to on-call contractor",
+       "source": "rule:crew-limits"
+      },
+      {
+       "text": "Urgent work separated from routine to avoid delay",
+       "source": "judgment"
+      }
+     ],
+     "interim_action": "Install temporary shoring and lane restriction at abutments until repairs begin."
+    },
+    {
+     "title": "Steel beam repairs",
+     "finding_ids": [
+      "B-16-181-4EN-20240716-03",
+      "B-16-181-4EN-20240716-04"
+     ],
+     "route": "advertised_contract",
+     "assignee": null,
+     "why_together": "Both are moderate superstructure steel defects with the same priority deadline that require structural steel repair under one advertised contract.",
+     "why_separate": "Structural steel work cannot be performed by district crews and differs from the deck sealing scope.",
+     "reasons": [
+      {
+       "text": "Section loss and failed paint on steel beams require structural repair",
+       "source": "finding:B-16-181-4EN-20240716-04"
+      },
+      {
+       "text": "Structural steel repair goes to advertised contract",
+       "source": "rule:crew-limits"
+      }
+     ],
+     "interim_action": null
+    },
+    {
+     "title": "Deck crack sealing",
+     "finding_ids": [
+      "B-16-181-4EN-20240716-02"
+     ],
+     "route": "advertised_contract",
+     "assignee": null,
+     "why_together": "Single deficiency that matches a listed crew work type but is blocked by winter restrictions.",
+     "why_separate": "Winter rule prevents district-crew execution; separate from steel scope in the other advertised package.",
+     "reasons": [
+      {
+       "text": "Map cracking with crew work type Seal deck cracks",
+       "source": "finding:B-16-181-4EN-20240716-02"
+      },
+      {
+       "text": "Winter rule blocks seal deck cracks for crews Dec-Mar",
+       "source": "rule:winter"
+      }
+     ],
+     "interim_action": null
+    }
+   ],
+   "checks": [
+    {
+     "ok": true,
+     "text": "Each of the 6 open deficiencies is in exactly one work order"
+    },
+    {
+     "ok": true,
+     "text": "Every assignee is a District 6 crew or contractor in the crew calendar"
+    },
+    {
+     "ok": true,
+     "text": "Crew work orders hold only work in the crews’ CAN_DO list"
+    },
+    {
+     "ok": true,
+     "text": "No urgent deficiency waits on routine work"
+    },
+    {
+     "ok": true,
+     "text": "All 7 citations point at real records"
+    }
+   ],
+   "corrected": []
+  },
+  "W-22-007_AUH_West_Stockbridge_routine_2024-06-15.pdf": {
+   "report": "W-22-007_AUH_West_Stockbridge_routine_2024-06-15.pdf",
+   "source": "grok",
+   "model": "grok-4.3",
+   "ranAt": "2026-12-05T17:08:23.164Z",
+   "seconds": 19.5,
+   "summary": "Split into two work orders because the deck spall is a crew-work-type item that district crews can patch but is blocked by the winter rule, while the spalled bridge seat is substructure work that must go to advertised contract.",
+   "plans": [
+    {
+     "title": "Deck spall patching",
+     "finding_ids": [
+      "W-22-007-AUH-20240615-01"
+     ],
+     "route": "district_crew",
+     "assignee": "D1-BRG1",
+     "why_together": "Single deficiency that matches a crew work type.",
+     "why_separate": "Winter rule blocks district-crew deck work until April; the other deficiency is substructure work that crews cannot perform.",
+     "reasons": [
+      {
+       "text": "Deck spall has explicit crew work type for patching.",
+       "source": "finding:W-22-007-AUH-20240615-01"
+      },
+      {
+       "text": "Winter rule prohibits district crews from deck patching Dec-Mar.",
+       "source": "rule:winter"
+      },
+      {
+       "text": "Crew limits allow deck patching but not substructure repairs.",
+       "source": "rule:crew-limits"
+      }
+     ],
+     "interim_action": null
+    },
+    {
+     "title": "Spalled bridge seat repair",
+     "finding_ids": [
+      "W-22-007-AUH-20240615-02"
+     ],
+     "route": "advertised_contract",
+     "assignee": null,
+     "why_together": "Single deficiency.",
+     "why_separate": "Substructure work with reduced bearing area; crews are not allowed to perform it and it is not urgent enough for on-call contractor.",
+     "reasons": [
+      {
+       "text": "Spalled bridge seat affects bearing area on substructure.",
+       "source": "finding:W-22-007-AUH-20240615-02"
+      },
+      {
+       "text": "Substructure repairs require contract; not ASAP or urgent.",
+       "source": "rule:crew-limits"
+      }
+     ],
+     "interim_action": null
+    }
+   ],
+   "checks": [
+    {
+     "ok": true,
+     "text": "Each of the 2 open deficiencies is in exactly one work order"
+    },
+    {
+     "ok": true,
+     "text": "Every assignee is a District 1 crew or contractor in the crew calendar"
+    },
+    {
+     "ok": true,
+     "text": "Crew work orders hold only work in the crews’ CAN_DO list"
+    },
+    {
+     "ok": true,
+     "text": "No urgent deficiency waits on routine work"
+    },
+    {
+     "ok": true,
+     "text": "All 5 citations point at real records"
+    }
+   ],
+   "corrected": []
+  },
+  "S-10-034_09Q_Sheffield_routine_2024-05-19.pdf": {
+   "report": "S-10-034_09Q_Sheffield_routine_2024-05-19.pdf",
+   "source": "grok",
+   "model": "grok-4.3",
+   "ranAt": "2026-12-05T17:08:23.551Z",
+   "seconds": 10.3,
+   "summary": "Split into two work orders: district crew handles the deck crack sealing (winter-deferred), while the steel, substructure and scour items go together to advertised contract because they require contract work and share similar non-ASAP deadlines.",
+   "plans": [
+    {
+     "title": "Steel, substructure and scour repairs",
+     "finding_ids": [
+      "S-10-034-09Q-20240519-02",
+      "S-10-034-09Q-20240519-03",
+      "S-10-034-09Q-20240519-04",
+      "S-10-034-09Q-20240519-05"
+     ],
+     "route": "advertised_contract",
+     "assignee": null,
+     "why_together": "All require contract forces for steel repair, substructure and scour work with similar prioritize/schedule deadlines.",
+     "why_separate": "Cannot be done by district crew and not urgent enough for on-call contractor.",
+     "reasons": [
+      {
+       "text": "Section loss and rusted bolts are structural steel",
+       "source": "finding:S-10-034-09Q-20240519-02"
+      },
+      {
+       "text": "Wingwalls are substructure work",
+       "source": "finding:S-10-034-09Q-20240519-04"
+      },
+      {
+       "text": "Bank erosion is scour work",
+       "source": "finding:S-10-034-09Q-20240519-05"
+      },
+      {
+       "text": "Structural steel, substructure and scour go to advertised contract unless ASAP",
+       "source": "rule:crew-limits"
+      },
+      {
+       "text": "Prioritize and Schedule are not ASAP",
+       "source": "rule:urgency-codes"
+      }
+     ],
+     "interim_action": null
+    },
+    {
+     "title": "Deck crack sealing",
+     "finding_ids": [
+      "S-10-034-09Q-20240519-01"
+     ],
+     "route": "district_crew",
+     "assignee": "D1-BRG1",
+     "why_together": "Single deficiency that district crew can seal.",
+     "why_separate": "Requires district crew and is held until April by winter rule, unlike the contract items.",
+     "reasons": [
+      {
+       "text": "Seal deck cracks is a crew work type",
+       "source": "finding:S-10-034-09Q-20240519-01"
+      },
+      {
+       "text": "Winter rule restricts seal deck cracks Dec-Mar",
+       "source": "rule:winter"
+      },
+      {
+       "text": "Crew limits allow deck crack sealing",
+       "source": "rule:crew-limits"
+      }
+     ],
+     "interim_action": null
+    }
+   ],
+   "checks": [
+    {
+     "ok": true,
+     "text": "Each of the 5 open deficiencies is in exactly one work order"
+    },
+    {
+     "ok": true,
+     "text": "Every assignee is a District 1 crew or contractor in the crew calendar"
+    },
+    {
+     "ok": true,
+     "text": "Crew work orders hold only work in the crews’ CAN_DO list"
+    },
+    {
+     "ok": true,
+     "text": "No urgent deficiency waits on routine work"
+    },
+    {
+     "ok": true,
+     "text": "All 8 citations point at real records"
+    }
+   ],
+   "corrected": []
+  },
+  "B-16-596_5VR_Boston_routine_2024-05-25.pdf": {
+   "report": "B-16-596_5VR_Boston_routine_2024-05-25.pdf",
+   "source": "grok",
+   "model": "grok-4.3",
+   "ranAt": "2026-12-05T17:08:23.806Z",
+   "seconds": 18.3,
+   "summary": "Split into two work orders: deck crack sealing to a district crew (winter rule applies) and the two structural/substructure items together on one advertised contract (both non-urgent, same route and deadline).",
+   "plans": [
+    {
+     "title": "Seal deck cracks",
+     "finding_ids": [
+      "B-16-596-5VR-20240525-01"
+     ],
+     "route": "district_crew",
+     "assignee": "D6-BRG1",
+     "why_together": "Single deficiency matching crew capability and work type.",
+     "why_separate": "Winter rule restricts this work until April; other items require contract.",
+     "reasons": [
+      {
+       "text": "Crew can seal deck cracks",
+       "source": "finding:B-16-596-5VR-20240525-01"
+      },
+      {
+       "text": "Winter rule defers seal deck cracks Dec-Mar",
+       "source": "rule:winter"
+      },
+      {
+       "text": "Separate from contract work",
+       "source": "judgment"
+      }
+     ],
+     "interim_action": null
+    },
+    {
+     "title": "Repair section loss and abutment cracks",
+     "finding_ids": [
+      "B-16-596-5VR-20240525-02",
+      "B-16-596-5VR-20240525-03"
+     ],
+     "route": "advertised_contract",
+     "assignee": null,
+     "why_together": "Both structural steel and substructure repairs, same urgency and deadline, go to advertised contract.",
+     "why_separate": "Cannot be done by district crew; winter does not apply.",
+     "reasons": [
+      {
+       "text": "Section loss on steel requires contract",
+       "source": "finding:B-16-596-5VR-20240525-02"
+      },
+      {
+       "text": "Abutment cracks require contract",
+       "source": "finding:B-16-596-5VR-20240525-03"
+      },
+      {
+       "text": "Non-urgent structural/substructure to advertised contract",
+       "source": "rule:crew-limits"
+      }
+     ],
+     "interim_action": null
+    }
+   ],
+   "checks": [
+    {
+     "ok": true,
+     "text": "Each of the 3 open deficiencies is in exactly one work order"
+    },
+    {
+     "ok": true,
+     "text": "Every assignee is a District 6 crew or contractor in the crew calendar"
+    },
+    {
+     "ok": true,
+     "text": "Crew work orders hold only work in the crews’ CAN_DO list"
+    },
+    {
+     "ok": true,
+     "text": "No urgent deficiency waits on routine work"
+    },
+    {
+     "ok": true,
+     "text": "All 6 citations point at real records"
+    }
+   ],
+   "corrected": []
+  },
+  "B-28-004_0KH_Buckland_routine_2024-08-15.pdf": {
+   "report": "B-28-004_0KH_Buckland_routine_2024-08-15.pdf",
+   "source": "grok",
+   "model": "grok-4.3",
+   "ranAt": "2026-12-05T17:08:24.984Z",
+   "seconds": 23.4,
+   "summary": "Split into four work orders: deck potholes held for winter and sent to advertised contract; debris removal assigned to district crew D1-BRG1; steel section loss and scour sent together to on-call contractor; paint, wingwall and channel debris held separate for differing crews, urgency and winter limits.",
+   "plans": [
+    {
+     "title": "Deck pothole patching",
+     "finding_ids": [
+      "B-28-004-0KH-20240815-01",
+      "B-28-004-0KH-20240815-02"
+     ],
+     "route": "advertised_contract",
+     "assignee": null,
+     "why_together": "Both are severe ASAP deck potholes that use the same patch work type and share the same due date.",
+     "why_separate": "Winter rule blocks district crew deck work until April; ASAP urgency prevents waiting for routine items.",
+     "reasons": [
+      {
+       "text": "ASAP deck potholes with matching work type",
+       "source": "finding:B-28-004-0KH-20240815-01"
+      },
+      {
+       "text": "Winter rule blocks district crew deck patching Dec-Mar",
+       "source": "rule:winter"
+      }
+     ],
+     "interim_action": "Place temporary asphalt patches and post weight or speed restrictions until permanent repair."
+    },
+    {
+     "title": "Debris removal at upstream face",
+     "finding_ids": [
+      "B-28-004-0KH-20240815-07"
+     ],
+     "route": "district_crew",
+     "assignee": "D1-BRG1",
+     "why_together": "Single item that district crew is equipped to perform.",
+     "why_separate": "Matches district crew capability and is not blocked by winter rule; other items require different assignees or are held for winter.",
+     "reasons": [
+      {
+       "text": "Debris removal matches crew capability",
+       "source": "crew:D1-BRG1"
+      },
+      {
+       "text": "Prioritize urgency and crew work type present",
+       "source": "finding:B-28-004-0KH-20240815-07"
+      }
+     ],
+     "interim_action": null
+    },
+    {
+     "title": "Steel section loss repair and scour countermeasures",
+     "finding_ids": [
+      "B-28-004-0KH-20240815-04",
+      "B-28-004-0KH-20240815-08"
+     ],
+     "route": "on_call_contractor",
+     "assignee": "D1-CONTRACTOR",
+     "why_together": "Both are structural or scour items that on-call contractor is required to perform.",
+     "why_separate": "Requires on-call contractor per crew-limits rule; cannot be combined with deck or paint items assigned elsewhere.",
+     "reasons": [
+      {
+       "text": "Structural steel and scour work requires on-call contractor",
+       "source": "rule:crew-limits"
+      },
+      {
+       "text": "Section loss and undermining at abutment",
+       "source": "finding:B-28-004-0KH-20240815-04"
+      }
+     ],
+     "interim_action": "Install temporary shoring and monitor channel until contractor mobilizes."
+    },
+    {
+     "title": "Spot paint corroded fascia beams",
+     "finding_ids": [
+      "B-28-004-0KH-20240815-05"
+     ],
+     "route": "district_crew",
+     "assignee": "D1-BRG2",
+     "why_together": "Single paint item that matches a listed crew work type.",
+     "why_separate": "Separate from deck work (winter) and from structural/scour work (contractor); paint is not urgent enough to merge with ASAP items.",
+     "reasons": [
+      {
+       "text": "Spot paint matches crew work type",
+       "source": "finding:B-28-004-0KH-20240815-05"
+      },
+      {
+       "text": "Prioritize urgency only, no winter restriction on painting",
+       "source": "rule:winter"
+      }
+     ],
+     "interim_action": null
+    },
+    {
+     "title": "Wingwall rotation repair",
+     "finding_ids": [
+      "B-28-004-0KH-20240815-06"
+     ],
+     "route": "advertised_contract",
+     "assignee": null,
+     "why_together": "Single substructure item without crew work type.",
+     "why_separate": "Substructure work goes to advertised contract when not urgent; cannot merge with crew or on-call items.",
+     "reasons": [
+      {
+       "text": "Substructure work without crew work type",
+       "source": "finding:B-28-004-0KH-20240815-06"
+      },
+      {
+       "text": "Schedule urgency only",
+       "source": "rule:urgency-codes"
+      }
+     ],
+     "interim_action": null
+    }
+   ],
+   "checks": [
+    {
+     "ok": true,
+     "text": "Each of the 7 open deficiencies is in exactly one work order"
+    },
+    {
+     "ok": true,
+     "text": "Every assignee is a District 1 crew or contractor in the crew calendar"
+    },
+    {
+     "ok": true,
+     "text": "Crew work orders hold only work in the crews’ CAN_DO list"
+    },
+    {
+     "ok": true,
+     "text": "No urgent deficiency waits on routine work"
+    },
+    {
+     "ok": true,
+     "text": "All 10 citations point at real records"
+    }
+   ],
+   "corrected": []
+  },
+  "B-16-117_3HF_Boston_special_2023-12-03.pdf": {
+   "report": "B-16-117_3HF_Boston_special_2023-12-03.pdf",
+   "source": "grok",
+   "model": "grok-4.3",
+   "ranAt": "2026-12-05T17:08:27.583Z",
+   "seconds": 4.4,
+   "summary": "One ASAP structural substructure repair assigned to on-call contractor per crew limits and urgency rules; no other deficiencies to merge or split.",
+   "plans": [
+    {
+     "title": "Pier 1 cap repair",
+     "finding_ids": [
+      "B-16-117-3HF-20231203-01"
+     ],
+     "route": "on_call_contractor",
+     "assignee": "D6-CONTRACTOR",
+     "why_together": "Single deficiency.",
+     "why_separate": "Only open deficiency in report.",
+     "reasons": [
+      {
+       "text": "Substructure repair with section loss, ASAP urgency",
+       "source": "finding:B-16-117-3HF-20231203-01"
+      },
+      {
+       "text": "Structural/substructure work to on-call contractor when ASAP",
+       "source": "rule:crew-limits"
+      },
+      {
+       "text": "Bridge in district 06",
+       "source": "bridge"
+      }
+     ],
+     "interim_action": null
+    }
+   ],
+   "checks": [
+    {
+     "ok": true,
+     "text": "Each of the 1 open deficiencies is in exactly one work order"
+    },
+    {
+     "ok": true,
+     "text": "Every assignee is a District 6 crew or contractor in the crew calendar"
+    },
+    {
+     "ok": true,
+     "text": "Crew work orders hold only work in the crews’ CAN_DO list"
+    },
+    {
+     "ok": true,
+     "text": "No urgent deficiency waits on routine work"
+    },
+    {
+     "ok": true,
+     "text": "All 3 citations point at real records"
+    }
+   ],
+   "corrected": []
+  },
+  "S-17-039_4E6_Somerville_routine_2024-05-11.pdf": {
+   "report": "S-17-039_4E6_Somerville_routine_2024-05-11.pdf",
+   "source": "grok",
+   "model": "grok-4.3",
+   "ranAt": "2026-12-05T17:08:33.688Z",
+   "seconds": 17.3,
+   "summary": "All four open deficiencies are structural steel and substructure work with Prioritize urgency, so they go together into one advertised contract package.",
+   "plans": [
+    {
+     "title": "Steel beam repairs, painting, and substructure spalls",
+     "finding_ids": [
+      "S-17-039-4E6-20240511-02",
+      "S-17-039-4E6-20240511-03",
+      "S-17-039-4E6-20240511-04",
+      "S-17-039-4E6-20240511-05"
+     ],
+     "route": "advertised_contract",
+     "assignee": null,
+     "why_together": "All four items are structural steel and substructure repairs on the same bridge with identical priority and deadlines, so one advertised contract can address them in a single mobilization.",
+     "why_separate": "No other packages exist; these cannot be assigned to district crews or the on-call contractor because they are not ASAP or Immediate.",
+     "reasons": [
+      {
+       "text": "Section loss, failed paint, and substructure spalls are all structural or substructure work.",
+       "source": "finding:S-17-039-4E6-20240511-02"
+      },
+      {
+       "text": "Section loss, failed paint, and substructure spalls are all structural or substructure work.",
+       "source": "finding:S-17-039-4E6-20240511-03"
+      },
+      {
+       "text": "Section loss, failed paint, and substructure spalls are all structural or substructure work.",
+       "source": "finding:S-17-039-4E6-20240511-04"
+      },
+      {
+       "text": "Section loss, failed paint, and substructure spalls are all structural or substructure work.",
+       "source": "finding:S-17-039-4E6-20240511-05"
+      },
+      {
+       "text": "Prioritize urgency and non-deck/non-joint work routes to advertised contract, not district crew or on-call.",
+       "source": "rule:crew-limits"
+      },
+      {
+       "text": "Prioritize urgency and non-deck/non-joint work routes to advertised contract, not district crew or on-call.",
+       "source": "rule:urgency-codes"
+      }
+     ],
+     "interim_action": null
+    }
+   ],
+   "checks": [
+    {
+     "ok": true,
+     "text": "Each of the 4 open deficiencies is in exactly one work order"
+    },
+    {
+     "ok": true,
+     "text": "Every assignee is a District 4 crew or contractor in the crew calendar"
+    },
+    {
+     "ok": true,
+     "text": "Crew work orders hold only work in the crews’ CAN_DO list"
+    },
+    {
+     "ok": true,
+     "text": "No urgent deficiency waits on routine work"
+    },
+    {
+     "ok": true,
+     "text": "All 6 citations point at real records"
+    }
+   ],
+   "corrected": []
+  },
+  "H-05-010_010_Hancock_routine_2024-02-13.pdf": {
+   "report": "H-05-010_010_Hancock_routine_2024-02-13.pdf",
+   "source": "grok",
+   "model": "grok-4.3",
+   "ranAt": "2026-12-05T17:08:34.701Z",
+   "seconds": 13,
+   "summary": "All three open deficiencies require advertised contract work because they involve structural steel, substructure and scour items that district crews cannot perform; they share the same Schedule urgency and February 2026 deadline so they are packaged together.",
+   "plans": [
+    {
+     "title": "Diaphragm bolt repairs, wingwall stabilization and scour countermeasures",
+     "finding_ids": [
+      "H-05-010-010-20240213-02",
+      "H-05-010-010-20240213-03",
+      "H-05-010-010-20240213-04"
+     ],
+     "route": "advertised_contract",
+     "assignee": null,
+     "why_together": "All three items need contract-level structural steel, substructure and scour work and share identical Schedule urgency and due dates, so they can be handled under one advertised contract.",
+     "why_separate": "No other work orders exist; these items cannot be assigned to district crews or the on-call contractor because they are not urgent.",
+     "reasons": [
+      {
+       "text": "Diaphragm connections with rusted-through bolts require structural steel repair.",
+       "source": "finding:H-05-010-010-20240213-02"
+      },
+      {
+       "text": "Wingwall rotation and open joint is substructure work.",
+       "source": "finding:H-05-010-010-20240213-03"
+      },
+      {
+       "text": "Undermining at abutment footing is scour countermeasure work.",
+       "source": "finding:H-05-010-010-20240213-04"
+      },
+      {
+       "text": "District crews cannot perform structural steel, substructure or scour work; on-call contractor only when ASAP or urgent.",
+       "source": "rule:crew-limits"
+      },
+      {
+       "text": "All deficiencies are Minor/Schedule so they go to advertised contract rather than on-call.",
+       "source": "judgment"
+      }
+     ],
+     "interim_action": null
+    }
+   ],
+   "checks": [
+    {
+     "ok": true,
+     "text": "Each of the 3 open deficiencies is in exactly one work order"
+    },
+    {
+     "ok": true,
+     "text": "Every assignee is a District 1 crew or contractor in the crew calendar"
+    },
+    {
+     "ok": true,
+     "text": "Crew work orders hold only work in the crews’ CAN_DO list"
+    },
+    {
+     "ok": true,
+     "text": "No urgent deficiency waits on routine work"
+    },
+    {
+     "ok": true,
+     "text": "All 5 citations point at real records"
+    }
+   ],
+   "corrected": []
+  },
+  "S-17-036_3BK_Somerville_routine_2024-05-20.pdf": {
+   "report": "S-17-036_3BK_Somerville_routine_2024-05-20.pdf",
+   "source": "grok",
+   "model": "grok-4.3",
+   "ranAt": "2026-12-05T17:08:34.894Z",
+   "seconds": 22.6,
+   "summary": "Split five open deficiencies into three work orders by assignee and urgency: district crew handles only the one item they are allowed to do; on-call contractor takes the two ASAP steel items; advertised contract takes the two substructure items.",
+   "plans": [
+    {
+     "title": "Clean and lubricate frozen bearings",
+     "finding_ids": [
+      "S-17-036-3BK-20240520-03"
+     ],
+     "route": "district_crew",
+     "assignee": "D6-BRG1",
+     "why_together": "Single deficiency that district crew is allowed to perform.",
+     "why_separate": "No other deficiencies qualify for district crew under crew limits; steel and substructure work must go elsewhere.",
+     "reasons": [
+      {
+       "text": "Only deficiency with crew_work_type that crew can perform",
+       "source": "finding:S-17-036-3BK-20240520-03"
+      },
+      {
+       "text": "Crew limits allow bearings cleaning but not steel or substructure work",
+       "source": "rule:crew-limits"
+      }
+     ],
+     "interim_action": null
+    },
+    {
+     "title": "Address corroded fascia beams and section loss",
+     "finding_ids": [
+      "S-17-036-3BK-20240520-04",
+      "S-17-036-3BK-20240520-05"
+     ],
+     "route": "on_call_contractor",
+     "assignee": "D6-CONTRACTOR",
+     "why_together": "Both are ASAP steel deficiencies that on-call contractor is equipped to handle in one mobilization.",
+     "why_separate": "Different assignee and higher urgency than the substructure items; district crew cannot perform steel repairs.",
+     "reasons": [
+      {
+       "text": "ASAP urgency on steel elements requires on-call contractor",
+       "source": "rule:crew-limits"
+      },
+      {
+       "text": "Section loss and active corrosion are structural steel work",
+       "source": "finding:S-17-036-3BK-20240520-05"
+      }
+     ],
+     "interim_action": null
+    },
+    {
+     "title": "Repair pier cap spalling and abutment cracks",
+     "finding_ids": [
+      "S-17-036-3BK-20240520-06",
+      "S-17-036-3BK-20240520-07"
+     ],
+     "route": "advertised_contract",
+     "assignee": null,
+     "why_together": "Both are moderate substructure deficiencies with the same Prioritize urgency and must be done by contract.",
+     "why_separate": "Lower urgency and different route from the ASAP steel work; not eligible for district crew.",
+     "reasons": [
+      {
+       "text": "Substructure defects with Prioritize urgency go to advertised contract",
+       "source": "rule:crew-limits"
+      },
+      {
+       "text": "Both elements are substructure with matching severity and urgency",
+       "source": "finding:S-17-036-3BK-20240520-06"
+      }
+     ],
+     "interim_action": null
+    }
+   ],
+   "checks": [
+    {
+     "ok": true,
+     "text": "Each of the 5 open deficiencies is in exactly one work order"
+    },
+    {
+     "ok": true,
+     "text": "Every assignee is a District 4 crew or contractor in the crew calendar"
+    },
+    {
+     "ok": true,
+     "text": "Crew work orders hold only work in the crews’ CAN_DO list"
+    },
+    {
+     "ok": true,
+     "text": "No urgent deficiency waits on routine work"
+    },
+    {
+     "ok": true,
+     "text": "All 6 citations point at real records"
+    }
+   ],
+   "corrected": []
+  },
+  "N-05-009_0A1_New_Ashford_routine_2023-11-12.pdf": {
+   "report": "N-05-009_0A1_New_Ashford_routine_2023-11-12.pdf",
+   "source": "grok",
+   "model": "grok-4.3",
+   "ranAt": "2026-12-05T17:10:19.905Z",
+   "seconds": 6.9,
+   "summary": "All four deficiencies require contract work outside district crew limits and are assigned to one advertised contract because none qualify for on-call urgency.",
+   "plans": [
+    {
+     "title": "Steel painting, wingwall repair, pier cap repair and scour countermeasures",
+     "finding_ids": [
+      "N-05-009-0A1-20231112-03",
+      "N-05-009-0A1-20231112-04",
+      "N-05-009-0A1-20231112-05",
+      "N-05-009-0A1-20231112-06"
+     ],
+     "route": "advertised_contract",
+     "assignee": null,
+     "why_together": "All four items need structural steel, substructure or scour work that district crews cannot perform and none meet the ASAP threshold for on-call contractor.",
+     "why_separate": "This is the only package; no other work orders are needed.",
+     "reasons": [
+      {
+       "text": "Paint failure on fascia beams is structural steel work outside crew limits",
+       "source": "finding:N-05-009-0A1-20231112-03"
+      },
+      {
+       "text": "Wingwalls and pier cap are substructure items outside crew limits",
+       "source": "finding:N-05-009-0A1-20231112-04"
+      },
+      {
+       "text": "Wingwalls and pier cap are substructure items outside crew limits",
+       "source": "finding:N-05-009-0A1-20231112-05"
+      },
+      {
+       "text": "Scour undermining requires contract scour countermeasures",
+       "source": "finding:N-05-009-0A1-20231112-06"
+      },
+      {
+       "text": "Prioritize and Schedule urgencies do not trigger on-call assignment",
+       "source": "rule:crew-limits"
+      }
+     ],
+     "interim_action": null
+    }
+   ],
+   "checks": [
+    {
+     "ok": true,
+     "text": "Each of the 4 open deficiencies is in exactly one work order"
+    },
+    {
+     "ok": true,
+     "text": "Every assignee is a District 1 crew or contractor in the crew calendar"
+    },
+    {
+     "ok": true,
+     "text": "Crew work orders hold only work in the crews’ CAN_DO list"
+    },
+    {
+     "ok": true,
+     "text": "No urgent deficiency waits on routine work"
+    },
+    {
+     "ok": true,
+     "text": "All 5 citations point at real records"
+    }
+   ],
+   "corrected": []
+  },
+  "B-16-017_4X2_Boston_routine_2023-11-21.pdf": {
+   "report": "B-16-017_4X2_Boston_routine_2023-11-21.pdf",
+   "source": "grok",
+   "model": "grok-4.3",
+   "ranAt": "2026-12-05T17:08:36.673Z",
+   "seconds": 13.1,
+   "summary": "All three open deficiencies are structural/substructure repairs at the same priority level and deadline, so they form one advertised-contract work order; none qualify for district crews or the on-call contractor.",
+   "plans": [
+    {
+     "title": "Diaphragm, pier cap, and wingwall repairs",
+     "finding_ids": [
+      "B-16-017-4X2-20231121-02",
+      "B-16-017-4X2-20231121-04",
+      "B-16-017-4X2-20231121-05"
+     ],
+     "route": "advertised_contract",
+     "assignee": null,
+     "why_together": "All three are structural or substructure repairs with identical Moderate/Prioritize ratings and the same 2024 due date, so they can be handled together under one advertised contract.",
+     "why_separate": "None of the work qualifies for district crews under the crew-limits rule, and the Prioritize urgency does not trigger the on-call contractor.",
+     "reasons": [
+      {
+       "text": "Structural steel and substructure items go to advertised contract when not ASAP or Immediate",
+       "source": "rule:crew-limits"
+      },
+      {
+       "text": "All three deficiencies share the same Moderate severity and Prioritize urgency",
+       "source": "finding:B-16-017-4X2-20231121-02"
+      },
+      {
+       "text": "All three deficiencies share the same Moderate severity and Prioritize urgency",
+       "source": "finding:B-16-017-4X2-20231121-04"
+      },
+      {
+       "text": "All three deficiencies share the same Moderate severity and Prioritize urgency",
+       "source": "finding:B-16-017-4X2-20231121-05"
+      }
+     ],
+     "interim_action": null
+    }
+   ],
+   "checks": [
+    {
+     "ok": true,
+     "text": "Each of the 3 open deficiencies is in exactly one work order"
+    },
+    {
+     "ok": true,
+     "text": "Every assignee is a District 6 crew or contractor in the crew calendar"
+    },
+    {
+     "ok": true,
+     "text": "Crew work orders hold only work in the crews’ CAN_DO list"
+    },
+    {
+     "ok": true,
+     "text": "No urgent deficiency waits on routine work"
+    },
+    {
+     "ok": true,
+     "text": "All 4 citations point at real records"
+    }
+   ],
+   "corrected": []
+  },
+  "S-17-019_3GC_Somerville_routine_2024-05-09.pdf": {
+   "report": "S-17-019_3GC_Somerville_routine_2024-05-09.pdf",
+   "source": "grok",
+   "model": "grok-4.3",
+   "ranAt": "2026-12-05T17:08:37.449Z",
+   "seconds": 17,
+   "summary": "Both open deficiencies are minor scheduled items requiring structural steel and substructure repairs; they were combined into a single advertised-contract work order because they share the same assignee, urgency, and deadline.",
+   "plans": [
+    {
+     "title": "Beam flange section loss and abutment crack repairs",
+     "finding_ids": [
+      "S-17-019-3GC-20240509-02",
+      "S-17-019-3GC-20240509-03"
+     ],
+     "route": "advertised_contract",
+     "assignee": null,
+     "why_together": "Both are minor scheduled repairs involving structural steel and substructure that must be handled by advertised contract; they share the same deadline and can be addressed under one contract.",
+     "why_separate": "No other deficiencies exist; these cannot be assigned to district crews or the on-call contractor because they are not urgent.",
+     "reasons": [
+      {
+       "text": "Section loss on beams is structural steel repair",
+       "source": "finding:S-17-019-3GC-20240509-02"
+      },
+      {
+       "text": "Abutment cracks are substructure work",
+       "source": "finding:S-17-019-3GC-20240509-03"
+      },
+      {
+       "text": "District crews cannot perform structural steel or substructure repairs",
+       "source": "rule:crew-limits"
+      },
+      {
+       "text": "Non-urgent items go to advertised contract rather than on-call contractor",
+       "source": "judgment"
+      }
+     ],
+     "interim_action": null
+    }
+   ],
+   "checks": [
+    {
+     "ok": true,
+     "text": "Each of the 2 open deficiencies is in exactly one work order"
+    },
+    {
+     "ok": true,
+     "text": "Every assignee is a District 4 crew or contractor in the crew calendar"
+    },
+    {
+     "ok": true,
+     "text": "Crew work orders hold only work in the crews’ CAN_DO list"
+    },
+    {
+     "ok": true,
+     "text": "No urgent deficiency waits on routine work"
+    },
+    {
+     "ok": true,
+     "text": "All 4 citations point at real records"
+    }
+   ],
+   "corrected": []
+  },
+  "B-16-117_3HF_Boston_routine_2023-10-15.pdf": {
+   "report": "B-16-117_3HF_Boston_routine_2023-10-15.pdf",
+   "source": "grok",
+   "model": "grok-4.3",
+   "ranAt": "2026-12-05T17:08:45.217Z",
+   "seconds": 17.6,
+   "summary": "Split into two work orders: deck crack sealing assigned to a district crew (deferred by winter rule) and the two structural repairs grouped for the on-call contractor, as they require contract work and share similar priority.",
+   "plans": [
+    {
+     "title": "Seal deck cracks",
+     "finding_ids": [
+      "B-16-117-3HF-20231015-02"
+     ],
+     "route": "district_crew",
+     "assignee": "D6-BRG1",
+     "why_together": "Single deficiency that a district crew can address with crack sealing.",
+     "why_separate": "Requires district crew and is held until April by the winter rule, unlike the structural items that need a contractor now.",
+     "reasons": [
+      {
+       "text": "Deck map cracking with crew work type for sealing",
+       "source": "finding:B-16-117-3HF-20231015-02"
+      },
+      {
+       "text": "Winter rule restricts seal deck cracks Dec-Mar",
+       "source": "rule:winter"
+      },
+      {
+       "text": "District crew can perform deck crack sealing",
+       "source": "rule:crew-limits"
+      }
+     ],
+     "interim_action": null
+    },
+    {
+     "title": "Structural repairs to beams and pier cap",
+     "finding_ids": [
+      "B-16-117-3HF-20231015-03",
+      "B-16-117-3HF-20231015-05"
+     ],
+     "route": "on_call_contractor",
+     "assignee": "D6-CONTRACTOR",
+     "why_together": "Both are structural repairs (steel section loss and concrete spalling with rebar) that the on-call contractor can handle in one mobilization.",
+     "why_separate": "Cannot be done by district crews per crew limits and do not involve winter-restricted deck work.",
+     "reasons": [
+      {
+       "text": "Section loss on steel beams requires structural repair",
+       "source": "finding:B-16-117-3HF-20231015-03"
+      },
+      {
+       "text": "Pier cap spalling with exposed rebar is structural concrete work",
+       "source": "finding:B-16-117-3HF-20231015-05"
+      },
+      {
+       "text": "District crews cannot perform structural steel or similar repairs",
+       "source": "rule:crew-limits"
+      }
+     ],
+     "interim_action": null
+    }
+   ],
+   "checks": [
+    {
+     "ok": true,
+     "text": "Each of the 3 open deficiencies is in exactly one work order"
+    },
+    {
+     "ok": true,
+     "text": "Every assignee is a District 6 crew or contractor in the crew calendar"
+    },
+    {
+     "ok": true,
+     "text": "Crew work orders hold only work in the crews’ CAN_DO list"
+    },
+    {
+     "ok": true,
+     "text": "No urgent deficiency waits on routine work"
+    },
+    {
+     "ok": true,
+     "text": "All 6 citations point at real records"
+    }
+   ],
+   "corrected": []
+  },
+  "B-03-052_0DA_Becket_routine_2023-04-05.pdf": {
+   "report": "B-03-052_0DA_Becket_routine_2023-04-05.pdf",
+   "source": "grok",
+   "model": "grok-4.3",
+   "ranAt": "2026-12-05T17:08:46.102Z",
+   "seconds": 8.7,
+   "summary": "Split into three work orders: one district crew job for the two clean/lube and spot-paint items that match allowed crew work types; one on-call contractor job for the rusted-through diaphragm bolts (structural steel, ASAP); one advertised contract for the two Schedule substructure and scour items.",
+   "plans": [
+    {
+     "title": "Clean and lubricate bearings; spot paint fascia beams",
+     "finding_ids": [
+      "B-03-052-0DA-20230405-04",
+      "B-03-052-0DA-20230405-05"
+     ],
+     "route": "district_crew",
+     "assignee": "D1-BRG1",
+     "why_together": "Both items match district crew capabilities and can be completed in one site visit.",
+     "why_separate": "The remaining deficiencies require either structural steel work or scour/substructure repairs that crews cannot perform.",
+     "reasons": [
+      {
+       "text": "Crew work types allow cleaning bearings and spot painting",
+       "source": "finding:B-03-052-0DA-20230405-04"
+      },
+      {
+       "text": "Crew work types allow cleaning bearings and spot painting",
+       "source": "finding:B-03-052-0DA-20230405-05"
+      },
+      {
+       "text": "Crew limits prohibit structural steel and scour work",
+       "source": "rule:crew-limits"
+      }
+     ],
+     "interim_action": null
+    },
+    {
+     "title": "Repair diaphragm connections with rusted-through bolts",
+     "finding_ids": [
+      "B-03-052-0DA-20230405-03"
+     ],
+     "route": "on_call_contractor",
+     "assignee": "D1-CONTRACTOR",
+     "why_together": "Single structural steel deficiency that must be handled by the on-call contractor.",
+     "why_separate": "Other ASAP items are within district crew scope; Schedule items go to advertised contract.",
+     "reasons": [
+      {
+       "text": "Rusted-through bolts are structural steel repair, no crew work type listed",
+       "source": "finding:B-03-052-0DA-20230405-03"
+      },
+      {
+       "text": "ASAP structural steel goes to on-call contractor",
+       "source": "rule:crew-limits"
+      }
+     ],
+     "interim_action": null
+    },
+    {
+     "title": "Repair pier cap spalling and address undermining at abutment",
+     "finding_ids": [
+      "B-03-052-0DA-20230405-06",
+      "B-03-052-0DA-20230405-07"
+     ],
+     "route": "advertised_contract",
+     "assignee": null,
+     "why_together": "Both are minor Schedule items requiring substructure and scour work that must be bid.",
+     "why_separate": "Cannot be merged with ASAP structural or district-crew items due to different assignee and timeline.",
+     "reasons": [
+      {
+       "text": "Substructure and scour work without crew work type, Schedule urgency",
+       "source": "finding:B-03-052-0DA-20230405-06"
+      },
+      {
+       "text": "Substructure and scour work without crew work type, Schedule urgency",
+       "source": "finding:B-03-052-0DA-20230405-07"
+      },
+      {
+       "text": "Non-ASAP substructure/scour goes to advertised contract",
+       "source": "rule:crew-limits"
+      }
+     ],
+     "interim_action": null
+    }
+   ],
+   "checks": [
+    {
+     "ok": true,
+     "text": "Each of the 5 open deficiencies is in exactly one work order"
+    },
+    {
+     "ok": true,
+     "text": "Every assignee is a District 1 crew or contractor in the crew calendar"
+    },
+    {
+     "ok": true,
+     "text": "Crew work orders hold only work in the crews’ CAN_DO list"
+    },
+    {
+     "ok": true,
+     "text": "No urgent deficiency waits on routine work"
+    },
+    {
+     "ok": true,
+     "text": "All 8 citations point at real records"
+    }
+   ],
+   "corrected": []
+  },
+  "S-26-015_4H2_Stockbridge_routine_2023-04-11.pdf": {
+   "report": "S-26-015_4H2_Stockbridge_routine_2023-04-11.pdf",
+   "source": "grok",
+   "model": "grok-4.3",
+   "ranAt": "2026-12-05T17:08:46.583Z",
+   "seconds": 9.9,
+   "summary": "Split into two work orders: district crew handles the deck potholes (winter-deferred), while the steel and substructure items go together to advertised contract because they need structural work beyond crew limits.",
+   "plans": [
+    {
+     "title": "Steel diaphragm and beam repairs plus abutment seat spall",
+     "finding_ids": [
+      "S-26-015-4H2-20230411-02",
+      "S-26-015-4H2-20230411-03",
+      "S-26-015-4H2-20230411-04"
+     ],
+     "route": "advertised_contract",
+     "assignee": null,
+     "why_together": "All three are steel or substructure defects that require the same contract route and share similar non-ASAP priority.",
+     "why_separate": "Deck item is suitable for district crew and is held by winter rule.",
+     "reasons": [
+      {
+       "text": "Rusted bolts and flange section loss are structural steel",
+       "source": "finding:S-26-015-4H2-20230411-02"
+      },
+      {
+       "text": "Spalled abutment seat affects bearing area on substructure",
+       "source": "finding:S-26-015-4H2-20230411-04"
+      },
+      {
+       "text": "Non-ASAP urgency routes structural and substructure work to advertised contract",
+       "source": "rule:crew-limits"
+      }
+     ],
+     "interim_action": null
+    },
+    {
+     "title": "Deck pothole patching",
+     "finding_ids": [
+      "S-26-015-4H2-20230411-01"
+     ],
+     "route": "district_crew",
+     "assignee": "D1-BRG1",
+     "why_together": "Single deck deficiency that district crew is equipped to patch.",
+     "why_separate": "Other items involve structural steel and substructure that crews cannot perform; winter rule also defers this deck work until April.",
+     "reasons": [
+      {
+       "text": "Deck patching matches crew capability and work type",
+       "source": "crew:D1-BRG1"
+      },
+      {
+       "text": "Winter rule blocks deck concrete work Dec-Mar",
+       "source": "rule:winter"
+      },
+      {
+       "text": "Structural and substructure items exceed crew limits",
+       "source": "rule:crew-limits"
+      }
+     ],
+     "interim_action": null
+    }
+   ],
+   "checks": [
+    {
+     "ok": true,
+     "text": "Each of the 4 open deficiencies is in exactly one work order"
+    },
+    {
+     "ok": true,
+     "text": "Every assignee is a District 1 crew or contractor in the crew calendar"
+    },
+    {
+     "ok": true,
+     "text": "Crew work orders hold only work in the crews’ CAN_DO list"
+    },
+    {
+     "ok": true,
+     "text": "No urgent deficiency waits on routine work"
+    },
+    {
+     "ok": true,
+     "text": "All 6 citations point at real records"
+    }
+   ],
+   "corrected": []
+  },
+  "S-17-012_AE7_Somerville_routine_2023-10-17.pdf": {
+   "report": "S-17-012_AE7_Somerville_routine_2023-10-17.pdf",
+   "source": "grok",
+   "model": "grok-4.3",
+   "ranAt": "2026-12-05T17:08:47.794Z",
+   "seconds": 22.8,
+   "summary": "Split into three work orders: deck crack sealing by district crew after winter, structural steel diaphragm repairs by on-call contractor, and substructure bearing-seat and abutment-stem repairs by advertised contract.",
+   "plans": [
+    {
+     "title": "Repair abutment spalls and cracks",
+     "finding_ids": [
+      "S-17-012-AE7-20231017-03",
+      "S-17-012-AE7-20231017-04"
+     ],
+     "route": "advertised_contract",
+     "assignee": null,
+     "why_together": "Both substructure items at abutments can be repaired together under one contract.",
+     "why_separate": "Substructure work with bearing impact goes to advertised contract rather than district crew or on-call.",
+     "reasons": [
+      {
+       "text": "Spalled bridge seat reducing bearing area and abutment cracks are substructure structural repairs.",
+       "source": "finding:S-17-012-AE7-20231017-03"
+      },
+      {
+       "text": "Vertical abutment cracks with efflorescence.",
+       "source": "finding:S-17-012-AE7-20231017-04"
+      },
+      {
+       "text": "Substructure work not ASAP goes to advertised contract.",
+       "source": "rule:crew-limits"
+      }
+     ],
+     "interim_action": null
+    },
+    {
+     "title": "Seal deck cracks",
+     "finding_ids": [
+      "S-17-012-AE7-20231017-01"
+     ],
+     "route": "district_crew",
+     "assignee": "D6-BRG1",
+     "why_together": "Single deficiency that district crew can handle in one visit.",
+     "why_separate": "Winter rule delays deck sealing until April; other work needs contractors.",
+     "reasons": [
+      {
+       "text": "Deck map cracking requires sealing by district crew.",
+       "source": "finding:S-17-012-AE7-20231017-01"
+      },
+      {
+       "text": "Winter rule restricts deck sealing Dec-Mar.",
+       "source": "rule:winter"
+      },
+      {
+       "text": "District crews handle deck sealing.",
+       "source": "rule:crew-limits"
+      }
+     ],
+     "interim_action": null
+    },
+    {
+     "title": "Repair rusted diaphragm bolts",
+     "finding_ids": [
+      "S-17-012-AE7-20231017-02"
+     ],
+     "route": "on_call_contractor",
+     "assignee": "D6-CONTRACTOR",
+     "why_together": "Single structural steel item for on-call contractor.",
+     "why_separate": "Requires structural steel repair that district crews cannot perform.",
+     "reasons": [
+      {
+       "text": "Rusted-through diaphragm bolts are structural steel repair.",
+       "source": "finding:S-17-012-AE7-20231017-02"
+      },
+      {
+       "text": "District crews cannot do structural steel repair.",
+       "source": "rule:crew-limits"
+      }
+     ],
+     "interim_action": null
+    }
+   ],
+   "checks": [
+    {
+     "ok": true,
+     "text": "Each of the 4 open deficiencies is in exactly one work order"
+    },
+    {
+     "ok": true,
+     "text": "Every assignee is a District 4 crew or contractor in the crew calendar"
+    },
+    {
+     "ok": true,
+     "text": "Crew work orders hold only work in the crews’ CAN_DO list"
+    },
+    {
+     "ok": true,
+     "text": "No urgent deficiency waits on routine work"
+    },
+    {
+     "ok": true,
+     "text": "All 8 citations point at real records"
+    }
+   ],
+   "corrected": []
+  },
+  "B-16-558_A8U_Boston_routine_2023-09-25.pdf": {
+   "report": "B-16-558_A8U_Boston_routine_2023-09-25.pdf",
+   "source": "grok",
+   "model": "grok-4.3",
+   "ranAt": "2026-12-05T17:08:48.915Z",
+   "seconds": 15.2,
+   "summary": "Split into two work orders because deck patching is district-crew work (held by winter rule) while pier-cap spalling is substructure work that must go to advertised contract; both are Schedule/minor so no urgency merge or interim action.",
+   "plans": [
+    {
+     "title": "Deck wearing-surface patching",
+     "finding_ids": [
+      "B-16-558-A8U-20230925-01"
+     ],
+     "route": "district_crew",
+     "assignee": "D6-BRG1",
+     "why_together": "Single deficiency that a district crew can perform in one visit.",
+     "why_separate": "Winter rule blocks deck patching until April; the pier-cap work requires a different route and cannot be combined.",
+     "reasons": [
+      {
+       "text": "Deck patching is routine crew work but deferred by winter rule.",
+       "source": "finding:B-16-558-A8U-20230925-01"
+      },
+      {
+       "text": "Winter rule restricts patch potholes on bridge deck Dec-Mar.",
+       "source": "rule:winter"
+      },
+      {
+       "text": "Crew limits allow deck patching but not substructure repairs.",
+       "source": "rule:crew-limits"
+      }
+     ],
+     "interim_action": null
+    },
+    {
+     "title": "Pier-cap concrete repair",
+     "finding_ids": [
+      "B-16-558-A8U-20230925-03"
+     ],
+     "route": "advertised_contract",
+     "assignee": null,
+     "why_together": "Single deficiency requiring contract work.",
+     "why_separate": "Substructure repair with exposed rebar cannot be done by district crews and is not urgent enough for on-call contractor.",
+     "reasons": [
+      {
+       "text": "Substructure spalling with rebar exposure requires contract repair.",
+       "source": "finding:B-16-558-A8U-20230925-03"
+      },
+      {
+       "text": "Crew limits prohibit substructure work; must use advertised contract when not ASAP.",
+       "source": "rule:crew-limits"
+      },
+      {
+       "text": "Urgency is Schedule, not Immediate or Critical.",
+       "source": "rule:urgency-codes"
+      }
+     ],
+     "interim_action": null
+    }
+   ],
+   "checks": [
+    {
+     "ok": true,
+     "text": "Each of the 2 open deficiencies is in exactly one work order"
+    },
+    {
+     "ok": true,
+     "text": "Every assignee is a District 6 crew or contractor in the crew calendar"
+    },
+    {
+     "ok": true,
+     "text": "Crew work orders hold only work in the crews’ CAN_DO list"
+    },
+    {
+     "ok": true,
+     "text": "No urgent deficiency waits on routine work"
+    },
+    {
+     "ok": true,
+     "text": "All 6 citations point at real records"
+    }
+   ],
+   "corrected": []
+  },
+  "B-16-586_58K_Boston_routine_2023-03-13.pdf": {
+   "report": "B-16-586_58K_Boston_routine_2023-03-13.pdf",
+   "source": "grok",
+   "model": "grok-4.3",
+   "ranAt": "2026-12-05T17:08:50.814Z",
+   "seconds": 5.6,
+   "summary": "Split into two work orders because the deck crack sealing is district crew work (deferred by winter rule) while the abutment cracks are substructure work for advertised contract; both are routine Schedule items so no urgency separation needed.",
+   "plans": [
+    {
+     "title": "Seal deck cracks",
+     "finding_ids": [
+      "B-16-586-58K-20230313-01"
+     ],
+     "route": "district_crew",
+     "assignee": "D6-BRG1",
+     "why_together": "Single deficiency that district crew can perform in one visit.",
+     "why_separate": "Different assignee and work type from the abutment work; winter rule defers deck sealing.",
+     "reasons": [
+      {
+       "text": "Deck crack sealing matches crew capabilities and has crew_work_type assigned.",
+       "source": "finding:B-16-586-58K-20230313-01"
+      },
+      {
+       "text": "Winter rule restricts seal deck cracks work from December through March.",
+       "source": "rule:winter"
+      },
+      {
+       "text": "District bridge crews handle deck crack sealing.",
+       "source": "rule:crew-limits"
+      }
+     ],
+     "interim_action": null
+    },
+    {
+     "title": "Repair abutment cracks",
+     "finding_ids": [
+      "B-16-586-58K-20230313-03"
+     ],
+     "route": "advertised_contract",
+     "assignee": null,
+     "why_together": "Single deficiency requiring contract work.",
+     "why_separate": "Substructure work cannot be done by district crew and requires advertised contract rather than on-call contractor.",
+     "reasons": [
+      {
+       "text": "Abutment cracks are substructure work with no crew_work_type.",
+       "source": "finding:B-16-586-58K-20230313-03"
+      },
+      {
+       "text": "Substructure work goes to advertised contract when not ASAP or urgent.",
+       "source": "rule:crew-limits"
+      },
+      {
+       "text": "Both deficiencies share Schedule urgency and 2025 due date but different assignees prevent merging.",
+       "source": "judgment"
+      }
+     ],
+     "interim_action": null
+    }
+   ],
+   "checks": [
+    {
+     "ok": true,
+     "text": "Each of the 2 open deficiencies is in exactly one work order"
+    },
+    {
+     "ok": true,
+     "text": "Every assignee is a District 6 crew or contractor in the crew calendar"
+    },
+    {
+     "ok": true,
+     "text": "Crew work orders hold only work in the crews’ CAN_DO list"
+    },
+    {
+     "ok": true,
+     "text": "No urgent deficiency waits on routine work"
+    },
+    {
+     "ok": true,
+     "text": "All 6 citations point at real records"
+    }
+   ],
+   "corrected": []
+  },
+  "B-16-667_9QP_Boston_routine_2023-04-12.pdf": {
+   "report": "B-16-667_9QP_Boston_routine_2023-04-12.pdf",
+   "source": "grok",
+   "model": "grok-4.3",
+   "ranAt": "2026-12-05T17:08:52.750Z",
+   "seconds": 17,
+   "summary": "Split into two work orders: deck crack sealing by district crew (deferred by winter rule) and the steel plus substructure items together on one advertised contract (both need contract work, same priority).",
+   "plans": [
+    {
+     "title": "Seal deck cracks",
+     "finding_ids": [
+      "B-16-667-9QP-20230412-01"
+     ],
+     "route": "district_crew",
+     "assignee": "D6-BRG1",
+     "why_together": "Single deficiency that matches district crew capabilities.",
+     "why_separate": "Other two deficiencies involve structural steel and substructure work that crews cannot perform.",
+     "reasons": [
+      {
+       "text": "Deficiency matches Seal deck cracks work type for district crew.",
+       "source": "finding:B-16-667-9QP-20230412-01"
+      },
+      {
+       "text": "Winter rule restricts this work type for district crews.",
+       "source": "rule:winter"
+      },
+      {
+       "text": "Crew limits allow deck sealing but not steel or substructure repairs.",
+       "source": "rule:crew-limits"
+      }
+     ],
+     "interim_action": null
+    },
+    {
+     "title": "Steel flange and wingwall repairs",
+     "finding_ids": [
+      "B-16-667-9QP-20230412-02",
+      "B-16-667-9QP-20230412-03"
+     ],
+     "route": "advertised_contract",
+     "assignee": null,
+     "why_together": "Both require structural steel and substructure repairs that must go to advertised contract.",
+     "why_separate": "Deck sealing can be performed by district crew and is subject to winter rule.",
+     "reasons": [
+      {
+       "text": "Section loss on beams is structural steel repair.",
+       "source": "finding:B-16-667-9QP-20230412-02"
+      },
+      {
+       "text": "Wingwall work is substructure repair.",
+       "source": "finding:B-16-667-9QP-20230412-03"
+      },
+      {
+       "text": "Crew limits require contract for structural steel and substructure.",
+       "source": "rule:crew-limits"
+      },
+      {
+       "text": "Schedule urgency routes non-urgent structural work to advertised contract.",
+       "source": "judgment"
+      }
+     ],
+     "interim_action": null
+    }
+   ],
+   "checks": [
+    {
+     "ok": true,
+     "text": "Each of the 3 open deficiencies is in exactly one work order"
+    },
+    {
+     "ok": true,
+     "text": "Every assignee is a District 6 crew or contractor in the crew calendar"
+    },
+    {
+     "ok": true,
+     "text": "Crew work orders hold only work in the crews’ CAN_DO list"
+    },
+    {
+     "ok": true,
+     "text": "No urgent deficiency waits on routine work"
+    },
+    {
+     "ok": true,
+     "text": "All 7 citations point at real records"
+    }
+   ],
+   "corrected": []
+  },
+  "B-16-365_4FD_Boston_routine_2023-06-20.pdf": {
+   "report": "B-16-365_4FD_Boston_routine_2023-06-20.pdf",
+   "source": "grok",
+   "model": "grok-4.3",
+   "ranAt": "2026-12-05T17:08:56.007Z",
+   "seconds": 21.1,
+   "summary": "Split into three work orders: on-call contractor handles the three ASAP substructure items together; two separate advertised contracts cover the Prioritize steel items and the Schedule scour item.",
+   "plans": [
+    {
+     "title": "Pier and abutment concrete repairs",
+     "finding_ids": [
+      "B-16-365-4FD-20230620-06",
+      "B-16-365-4FD-20230620-07",
+      "B-16-365-4FD-20230620-08"
+     ],
+     "route": "on_call_contractor",
+     "assignee": "D6-CONTRACTOR",
+     "why_together": "All three are severe substructure defects with ASAP urgency and can be addressed in one on-call contract mobilization.",
+     "why_separate": "ASAP urgency requires on-call contractor; the remaining items are lower priority and must use advertised contracts.",
+     "reasons": [
+      {
+       "text": "Three substructure deficiencies are Severe and ASAP so assigned to on-call contractor.",
+       "source": "finding:B-16-365-4FD-20230620-06"
+      },
+      {
+       "text": "Structural and substructure work with ASAP urgency goes to on-call contractor.",
+       "source": "rule:crew-limits"
+      },
+      {
+       "text": "Bridge is state-owned so district decides corrective action.",
+       "source": "bridge"
+      }
+     ],
+     "interim_action": null
+    },
+    {
+     "title": "Diaphragm and girder steel repairs",
+     "finding_ids": [
+      "B-16-365-4FD-20230620-04",
+      "B-16-365-4FD-20230620-05"
+     ],
+     "route": "advertised_contract",
+     "assignee": null,
+     "why_together": "Both are moderate steel defects on the superstructure with the same Prioritize urgency and 2024 deadline.",
+     "why_separate": "Steel repairs cannot be done by district crews and are not ASAP so they cannot share the on-call package or the channel package.",
+     "reasons": [
+      {
+       "text": "Steel section loss and diaphragm bolt defects are structural steel work.",
+       "source": "finding:B-16-365-4FD-20230620-05"
+      },
+      {
+       "text": "Structural steel work that is not ASAP goes to advertised contract.",
+       "source": "rule:crew-limits"
+      },
+      {
+       "text": "Prioritize urgency does not trigger on-call assignment.",
+       "source": "rule:urgency-codes"
+      }
+     ],
+     "interim_action": null
+    },
+    {
+     "title": "Channel bank protection",
+     "finding_ids": [
+      "B-16-365-4FD-20230620-09"
+     ],
+     "route": "advertised_contract",
+     "assignee": null,
+     "why_together": "Single channel deficiency.",
+     "why_separate": "Scour-related work with Schedule urgency belongs in its own advertised contract, separate from the steel package.",
+     "reasons": [
+      {
+       "text": "Bank erosion is scour work that is not ASAP.",
+       "source": "finding:B-16-365-4FD-20230620-09"
+      },
+      {
+       "text": "Scour countermeasures go to advertised contract when not urgent.",
+       "source": "rule:crew-limits"
+      },
+      {
+       "text": "Schedule urgency allows separate advertised contract.",
+       "source": "rule:urgency-codes"
+      }
+     ],
+     "interim_action": null
+    }
+   ],
+   "checks": [
+    {
+     "ok": true,
+     "text": "Each of the 6 open deficiencies is in exactly one work order"
+    },
+    {
+     "ok": true,
+     "text": "Every assignee is a District 6 crew or contractor in the crew calendar"
+    },
+    {
+     "ok": true,
+     "text": "Crew work orders hold only work in the crews’ CAN_DO list"
+    },
+    {
+     "ok": true,
+     "text": "No urgent deficiency waits on routine work"
+    },
+    {
+     "ok": true,
+     "text": "All 9 citations point at real records"
+    }
+   ],
+   "corrected": []
+  },
+  "B-16-562_9GV_Boston_routine_2023-09-09.pdf": {
+   "report": "B-16-562_9GV_Boston_routine_2023-09-09.pdf",
+   "source": "grok",
+   "model": "grok-4.3",
+   "ranAt": "2026-12-05T17:08:58.924Z",
+   "seconds": 24.2,
+   "summary": "The single open deficiency is a minor substructure issue on a non-state bridge with Schedule urgency, so it is assigned to an advertised contract rather than district crews or the on-call contractor.",
+   "plans": [
+    {
+     "title": "Repair spalled abutment bridge seat",
+     "finding_ids": [
+      "B-16-562-9GV-20230909-03"
+     ],
+     "route": "advertised_contract",
+     "assignee": null,
+     "why_together": "Only one deficiency in the report.",
+     "why_separate": "Substructure repair affecting bearing area is outside district crew capabilities and not urgent enough for the on-call contractor.",
+     "reasons": [
+      {
+       "text": "Substructure work with bearing impact goes to advertised contract when urgency is Schedule.",
+       "source": "rule:crew-limits"
+      },
+      {
+       "text": "Minor severity and Schedule urgency, not ASAP or Immediate.",
+       "source": "finding:B-16-562-9GV-20230909-03"
+      },
+      {
+       "text": "Non-state bridge but still follows district maintenance routing for this type of work.",
+       "source": "bridge"
+      }
+     ],
+     "interim_action": null
+    }
+   ],
+   "checks": [
+    {
+     "ok": true,
+     "text": "Each of the 1 open deficiencies is in exactly one work order"
+    },
+    {
+     "ok": true,
+     "text": "Every assignee is a District 6 crew or contractor in the crew calendar"
+    },
+    {
+     "ok": true,
+     "text": "Crew work orders hold only work in the crews’ CAN_DO list"
+    },
+    {
+     "ok": true,
+     "text": "No urgent deficiency waits on routine work"
+    },
+    {
+     "ok": true,
+     "text": "All 3 citations point at real records"
+    }
+   ],
+   "corrected": [
+    "Citations not found in the data: B-16-562-9GV-20230909-03"
+   ]
+  },
+  "B-16-097_4VE_Boston_routine_2022-09-18.pdf": {
+   "report": "B-16-097_4VE_Boston_routine_2022-09-18.pdf",
+   "source": "grok",
+   "model": "grok-4.3",
+   "ranAt": "2026-12-05T17:08:59.073Z",
+   "seconds": 6.3,
+   "summary": "Both open deficiencies are structural/substructure issues that district crews cannot perform, so they are packaged together for one advertised contract. No interim actions needed as urgency is only Schedule.",
+   "plans": [
+    {
+     "title": "Beam flange section loss repair and wingwall stabilization",
+     "finding_ids": [
+      "B-16-097-4VE-20220918-02",
+      "B-16-097-4VE-20220918-03"
+     ],
+     "route": "advertised_contract",
+     "assignee": null,
+     "why_together": "Both require contract work for steel and substructure repairs with the same Schedule deadline.",
+     "why_separate": "No other open deficiencies exist to merge with.",
+     "reasons": [
+      {
+       "text": "Section loss on beams is structural steel work that district crews cannot perform.",
+       "source": "finding:B-16-097-4VE-20220918-02"
+      },
+      {
+       "text": "Wingwalls are substructure and require contract repair.",
+       "source": "finding:B-16-097-4VE-20220918-03"
+      },
+      {
+       "text": "Structural steel and substructure work goes to advertised contract when not ASAP or urgent.",
+       "source": "rule:crew-limits"
+      },
+      {
+       "text": "Both deficiencies share Minor severity and Schedule urgency.",
+       "source": "judgment"
+      }
+     ],
+     "interim_action": null
+    }
+   ],
+   "checks": [
+    {
+     "ok": true,
+     "text": "Each of the 2 open deficiencies is in exactly one work order"
+    },
+    {
+     "ok": true,
+     "text": "Every assignee is a District 6 crew or contractor in the crew calendar"
+    },
+    {
+     "ok": true,
+     "text": "Crew work orders hold only work in the crews’ CAN_DO list"
+    },
+    {
+     "ok": true,
+     "text": "No urgent deficiency waits on routine work"
+    },
+    {
+     "ok": true,
+     "text": "All 4 citations point at real records"
+    }
+   ],
+   "corrected": []
+  },
+  "S-17-011_AW2_Somerville_routine_2022-10-17.pdf": {
+   "report": "S-17-011_AW2_Somerville_routine_2022-10-17.pdf",
+   "source": "grok",
+   "model": "grok-4.3",
+   "ranAt": "2026-12-05T17:09:01.944Z",
+   "seconds": 13,
+   "summary": "Both open deficiencies require contract repairs for steel diaphragms and substructure spalling; they share the same minor schedule priority and deadline so they form one advertised-contract package.",
+   "plans": [
+    {
+     "title": "Diaphragm bolt replacement and pier cap repair",
+     "finding_ids": [
+      "S-17-011-AW2-20221017-02",
+      "S-17-011-AW2-20221017-03"
+     ],
+     "route": "advertised_contract",
+     "assignee": null,
+     "why_together": "Both are minor schedule items that need contract work for structural steel and substructure repairs and can be handled under the same contract.",
+     "why_separate": "No other open deficiencies exist; neither item qualifies for district crew or on-call contractor.",
+     "reasons": [
+      {
+       "text": "Diaphragm connections with rusted-through bolts require structural steel repair.",
+       "source": "finding:S-17-011-AW2-20221017-02"
+      },
+      {
+       "text": "Pier cap spalling with exposed rebar is substructure work.",
+       "source": "finding:S-17-011-AW2-20221017-03"
+      },
+      {
+       "text": "Structural steel and substructure repairs go to advertised contract when not ASAP or urgent.",
+       "source": "rule:crew-limits"
+      },
+      {
+       "text": "Both deficiencies have identical minor schedule urgency and 2024 due dates.",
+       "source": "judgment"
+      }
+     ],
+     "interim_action": null
+    }
+   ],
+   "checks": [
+    {
+     "ok": true,
+     "text": "Each of the 2 open deficiencies is in exactly one work order"
+    },
+    {
+     "ok": true,
+     "text": "Every assignee is a District 4 crew or contractor in the crew calendar"
+    },
+    {
+     "ok": true,
+     "text": "Crew work orders hold only work in the crews’ CAN_DO list"
+    },
+    {
+     "ok": true,
+     "text": "No urgent deficiency waits on routine work"
+    },
+    {
+     "ok": true,
+     "text": "All 4 citations point at real records"
+    }
+   ],
+   "corrected": []
+  },
+  "B-16-645_7LF_Boston_routine_2023-02-16.pdf": {
+   "report": "B-16-645_7LF_Boston_routine_2023-02-16.pdf",
+   "source": "grok",
+   "model": "grok-4.3",
+   "ranAt": "2026-12-05T17:09:04.073Z",
+   "seconds": 18,
+   "summary": "Split into two work orders because the paint deficiency can be handled by district crew while the abutment spall requires an advertised contract; both are minor and scheduled so no urgency or winter issues force further separation.",
+   "plans": [
+    {
+     "title": "Spot paint corroded fascia beams",
+     "finding_ids": [
+      "B-16-645-7LF-20230216-02"
+     ],
+     "route": "district_crew",
+     "assignee": "D6-BRG1",
+     "why_together": "Single deficiency assigned to district crew.",
+     "why_separate": "Requires district crew spot painting; the abutment work needs contract repair.",
+     "reasons": [
+      {
+       "text": "paint deficiency has crew work type for spot painting",
+       "source": "finding:B-16-645-7LF-20230216-02"
+      },
+      {
+       "text": "district crews perform spot painting of steel",
+       "source": "rule:crew-limits"
+      },
+      {
+       "text": "assign to first available district crew",
+       "source": "judgment"
+      }
+     ],
+     "interim_action": null
+    },
+    {
+     "title": "Repair spalled abutment seat",
+     "finding_ids": [
+      "B-16-645-7LF-20230216-03"
+     ],
+     "route": "advertised_contract",
+     "assignee": null,
+     "why_together": "Single deficiency requiring contract work.",
+     "why_separate": "Substructure repair needs advertised contract; paint work is district crew.",
+     "reasons": [
+      {
+       "text": "abutment spall has no crew work type",
+       "source": "finding:B-16-645-7LF-20230216-03"
+      },
+      {
+       "text": "substructure work goes to advertised contract when not urgent",
+       "source": "rule:crew-limits"
+      },
+      {
+       "text": "separate contract package from crew work",
+       "source": "judgment"
+      }
+     ],
+     "interim_action": null
+    }
+   ],
+   "checks": [
+    {
+     "ok": true,
+     "text": "Each of the 2 open deficiencies is in exactly one work order"
+    },
+    {
+     "ok": true,
+     "text": "Every assignee is a District 6 crew or contractor in the crew calendar"
+    },
+    {
+     "ok": true,
+     "text": "Crew work orders hold only work in the crews’ CAN_DO list"
+    },
+    {
+     "ok": true,
+     "text": "No urgent deficiency waits on routine work"
+    },
+    {
+     "ok": true,
+     "text": "All 6 citations point at real records"
+    }
+   ],
+   "corrected": []
+  },
+  "B-16-385_4VW_Boston_routine_2022-09-20.pdf": {
+   "report": "B-16-385_4VW_Boston_routine_2022-09-20.pdf",
+   "source": "grok",
+   "model": "grok-4.3",
+   "ranAt": "2026-12-05T17:09:04.119Z",
+   "seconds": 13.3,
+   "summary": "Both open deficiencies are structural/substructure steel and concrete repairs with Schedule urgency and identical deadlines, so they combine into one advertised contract package; district crews cannot perform this work per crew limits and no urgency triggers on-call contractor.",
+   "plans": [
+    {
+     "title": "Diaphragm bolt replacement and pier cap repair",
+     "finding_ids": [
+      "B-16-385-4VW-20220920-02",
+      "B-16-385-4VW-20220920-03"
+     ],
+     "route": "advertised_contract",
+     "assignee": null,
+     "why_together": "Both items are structural steel and substructure concrete repairs that the same advertised contract can address in one mobilization with matching Schedule deadlines.",
+     "why_separate": "These repairs cannot be assigned to district crews and do not qualify for the on-call contractor because urgency is not ASAP or Immediate.",
+     "reasons": [
+      {
+       "text": "Diaphragm connections with rusted-through bolts require structural steel repair",
+       "source": "finding:B-16-385-4VW-20220920-02"
+      },
+      {
+       "text": "Pier cap spalling with exposed rebar is substructure work",
+       "source": "finding:B-16-385-4VW-20220920-03"
+      },
+      {
+       "text": "District crews cannot perform structural steel or substructure repairs",
+       "source": "rule:crew-limits"
+      },
+      {
+       "text": "Non-urgent structural and substructure work routes to advertised contract",
+       "source": "judgment"
+      }
+     ],
+     "interim_action": null
+    }
+   ],
+   "checks": [
+    {
+     "ok": true,
+     "text": "Each of the 2 open deficiencies is in exactly one work order"
+    },
+    {
+     "ok": true,
+     "text": "Every assignee is a District 6 crew or contractor in the crew calendar"
+    },
+    {
+     "ok": true,
+     "text": "Crew work orders hold only work in the crews’ CAN_DO list"
+    },
+    {
+     "ok": true,
+     "text": "No urgent deficiency waits on routine work"
+    },
+    {
+     "ok": true,
+     "text": "All 4 citations point at real records"
+    }
+   ],
+   "corrected": []
+  },
+  "B-16-095_4VC_Boston_routine_2022-03-24.pdf": {
+   "report": "B-16-095_4VC_Boston_routine_2022-03-24.pdf",
+   "source": "grok",
+   "model": "grok-4.3",
+   "ranAt": "2026-12-05T17:09:05.523Z",
+   "seconds": 6.4,
+   "summary": "Both open deficiencies are structural/substructure repairs with identical Schedule urgency and deadlines; they go together to one advertised contract because district crews cannot perform them and they are not urgent enough for the on-call contractor.",
+   "plans": [
+    {
+     "title": "Diaphragm connection repairs and abutment seat spalls",
+     "finding_ids": [
+      "B-16-095-4VC-20220324-02",
+      "B-16-095-4VC-20220324-03"
+     ],
+     "route": "advertised_contract",
+     "assignee": null,
+     "why_together": "Both are minor structural steel and substructure defects with the same Schedule urgency and due date that can be addressed in a single advertised contract.",
+     "why_separate": "No other work orders exist; these cannot be assigned to district crews and are not urgent enough for the on-call contractor.",
+     "reasons": [
+      {
+       "text": "Diaphragm connections with rusted-through bolts require structural steel repair",
+       "source": "finding:B-16-095-4VC-20220324-02"
+      },
+      {
+       "text": "Spalled abutment seat with reduced bearing area is substructure repair",
+       "source": "finding:B-16-095-4VC-20220324-03"
+      },
+      {
+       "text": "District crews cannot perform structural steel or substructure repairs",
+       "source": "rule:crew-limits"
+      },
+      {
+       "text": "Non-urgent Schedule items go to advertised contract rather than on-call contractor",
+       "source": "judgment"
+      }
+     ],
+     "interim_action": null
+    }
+   ],
+   "checks": [
+    {
+     "ok": true,
+     "text": "Each of the 2 open deficiencies is in exactly one work order"
+    },
+    {
+     "ok": true,
+     "text": "Every assignee is a District 6 crew or contractor in the crew calendar"
+    },
+    {
+     "ok": true,
+     "text": "Crew work orders hold only work in the crews’ CAN_DO list"
+    },
+    {
+     "ok": true,
+     "text": "No urgent deficiency waits on routine work"
+    },
+    {
+     "ok": true,
+     "text": "All 4 citations point at real records"
+    }
+   ],
+   "corrected": []
+  },
+  "B-16-611_8Y3_Boston_routine_2022-09-17.pdf": {
+   "report": "B-16-611_8Y3_Boston_routine_2022-09-17.pdf",
+   "source": "grok",
+   "model": "grok-4.3",
+   "ranAt": "2026-12-05T17:09:06.379Z",
+   "seconds": 10.4,
+   "summary": "Both open deficiencies are minor, non-urgent structural/substructure items that district crews cannot perform, so they go together on one advertised contract.",
+   "plans": [
+    {
+     "title": "Diaphragm bolt repairs and abutment crack sealing",
+     "finding_ids": [
+      "B-16-611-8Y3-20220917-02",
+      "B-16-611-8Y3-20220917-03"
+     ],
+     "route": "advertised_contract",
+     "assignee": null,
+     "why_together": "Both are minor non-urgent structural and substructure deficiencies that require contract work and share the same deadline.",
+     "why_separate": "No other work orders exist; these items cannot be assigned to district crews or the on-call contractor.",
+     "reasons": [
+      {
+       "text": "Structural steel and substructure repairs go to advertised contract when not urgent",
+       "source": "rule:crew-limits"
+      },
+      {
+       "text": "Both deficiencies are Minor severity and Schedule urgency",
+       "source": "finding:B-16-611-8Y3-20220917-02"
+      },
+      {
+       "text": "Both deficiencies are Minor severity and Schedule urgency",
+       "source": "finding:B-16-611-8Y3-20220917-03"
+      }
+     ],
+     "interim_action": null
+    }
+   ],
+   "checks": [
+    {
+     "ok": true,
+     "text": "Each of the 2 open deficiencies is in exactly one work order"
+    },
+    {
+     "ok": true,
+     "text": "Every assignee is a District 6 crew or contractor in the crew calendar"
+    },
+    {
+     "ok": true,
+     "text": "Crew work orders hold only work in the crews’ CAN_DO list"
+    },
+    {
+     "ok": true,
+     "text": "No urgent deficiency waits on routine work"
+    },
+    {
+     "ok": true,
+     "text": "All 3 citations point at real records"
+    }
+   ],
+   "corrected": []
+  },
+  "S-17-009_3G6_Somerville_routine_2022-11-12.pdf": {
+   "report": "S-17-009_3G6_Somerville_routine_2022-11-12.pdf",
+   "source": "grok",
+   "model": "grok-4.3",
+   "ranAt": "2026-12-05T17:09:07.313Z",
+   "seconds": 19.5,
+   "summary": "Split the three open deficiencies into two advertised-contract work orders: one for the two substructure concrete spalls (same type, priority, and non-urgent status) and one for the steel beam paint failure (different material and repair type).",
+   "plans": [
+    {
+     "title": "Abutment and pier cap concrete repairs",
+     "finding_ids": [
+      "S-17-009-3G6-20221112-03",
+      "S-17-009-3G6-20221112-04"
+     ],
+     "route": "advertised_contract",
+     "assignee": null,
+     "why_together": "Both are moderate-priority substructure concrete spalls that the same contract crew can address in one mobilization.",
+     "why_separate": "Substructure concrete work is kept separate from steel painting because the repair methods and materials differ.",
+     "reasons": [
+      {
+       "text": "Both deficiencies are substructure concrete spalls with identical urgency and no crew work type listed.",
+       "source": "finding:S-17-009-3G6-20221112-03"
+      },
+      {
+       "text": "Substructure work that is not ASAP goes to advertised contract rather than on-call contractor.",
+       "source": "rule:crew-limits"
+      }
+     ],
+     "interim_action": null
+    },
+    {
+     "title": "Fascia beam spot painting",
+     "finding_ids": [
+      "S-17-009-3G6-20221112-02"
+     ],
+     "route": "advertised_contract",
+     "assignee": null,
+     "why_together": "Single deficiency requiring steel surface preparation and painting.",
+     "why_separate": "Steel painting cannot be combined with the concrete substructure repairs because the work types and crews differ.",
+     "reasons": [
+      {
+       "text": "Paint failure with active corrosion on steel beams is structural steel work.",
+       "source": "finding:S-17-009-3G6-20221112-02"
+      },
+      {
+       "text": "District crews cannot perform structural steel repair; non-urgent steel work goes to advertised contract.",
+       "source": "rule:crew-limits"
+      }
+     ],
+     "interim_action": null
+    }
+   ],
+   "checks": [
+    {
+     "ok": true,
+     "text": "Each of the 3 open deficiencies is in exactly one work order"
+    },
+    {
+     "ok": true,
+     "text": "Every assignee is a District 4 crew or contractor in the crew calendar"
+    },
+    {
+     "ok": true,
+     "text": "Crew work orders hold only work in the crews’ CAN_DO list"
+    },
+    {
+     "ok": true,
+     "text": "No urgent deficiency waits on routine work"
+    },
+    {
+     "ok": true,
+     "text": "All 4 citations point at real records"
+    }
+   ],
+   "corrected": []
+  },
+  "B-16-590_57V_Boston_routine_2023-02-06.pdf": {
+   "report": "B-16-590_57V_Boston_routine_2023-02-06.pdf",
+   "source": "grok",
+   "model": "grok-4.3",
+   "ranAt": "2026-12-05T17:09:07.974Z",
+   "seconds": 21.4,
+   "summary": "Both deficiencies need advertised-contract work (steel section loss and substructure cracks) and share the same urgency and deadline, so they form one package.",
+   "plans": [
+    {
+     "title": "Steel beam flange repair and abutment crack treatment",
+     "finding_ids": [
+      "B-16-590-57V-20230206-02",
+      "B-16-590-57V-20230206-03"
+     ],
+     "route": "advertised_contract",
+     "assignee": null,
+     "why_together": "Both are minor scheduled items that require contract forces rather than district crews and can be addressed under the same advertised contract.",
+     "why_separate": "No other open deficiencies exist to merge with.",
+     "reasons": [
+      {
+       "text": "Section loss on steel beams requires contract forces per crew limits.",
+       "source": "finding:B-16-590-57V-20230206-02"
+      },
+      {
+       "text": "Abutment cracks also fall outside district-crew scope for structural/substructure work.",
+       "source": "finding:B-16-590-57V-20230206-03"
+      },
+      {
+       "text": "Both have Schedule urgency and identical due dates so they stay together.",
+       "source": "judgment"
+      }
+     ],
+     "interim_action": null
+    }
+   ],
+   "checks": [
+    {
+     "ok": true,
+     "text": "Each of the 2 open deficiencies is in exactly one work order"
+    },
+    {
+     "ok": true,
+     "text": "Every assignee is a District 6 crew or contractor in the crew calendar"
+    },
+    {
+     "ok": true,
+     "text": "Crew work orders hold only work in the crews’ CAN_DO list"
+    },
+    {
+     "ok": true,
+     "text": "No urgent deficiency waits on routine work"
+    },
+    {
+     "ok": true,
+     "text": "All 3 citations point at real records"
+    }
+   ],
+   "corrected": []
+  },
+  "B-16-457_4EE_Boston_routine_2022-05-13.pdf": {
+   "report": "B-16-457_4EE_Boston_routine_2022-05-13.pdf",
+   "source": "grok",
+   "model": "grok-4.3",
+   "ranAt": "2026-12-05T17:09:09.437Z",
+   "seconds": 10.5,
+   "summary": "Split into three work orders: one district crew job for the ASAP deck crack sealing (held by winter rule until April), a second district crew job for bearings cleaning, and one advertised contract for the steel and substructure items that crews cannot perform.",
+   "plans": [
+    {
+     "title": "Seal deck cracks",
+     "finding_ids": [
+      "B-16-457-4EE-20220513-02"
+     ],
+     "route": "district_crew",
+     "assignee": "D6-BRG1",
+     "why_together": "Single deficiency that matches a crew work type.",
+     "why_separate": "Winter rule defers this deck work until April, while the other crew item can proceed now.",
+     "reasons": [
+      {
+       "text": "ASAP deck crack sealing matches crew capability and work type",
+       "source": "finding:B-16-457-4EE-20220513-02"
+      },
+      {
+       "text": "Winter rule blocks deck crack sealing Dec-Mar",
+       "source": "rule:winter"
+      },
+      {
+       "text": "D6-BRG1 can perform seal deck cracks",
+       "source": "crew:D6-BRG1"
+      }
+     ],
+     "interim_action": null
+    },
+    {
+     "title": "Clean and lubricate bearings",
+     "finding_ids": [
+      "B-16-457-4EE-20220513-04"
+     ],
+     "route": "district_crew",
+     "assignee": "D6-BRG2",
+     "why_together": "Single deficiency that matches a crew work type.",
+     "why_separate": "Can proceed immediately while the other crew item is deferred by winter rule.",
+     "reasons": [
+      {
+       "text": "Bearings cleaning matches crew capability",
+       "source": "finding:B-16-457-4EE-20220513-04"
+      },
+      {
+       "text": "D6-BRG2 can perform bearings cleaning",
+       "source": "crew:D6-BRG2"
+      }
+     ],
+     "interim_action": null
+    },
+    {
+     "title": "Repair diaphragm connections and abutment defects",
+     "finding_ids": [
+      "B-16-457-4EE-20220513-05",
+      "B-16-457-4EE-20220513-06",
+      "B-16-457-4EE-20220513-07"
+     ],
+     "route": "advertised_contract",
+     "assignee": null,
+     "why_together": "Steel connection repairs and substructure defects require contract work and share similar priority and timeline.",
+     "why_separate": "Crews cannot perform structural steel or substructure repairs.",
+     "reasons": [
+      {
+       "text": "Rusted-through bolts require structural steel repair",
+       "source": "finding:B-16-457-4EE-20220513-05"
+      },
+      {
+       "text": "Abutment cracks and spalls are substructure work",
+       "source": "finding:B-16-457-4EE-20220513-06"
+      },
+      {
+       "text": "Abutment spall affects bearing area",
+       "source": "finding:B-16-457-4EE-20220513-07"
+      },
+      {
+       "text": "Crew limits prohibit structural steel and substructure repairs",
+       "source": "rule:crew-limits"
+      }
+     ],
+     "interim_action": null
+    }
+   ],
+   "checks": [
+    {
+     "ok": true,
+     "text": "Each of the 5 open deficiencies is in exactly one work order"
+    },
+    {
+     "ok": true,
+     "text": "Every assignee is a District 6 crew or contractor in the crew calendar"
+    },
+    {
+     "ok": true,
+     "text": "Crew work orders hold only work in the crews’ CAN_DO list"
+    },
+    {
+     "ok": true,
+     "text": "No urgent deficiency waits on routine work"
+    },
+    {
+     "ok": true,
+     "text": "All 9 citations point at real records"
+    }
+   ],
+   "corrected": []
+  },
+  "B-16-659_8MD_Boston_routine_2022-01-17.pdf": {
+   "report": "B-16-659_8MD_Boston_routine_2022-01-17.pdf",
+   "source": "grok",
+   "model": "grok-4.3",
+   "ranAt": "2026-12-05T17:09:11.245Z",
+   "seconds": 9.3,
+   "summary": "One open deficiency on substructure was split into a single advertised-contract work order because it is substructure repair, not urgent, and outside district-crew limits.",
+   "plans": [
+    {
+     "title": "Repair spalled abutment bridge seat",
+     "finding_ids": [
+      "B-16-659-8MD-20220117-03"
+     ],
+     "route": "advertised_contract",
+     "assignee": null,
+     "why_together": "Only one deficiency.",
+     "why_separate": "Substructure repair not assigned to district crews; not urgent so not on-call contractor.",
+     "reasons": [
+      {
+       "text": "Spalled bridge seat on abutment with reduced bearing area requires structural repair beyond district crew scope.",
+       "source": "finding:B-16-659-8MD-20220117-03"
+      },
+      {
+       "text": "Substructure work goes to advertised contract unless ASAP or urgent.",
+       "source": "rule:crew-limits"
+      },
+      {
+       "text": "Urgency is Schedule, not ASAP or Immediate.",
+       "source": "finding:B-16-659-8MD-20220117-03"
+      }
+     ],
+     "interim_action": null
+    }
+   ],
+   "checks": [
+    {
+     "ok": true,
+     "text": "Each of the 1 open deficiencies is in exactly one work order"
+    },
+    {
+     "ok": true,
+     "text": "Every assignee is a District 6 crew or contractor in the crew calendar"
+    },
+    {
+     "ok": true,
+     "text": "Crew work orders hold only work in the crews’ CAN_DO list"
+    },
+    {
+     "ok": true,
+     "text": "No urgent deficiency waits on routine work"
+    },
+    {
+     "ok": true,
+     "text": "All 3 citations point at real records"
+    }
+   ],
+   "corrected": []
+  },
+  "B-16-043_4TF_Boston_routine_2021-11-12.pdf": {
+   "report": "B-16-043_4TF_Boston_routine_2021-11-12.pdf",
+   "source": "grok",
+   "model": "grok-4.3",
+   "ranAt": "2026-12-05T17:09:13.965Z",
+   "seconds": 9.8,
+   "summary": "Split the five open deficiencies into two work orders: the three ASAP substructure items together to the on-call contractor for urgent structural repairs, and the two Prioritize steel superstructure items together to an advertised contract since they are not ASAP/urgent.",
+   "plans": [
+    {
+     "title": "Substructure repairs at wingwalls, piers and abutments",
+     "finding_ids": [
+      "B-16-043-4TF-20211112-06",
+      "B-16-043-4TF-20211112-07",
+      "B-16-043-4TF-20211112-08"
+     ],
+     "route": "on_call_contractor",
+     "assignee": "D6-CONTRACTOR",
+     "why_together": "All three are severe substructure defects requiring ASAP structural repairs by the same contractor.",
+     "why_separate": "These ASAP substructure items cannot wait for the less urgent steel superstructure work and require the on-call contractor rather than an advertised contract.",
+     "reasons": [
+      {
+       "text": "Three substructure deficiencies are severe and marked ASAP",
+       "source": "finding:B-16-043-4TF-20211112-06"
+      },
+      {
+       "text": "Structural and substructure work goes to on-call contractor when ASAP",
+       "source": "rule:crew-limits"
+      },
+      {
+       "text": "ASAP items split from Prioritize items to avoid delay",
+       "source": "judgment"
+      }
+     ],
+     "interim_action": "Lane restriction or temporary shoring if site cannot be attended immediately"
+    },
+    {
+     "title": "Steel superstructure repairs at beams and diaphragms",
+     "finding_ids": [
+      "B-16-043-4TF-20211112-04",
+      "B-16-043-4TF-20211112-05"
+     ],
+     "route": "advertised_contract",
+     "assignee": null,
+     "why_together": "Both are moderate steel superstructure defects with the same Prioritize urgency and can be handled under one advertised contract.",
+     "why_separate": "These Prioritize steel items are not ASAP so they route to advertised contract rather than on-call, and they are not merged with the substructure ASAP work.",
+     "reasons": [
+      {
+       "text": "Two superstructure steel deficiencies are moderate and marked Prioritize",
+       "source": "finding:B-16-043-4TF-20211112-04"
+      },
+      {
+       "text": "Structural steel work goes to advertised contract when not ASAP",
+       "source": "rule:crew-limits"
+      }
+     ],
+     "interim_action": null
+    }
+   ],
+   "checks": [
+    {
+     "ok": true,
+     "text": "Each of the 5 open deficiencies is in exactly one work order"
+    },
+    {
+     "ok": true,
+     "text": "Every assignee is a District 6 crew or contractor in the crew calendar"
+    },
+    {
+     "ok": true,
+     "text": "Crew work orders hold only work in the crews’ CAN_DO list"
+    },
+    {
+     "ok": true,
+     "text": "No urgent deficiency waits on routine work"
+    },
+    {
+     "ok": true,
+     "text": "All 5 citations point at real records"
+    }
+   ],
+   "corrected": []
+  },
+  "B-16-080_4RQ_Boston_routine_2021-11-23.pdf": {
+   "report": "B-16-080_4RQ_Boston_routine_2021-11-23.pdf",
+   "source": "grok",
+   "model": "grok-4.3",
+   "ranAt": "2026-12-05T17:09:18.594Z",
+   "seconds": 14.5,
+   "summary": "Split four open deficiencies into two work orders: the three ASAP substructure items together on the on-call contractor because they are the same type of urgent concrete repair; the scheduled diaphragm bolt item alone on an advertised contract because it is non-urgent structural steel work.",
+   "plans": [
+    {
+     "title": "Pier cap and abutment concrete repairs",
+     "finding_ids": [
+      "B-16-080-4RQ-20211123-05",
+      "B-16-080-4RQ-20211123-06",
+      "B-16-080-4RQ-20211123-07"
+     ],
+     "route": "on_call_contractor",
+     "assignee": "D6-CONTRACTOR",
+     "why_together": "All three are severe substructure defects with the same ASAP urgency and similar December 2021 deadlines; the on-call contractor can perform the structural concrete work in one mobilization.",
+     "why_separate": "These ASAP substructure repairs must be started immediately and cannot be delayed until a non-urgent steel item is packaged.",
+     "reasons": [
+      {
+       "text": "Three substructure deficiencies require ASAP action on structural concrete",
+       "source": "finding:B-16-080-4RQ-20211123-05"
+      },
+      {
+       "text": "Structural and substructure work with ASAP urgency goes to on-call contractor",
+       "source": "rule:crew-limits"
+      },
+      {
+       "text": "Engineering judgment to keep urgent items from waiting on routine work",
+       "source": "judgment"
+      }
+     ],
+     "interim_action": "Install temporary shoring or lane restrictions under the affected spans until repairs begin."
+    },
+    {
+     "title": "Diaphragm connection bolt replacement",
+     "finding_ids": [
+      "B-16-080-4RQ-20211123-04"
+     ],
+     "route": "advertised_contract",
+     "assignee": null,
+     "why_together": "Single non-urgent structural steel deficiency.",
+     "why_separate": "Schedule urgency and steel repair nature require an advertised contract rather than the on-call contractor used for the ASAP substructure work.",
+     "reasons": [
+      {
+       "text": "Diaphragm connections with rusted-through bolts are structural steel",
+       "source": "finding:B-16-080-4RQ-20211123-04"
+      },
+      {
+       "text": "Non-ASAP structural steel work goes to advertised contract",
+       "source": "rule:crew-limits"
+      },
+      {
+       "text": "Engineering judgment to separate routine steel item from urgent concrete repairs",
+       "source": "judgment"
+      }
+     ],
+     "interim_action": null
+    }
+   ],
+   "checks": [
+    {
+     "ok": true,
+     "text": "Each of the 4 open deficiencies is in exactly one work order"
+    },
+    {
+     "ok": true,
+     "text": "Every assignee is a District 6 crew or contractor in the crew calendar"
+    },
+    {
+     "ok": true,
+     "text": "Crew work orders hold only work in the crews’ CAN_DO list"
+    },
+    {
+     "ok": true,
+     "text": "No urgent deficiency waits on routine work"
+    },
+    {
+     "ok": true,
+     "text": "All 6 citations point at real records"
+    }
+   ],
+   "corrected": []
+  },
+  "B-16-129_4VM_Boston_routine_2020-04-18.pdf": {
+   "report": "B-16-129_4VM_Boston_routine_2020-04-18.pdf",
+   "source": "grok",
+   "model": "grok-4.3",
+   "ranAt": "2026-12-05T17:09:22.594Z",
+   "seconds": 14.6,
+   "summary": "Two work orders: the two ASAP structural steel deficiencies go together to the on-call contractor; the scheduled substructure spall goes separately to an advertised contract because it needs a different route and is not urgent.",
+   "plans": [
+    {
+     "title": "Diaphragm and beam flange steel repairs",
+     "finding_ids": [
+      "B-16-129-4VM-20200418-02",
+      "B-16-129-4VM-20200418-03"
+     ],
+     "route": "on_call_contractor",
+     "assignee": "D6-CONTRACTOR",
+     "why_together": "Both are severe structural steel defects on the superstructure that need the same contractor and the same urgent timing.",
+     "why_separate": "The substructure spall is not urgent and must use a different contract route.",
+     "reasons": [
+      {
+       "text": "Both defects are severe structural steel issues requiring contract repair",
+       "source": "rule:crew-limits"
+      },
+      {
+       "text": "Both have ASAP urgency",
+       "source": "finding:B-16-129-4VM-20200418-02"
+      },
+      {
+       "text": "Both have ASAP urgency",
+       "source": "finding:B-16-129-4VM-20200418-03"
+      }
+     ],
+     "interim_action": null
+    },
+    {
+     "title": "Abutment seat spall repair",
+     "finding_ids": [
+      "B-16-129-4VM-20200418-05"
+     ],
+     "route": "advertised_contract",
+     "assignee": null,
+     "why_together": "Single deficiency that requires advertised contract work.",
+     "why_separate": "Not urgent and needs a different contract route than the steel repairs.",
+     "reasons": [
+      {
+       "text": "Substructure work that is not urgent goes to advertised contract",
+       "source": "rule:crew-limits"
+      },
+      {
+       "text": "Only Schedule urgency",
+       "source": "finding:B-16-129-4VM-20200418-05"
+      }
+     ],
+     "interim_action": null
+    }
+   ],
+   "checks": [
+    {
+     "ok": true,
+     "text": "Each of the 3 open deficiencies is in exactly one work order"
+    },
+    {
+     "ok": true,
+     "text": "Every assignee is a District 6 crew or contractor in the crew calendar"
+    },
+    {
+     "ok": true,
+     "text": "Crew work orders hold only work in the crews’ CAN_DO list"
+    },
+    {
+     "ok": true,
+     "text": "No urgent deficiency waits on routine work"
+    },
+    {
+     "ok": true,
+     "text": "All 5 citations point at real records"
+    }
+   ],
+   "corrected": []
+  },
+  "B-16-078_4RN_Boston_routine_2021-10-25.pdf": {
+   "report": "B-16-078_4RN_Boston_routine_2021-10-25.pdf",
+   "source": "grok",
+   "model": "grok-4.3",
+   "ranAt": "2026-12-05T17:09:23.330Z",
+   "seconds": 16,
+   "summary": "Split into two work orders: the three ASAP substructure deficiencies go together to the on-call contractor; the scheduled steel painting goes separately to a district crew because it has a crew work type and lower urgency.",
+   "plans": [
+    {
+     "title": "Abutment and pier spall repairs",
+     "finding_ids": [
+      "B-16-078-4RN-20211025-03",
+      "B-16-078-4RN-20211025-04",
+      "B-16-078-4RN-20211025-05"
+     ],
+     "route": "on_call_contractor",
+     "assignee": "D6-CONTRACTOR",
+     "why_together": "All three are severe substructure defects with ASAP urgency that require structural repair.",
+     "why_separate": "Different assignee and higher urgency than the steel painting work.",
+     "reasons": [
+      {
+       "text": "Substructure spalls with exposed rebar and reduced bearing area need structural repair by on-call contractor when ASAP.",
+       "source": "rule:crew-limits"
+      },
+      {
+       "text": "Three substructure deficiencies share same urgency and repair type.",
+       "source": "judgment"
+      }
+     ],
+     "interim_action": "Monitor bearings and restrict loads if movement is observed."
+    },
+    {
+     "title": "Fascia beam spot painting",
+     "finding_ids": [
+      "B-16-078-4RN-20211025-02"
+     ],
+     "route": "district_crew",
+     "assignee": "D6-BRG1",
+     "why_together": "Single deficiency with assigned crew work type.",
+     "why_separate": "Lower urgency (Schedule) and can be performed by district crew rather than contractor.",
+     "reasons": [
+      {
+       "text": "Paint failure on steel has crew work type and Schedule urgency.",
+       "source": "finding:B-16-078-4RN-20211025-02"
+      },
+      {
+       "text": "District crews handle spot painting when work type is specified.",
+       "source": "rule:crew-limits"
+      }
+     ],
+     "interim_action": null
+    }
+   ],
+   "checks": [
+    {
+     "ok": true,
+     "text": "Each of the 4 open deficiencies is in exactly one work order"
+    },
+    {
+     "ok": true,
+     "text": "Every assignee is a District 6 crew or contractor in the crew calendar"
+    },
+    {
+     "ok": true,
+     "text": "Crew work orders hold only work in the crews’ CAN_DO list"
+    },
+    {
+     "ok": true,
+     "text": "No urgent deficiency waits on routine work"
+    },
+    {
+     "ok": true,
+     "text": "All 4 citations point at real records"
+    }
+   ],
+   "corrected": []
+  },
+  "B-16-068_3GW_Boston_routine_2021-11-01.pdf": {
+   "report": "B-16-068_3GW_Boston_routine_2021-11-01.pdf",
+   "source": "grok",
+   "model": "grok-4.3",
+   "ranAt": "2026-12-05T17:09:24.621Z",
+   "seconds": 18.2,
+   "summary": "Split into two work orders: deck crack sealing deferred by winter rule to a district crew, and the three structural/substructure items to the on-call contractor because they require contract work under crew-limits.",
+   "plans": [
+    {
+     "title": "Seal deck cracks",
+     "finding_ids": [
+      "B-16-068-3GW-20211101-02"
+     ],
+     "route": "district_crew",
+     "assignee": "D6-BRG1",
+     "why_together": "Single deficiency matching crew capability.",
+     "why_separate": "Winter rule defers this deck work until April and it cannot combine with structural items.",
+     "reasons": [
+      {
+       "text": "Deck map cracking with crew work type for sealing.",
+       "source": "finding:B-16-068-3GW-20211101-02"
+      },
+      {
+       "text": "Winter rule restricts seal deck cracks Dec-Mar.",
+       "source": "rule:winter"
+      },
+      {
+       "text": "District crews handle deck sealing when allowed.",
+       "source": "rule:crew-limits"
+      }
+     ],
+     "interim_action": null
+    },
+    {
+     "title": "Structural steel and substructure repairs",
+     "finding_ids": [
+      "B-16-068-3GW-20211101-04",
+      "B-16-068-3GW-20211101-05",
+      "B-16-068-3GW-20211101-06"
+     ],
+     "route": "on_call_contractor",
+     "assignee": "D6-CONTRACTOR",
+     "why_together": "All three are structural steel and substructure repairs that the same contractor can address in one mobilization.",
+     "why_separate": "Requires on-call contractor per crew-limits; cannot merge with the deferred deck item.",
+     "reasons": [
+      {
+       "text": "Section loss on steel flanges needs structural repair.",
+       "source": "finding:B-16-068-3GW-20211101-04"
+      },
+      {
+       "text": "Spalled seat and wingwall issues are structural/substructure.",
+       "source": "finding:B-16-068-3GW-20211101-05"
+      },
+      {
+       "text": "Wingwall rotation is substructure work.",
+       "source": "finding:B-16-068-3GW-20211101-06"
+      },
+      {
+       "text": "District crews cannot perform structural steel or bearing-area repairs.",
+       "source": "rule:crew-limits"
+      }
+     ],
+     "interim_action": null
+    }
+   ],
+   "checks": [
+    {
+     "ok": true,
+     "text": "Each of the 4 open deficiencies is in exactly one work order"
+    },
+    {
+     "ok": true,
+     "text": "Every assignee is a District 6 crew or contractor in the crew calendar"
+    },
+    {
+     "ok": true,
+     "text": "Crew work orders hold only work in the crews’ CAN_DO list"
+    },
+    {
+     "ok": true,
+     "text": "No urgent deficiency waits on routine work"
+    },
+    {
+     "ok": true,
+     "text": "All 7 citations point at real records"
+    }
+   ],
+   "corrected": []
+  },
+  "B-16-044_4TE_Boston_routine_2021-11-06.pdf": {
+   "report": "B-16-044_4TE_Boston_routine_2021-11-06.pdf",
+   "source": "grok",
+   "model": "grok-4.3",
+   "ranAt": "2026-12-05T17:09:30.537Z",
+   "seconds": 25,
+   "summary": "Split into four work orders because substructure items are ASAP and must go to on-call contractor, deck work is restricted by winter rule so needs advertised contract, and the two structural steel items are non-urgent so each needs its own advertised contract.",
+   "plans": [
+    {
+     "title": "Abutment and wingwall repairs",
+     "finding_ids": [
+      "B-16-044-4TE-20211106-02",
+      "B-16-044-4TE-20211106-03",
+      "B-16-044-4TE-20211106-04"
+     ],
+     "route": "on_call_contractor",
+     "assignee": "D6-CONTRACTOR",
+     "why_together": "All three are severe ASAP substructure defects that the on-call contractor can address in one mobilization.",
+     "why_separate": "ASAP urgency and substructure type require on-call contractor rather than advertised contract or district crew.",
+     "reasons": [
+      {
+       "text": "Three ASAP severe substructure defects",
+       "source": "finding:B-16-044-4TE-20211106-02"
+      },
+      {
+       "text": "Three ASAP severe substructure defects",
+       "source": "finding:B-16-044-4TE-20211106-03"
+      },
+      {
+       "text": "Three ASAP severe substructure defects",
+       "source": "finding:B-16-044-4TE-20211106-04"
+      },
+      {
+       "text": "Substructure work ASAP goes to on-call contractor",
+       "source": "rule:crew-limits"
+      }
+     ],
+     "interim_action": "Monitor for settlement or movement; restrict traffic if movement detected."
+    },
+    {
+     "title": "Deck repairs",
+     "finding_ids": [
+      "B-16-044-4TE-20211106-05"
+     ],
+     "route": "advertised_contract",
+     "assignee": null,
+     "why_together": "Single deck repair item.",
+     "why_separate": "Winter rule blocks district crew deck work until April and the item is not structural steel.",
+     "reasons": [
+      {
+       "text": "Deck patching allowed for crews but winter rule applies",
+       "source": "rule:winter"
+      },
+      {
+       "text": "Severe deck delamination needing repair",
+       "source": "finding:B-16-044-4TE-20211106-05"
+      }
+     ],
+     "interim_action": null
+    },
+    {
+     "title": "Bearing replacement",
+     "finding_ids": [
+      "B-16-044-4TE-20211106-06"
+     ],
+     "route": "advertised_contract",
+     "assignee": null,
+     "why_together": "Single bearing replacement item.",
+     "why_separate": "Bearing replacement is structural work not permitted for district crews and not ASAP so cannot use on-call contractor.",
+     "reasons": [
+      {
+       "text": "Bearing replacement explicitly requires contract",
+       "source": "rule:crew-limits"
+      },
+      {
+       "text": "Prioritize urgency, not ASAP",
+       "source": "finding:B-16-044-4TE-20211106-06"
+      }
+     ],
+     "interim_action": null
+    },
+    {
+     "title": "Diaphragm bolt repairs",
+     "finding_ids": [
+      "B-16-044-4TE-20211106-01"
+     ],
+     "route": "advertised_contract",
+     "assignee": null,
+     "why_together": "Single diaphragm connection item.",
+     "why_separate": "Rusted-through bolts are structural steel work that district crews cannot perform and the defect is only Schedule urgency.",
+     "reasons": [
+      {
+       "text": "Structural steel repair not allowed for crews",
+       "source": "rule:crew-limits"
+      },
+      {
+       "text": "Minor Schedule urgency diaphragm bolts",
+       "source": "finding:B-16-044-4TE-20211106-01"
+      }
+     ],
+     "interim_action": null
+    }
+   ],
+   "checks": [
+    {
+     "ok": true,
+     "text": "Each of the 6 open deficiencies is in exactly one work order"
+    },
+    {
+     "ok": true,
+     "text": "Every assignee is a District 6 crew or contractor in the crew calendar"
+    },
+    {
+     "ok": true,
+     "text": "Crew work orders hold only work in the crews’ CAN_DO list"
+    },
+    {
+     "ok": true,
+     "text": "No urgent deficiency waits on routine work"
+    },
+    {
+     "ok": true,
+     "text": "All 10 citations point at real records"
+    }
+   ],
+   "corrected": []
+  }
+ }
+}

@@ -76,7 +76,7 @@ export async function loadPunchList(url = '/data/punchlist.json'): Promise<Punch
 const DAY = 86_400_000
 export const daysBetween = (from: string, to: string) => Math.round((Date.parse(to) - Date.parse(from)) / DAY)
 
-/** What is on record for this finding. Work orders carry no deficiency id, so a match is only "possible". */
+/** Matching work orders for this finding. Work orders carry no deficiency id, so a match is only "possible". */
 export type ActionState = 'none' | 'contract' | 'wo-open' | 'wo-closed'
 
 export function actionState(f: Finding): ActionState {
@@ -86,12 +86,12 @@ export function actionState(f: Finding): ActionState {
 
 export const ACTION_LABEL: Record<ActionState, string> = {
   none: 'No work order since report',
-  contract: 'Needs contract · none on record',
+  contract: 'Needs contract · no matching work order',
   'wo-open': 'Possible work order · open',
   'wo-closed': 'Possible work order · closed',
 }
 
-/** Nothing on record that acts on the finding. */
+/** No matching work order acts on the finding. */
 export const unhandled = (f: Finding) => f.work_orders.length === 0
 
 /** Days past due (negative = days left). */

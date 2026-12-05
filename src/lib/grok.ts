@@ -9,8 +9,14 @@ import { config } from '../config'
 //   function calling and the built-in web_search / x_search tools.
 //   Docs: https://docs.grok.com/developers/tools/overview
 
+let base = ''
+/** For scripts run outside the browser: the dev server's origin, e.g. http://localhost:5173. */
+export function setGrokBase(origin: string) {
+  base = origin.replace(/\/$/, '')
+}
+
 async function post(path: string, body: unknown, signal?: AbortSignal): Promise<Response> {
-  const res = await fetch(`/api/grok${path}`, {
+  const res = await fetch(`${base}/api/grok${path}`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     signal,

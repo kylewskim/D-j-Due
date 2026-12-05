@@ -1,0 +1,135 @@
+/* "View as" menu on the sidebar profile block (components/ViewSwitcher.tsx). */
+
+.me-switch {
+  width: 100%;
+  margin: 0;
+  padding: 6px;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.me-switch:hover,
+.me-switch.open {
+  border-color: var(--border);
+  background: var(--surface);
+}
+
+.me-switch:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+}
+
+.me-switch .nav-label:not(.me-chevron) {
+  flex: 1;
+  min-width: 0;
+}
+
+.me-chevron {
+  flex: none;
+  color: var(--fg-subtle);
+}
+
+.view-menu {
+  position: fixed;
+  z-index: 80;
+  width: 300px;
+  max-height: min(560px, calc(100vh - 80px));
+  padding: 6px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+  animation: view-menu-in 120ms ease-out;
+}
+
+@keyframes view-menu-in {
+  from {
+    transform: translateY(4px);
+    opacity: 0;
+  }
+}
+
+.view-menu-head {
+  margin: 4px 8px 6px;
+  color: var(--fg-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.view-group + .view-group {
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px solid var(--border);
+}
+
+.view-group-title {
+  margin: 6px 8px 2px;
+  color: var(--fg-subtle);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.view-item {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--fg);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.view-item:hover,
+.view-item:focus-visible {
+  outline: none;
+  background: var(--surface-hover);
+}
+
+.view-item.on {
+  background: var(--accent-tint);
+}
+
+.view-item.on svg {
+  color: var(--accent-fg);
+}
+
+.view-item .avatar {
+  width: 28px;
+  height: 28px;
+}
+
+.view-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.view-text strong,
+.view-text small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.view-text strong {
+  font-size: 13px;
+  font-weight: 550;
+}
+
+.view-text small {
+  color: var(--fg-subtle);
+  font-size: 11.5px;
+}

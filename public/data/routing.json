@@ -7170,11 +7170,74 @@
   ]
  },
  "bridges": {
-  "H-05-010": {
+  "B-16-586": {
+   "maintainer": "State Highway Agency (MassDOT)",
+   "owner": "State Highway Agency (MassDOT)",
+   "highway_district": "06",
+   "scour_critical_item_113": "N",
+   "open_closed_posted_item_41": "A"
+  },
+  "B-16-017": {
+   "maintainer": "State Highway Agency (MassDOT)",
+   "owner": "State Highway Agency (MassDOT)",
+   "highway_district": "06",
+   "scour_critical_item_113": "N",
+   "open_closed_posted_item_41": "A"
+  },
+  "B-16-044": {
+   "maintainer": "State Highway Agency (MassDOT)",
+   "owner": "State Highway Agency (MassDOT)",
+   "highway_district": "06",
+   "scour_critical_item_113": "N",
+   "open_closed_posted_item_41": "A"
+  },
+  "B-16-117": {
+   "maintainer": "State Highway Agency (MassDOT)",
+   "owner": "State Highway Agency (MassDOT)",
+   "highway_district": "06",
+   "scour_critical_item_113": "N",
+   "open_closed_posted_item_41": "A"
+  },
+  "B-16-129": {
+   "maintainer": "State Highway Agency (MassDOT)",
+   "owner": "Other State Agencies",
+   "highway_district": "06",
+   "scour_critical_item_113": "N",
+   "open_closed_posted_item_41": "A"
+  },
+  "S-17-011": {
+   "maintainer": "State Highway Agency (MassDOT)",
+   "owner": "State Highway Agency (MassDOT)",
+   "highway_district": "04",
+   "scour_critical_item_113": "N",
+   "open_closed_posted_item_41": "A"
+  },
+  "B-16-078": {
+   "maintainer": "State Highway Agency (MassDOT)",
+   "owner": "State Highway Agency (MassDOT)",
+   "highway_district": "06",
+   "scour_critical_item_113": "N",
+   "open_closed_posted_item_41": "A"
+  },
+  "B-16-081": {
+   "maintainer": "State Highway Agency (MassDOT)",
+   "owner": "State Highway Agency (MassDOT)",
+   "highway_district": "06",
+   "scour_critical_item_113": "N",
+   "open_closed_posted_item_41": "A"
+  },
+  "A-13-001": {
    "maintainer": "State Highway Agency (MassDOT)",
    "owner": "State Highway Agency (MassDOT)",
    "highway_district": "01",
    "scour_critical_item_113": "8",
+   "open_closed_posted_item_41": "A"
+  },
+  "S-17-012": {
+   "maintainer": "State Highway Agency (MassDOT)",
+   "owner": "State Highway Agency (MassDOT)",
+   "highway_district": "04",
+   "scour_critical_item_113": "N",
    "open_closed_posted_item_41": "A"
   },
   "B-16-457": {
@@ -7191,74 +7254,11 @@
    "scour_critical_item_113": "8",
    "open_closed_posted_item_41": "A"
   },
-  "C-01-039": {
-   "maintainer": "State Highway Agency (MassDOT)",
-   "owner": "State Highway Agency (MassDOT)",
-   "highway_district": "06",
-   "scour_critical_item_113": "8",
-   "open_closed_posted_item_41": "R"
-  },
-  "S-17-012": {
-   "maintainer": "State Highway Agency (MassDOT)",
-   "owner": "State Highway Agency (MassDOT)",
-   "highway_district": "04",
-   "scour_critical_item_113": "N",
-   "open_closed_posted_item_41": "A"
-  },
-  "B-16-558": {
-   "maintainer": "Other State Agencies",
-   "owner": "Other State Agencies",
-   "highway_district": "06",
-   "scour_critical_item_113": "N",
-   "open_closed_posted_item_41": "A"
-  },
-  "B-16-034": {
-   "maintainer": "City or Municipal Highway Agency",
-   "owner": "City or Municipal Highway Agency",
-   "highway_district": "06",
-   "scour_critical_item_113": "8",
-   "open_closed_posted_item_41": "A"
-  },
-  "P-10-060": {
-   "maintainer": "City or Municipal Highway Agency",
-   "owner": "City or Municipal Highway Agency",
-   "highway_district": "01",
-   "scour_critical_item_113": "7",
-   "open_closed_posted_item_41": "A"
-  },
-  "W-09-009": {
-   "maintainer": "Town or Township Highway Agency",
-   "owner": "Town or Township Highway Agency",
-   "highway_district": "01",
-   "scour_critical_item_113": "8",
-   "open_closed_posted_item_41": "A"
-  },
-  "A-13-014": {
-   "maintainer": "Town or Township Highway Agency",
-   "owner": "Town or Township Highway Agency",
-   "highway_district": "01",
-   "scour_critical_item_113": "8",
-   "open_closed_posted_item_41": "P"
-  },
-  "B-16-129": {
-   "maintainer": "State Highway Agency (MassDOT)",
-   "owner": "Other State Agencies",
-   "highway_district": "06",
-   "scour_critical_item_113": "N",
-   "open_closed_posted_item_41": "A"
-  },
-  "B-16-017": {
+  "B-16-080": {
    "maintainer": "State Highway Agency (MassDOT)",
    "owner": "State Highway Agency (MassDOT)",
    "highway_district": "06",
    "scour_critical_item_113": "N",
-   "open_closed_posted_item_41": "A"
-  },
-  "B-16-365": {
-   "maintainer": "State Highway Agency (MassDOT)",
-   "owner": "State Highway Agency (MassDOT)",
-   "highway_district": "06",
-   "scour_critical_item_113": "5",
    "open_closed_posted_item_41": "A"
   },
   "B-16-611": {
@@ -7268,21 +7268,119 @@
    "scour_critical_item_113": "N",
    "open_closed_posted_item_41": "A"
   },
-  "B-16-671": {
+  "C-10-003": {
+   "maintainer": "Town or Township Highway Agency",
+   "owner": "Town or Township Highway Agency",
+   "highway_district": "01",
+   "scour_critical_item_113": "4",
+   "open_closed_posted_item_41": "A"
+  },
+  "B-16-097": {
+   "maintainer": "Other State Agencies",
+   "owner": "Other State Agencies",
+   "highway_district": "06",
+   "scour_critical_item_113": "N",
+   "open_closed_posted_item_41": "A"
+  },
+  "N-14-007": {
+   "maintainer": "City or Municipal Highway Agency",
+   "owner": "City or Municipal Highway Agency",
+   "highway_district": "01",
+   "scour_critical_item_113": "8",
+   "open_closed_posted_item_41": "K"
+  },
+  "S-17-036": {
+   "maintainer": "State Highway Agency (MassDOT)",
+   "owner": "State Highway Agency (MassDOT)",
+   "highway_district": "04",
+   "scour_critical_item_113": "N",
+   "open_closed_posted_item_41": "A"
+  },
+  "B-16-596": {
    "maintainer": "State Highway Agency (MassDOT)",
    "owner": "State Highway Agency (MassDOT)",
    "highway_district": "06",
    "scour_critical_item_113": "N",
    "open_closed_posted_item_41": "A"
   },
-  "C-20-004": {
+  "B-16-126": {
+   "maintainer": "State Highway Agency (MassDOT)",
+   "owner": "State Highway Agency (MassDOT)",
+   "highway_district": "06",
+   "scour_critical_item_113": "N",
+   "open_closed_posted_item_41": "A"
+  },
+  "B-16-043": {
+   "maintainer": "State Highway Agency (MassDOT)",
+   "owner": "State Highway Agency (MassDOT)",
+   "highway_district": "06",
+   "scour_critical_item_113": "N",
+   "open_closed_posted_item_41": "A"
+  },
+  "H-05-010": {
+   "maintainer": "State Highway Agency (MassDOT)",
+   "owner": "State Highway Agency (MassDOT)",
+   "highway_district": "01",
+   "scour_critical_item_113": "8",
+   "open_closed_posted_item_41": "A"
+  },
+  "S-03-002": {
    "maintainer": "Town or Township Highway Agency",
    "owner": "Town or Township Highway Agency",
    "highway_district": "01",
-   "scour_critical_item_113": "4",
-   "open_closed_posted_item_41": "E"
+   "scour_critical_item_113": "8",
+   "open_closed_posted_item_41": "A"
   },
-  "B-16-078": {
+  "B-16-181": {
+   "maintainer": "State Highway Agency (MassDOT)",
+   "owner": "State Highway Agency (MassDOT)",
+   "highway_district": "06",
+   "scour_critical_item_113": "N",
+   "open_closed_posted_item_41": "A"
+  },
+  "B-16-562": {
+   "maintainer": "Other State Agencies",
+   "owner": "Other State Agencies",
+   "highway_district": "06",
+   "scour_critical_item_113": "N",
+   "open_closed_posted_item_41": "A"
+  },
+  "B-16-061": {
+   "maintainer": "State Highway Agency (MassDOT)",
+   "owner": "State Highway Agency (MassDOT)",
+   "highway_district": "06",
+   "scour_critical_item_113": "N",
+   "open_closed_posted_item_41": "A"
+  },
+  "W-09-009": {
+   "maintainer": "Town or Township Highway Agency",
+   "owner": "Town or Township Highway Agency",
+   "highway_district": "01",
+   "scour_critical_item_113": "8",
+   "open_closed_posted_item_41": "A"
+  },
+  "S-10-034": {
+   "maintainer": "State Highway Agency (MassDOT)",
+   "owner": "State Highway Agency (MassDOT)",
+   "highway_district": "01",
+   "scour_critical_item_113": "5",
+   "open_closed_posted_item_41": "A"
+  },
+  "B-16-385": {
+   "maintainer": "Other State Agencies",
+   "owner": "Other State Agencies",
+   "highway_district": "06",
+   "scour_critical_item_113": "N",
+   "open_closed_posted_item_41": "A"
+  },
+  "C-01-031": {
+   "maintainer": "State Highway Agency (MassDOT)",
+   "owner": "State Highway Agency (MassDOT)",
+   "highway_district": "06",
+   "scour_critical_item_113": "N",
+   "open_closed_posted_item_41": "P"
+  },
+  "B-16-671": {
    "maintainer": "State Highway Agency (MassDOT)",
    "owner": "State Highway Agency (MassDOT)",
    "highway_district": "06",
@@ -7296,11 +7394,46 @@
    "scour_critical_item_113": "N",
    "open_closed_posted_item_41": "A"
   },
-  "C-18-036": {
+  "B-16-558": {
+   "maintainer": "Other State Agencies",
+   "owner": "Other State Agencies",
+   "highway_district": "06",
+   "scour_critical_item_113": "N",
+   "open_closed_posted_item_41": "A"
+  },
+  "N-08-005": {
    "maintainer": "Town or Township Highway Agency",
    "owner": "Town or Township Highway Agency",
    "highway_district": "01",
    "scour_critical_item_113": "4",
+   "open_closed_posted_item_41": "P"
+  },
+  "S-17-019": {
+   "maintainer": "State Highway Agency (MassDOT)",
+   "owner": "State Highway Agency (MassDOT)",
+   "highway_district": "04",
+   "scour_critical_item_113": "N",
+   "open_closed_posted_item_41": "A"
+  },
+  "C-20-004": {
+   "maintainer": "Town or Township Highway Agency",
+   "owner": "Town or Township Highway Agency",
+   "highway_district": "01",
+   "scour_critical_item_113": "4",
+   "open_closed_posted_item_41": "E"
+  },
+  "N-05-009": {
+   "maintainer": "State Highway Agency (MassDOT)",
+   "owner": "State Highway Agency (MassDOT)",
+   "highway_district": "01",
+   "scour_critical_item_113": "5",
+   "open_closed_posted_item_41": "A"
+  },
+  "P-10-060": {
+   "maintainer": "City or Municipal Highway Agency",
+   "owner": "City or Municipal Highway Agency",
+   "highway_district": "01",
+   "scour_critical_item_113": "7",
    "open_closed_posted_item_41": "A"
   },
   "P-10-065": {
@@ -7310,40 +7443,61 @@
    "scour_critical_item_113": "4",
    "open_closed_posted_item_41": "A"
   },
-  "C-01-031": {
-   "maintainer": "State Highway Agency (MassDOT)",
-   "owner": "State Highway Agency (MassDOT)",
-   "highway_district": "06",
-   "scour_critical_item_113": "N",
+  "A-13-014": {
+   "maintainer": "Town or Township Highway Agency",
+   "owner": "Town or Township Highway Agency",
+   "highway_district": "01",
+   "scour_critical_item_113": "8",
    "open_closed_posted_item_41": "P"
   },
-  "B-16-126": {
+  "S-17-009": {
+   "maintainer": "State Highway Agency (MassDOT)",
+   "owner": "State Highway Agency (MassDOT)",
+   "highway_district": "04",
+   "scour_critical_item_113": "N",
+   "open_closed_posted_item_41": "A"
+  },
+  "B-16-590": {
    "maintainer": "State Highway Agency (MassDOT)",
    "owner": "State Highway Agency (MassDOT)",
    "highway_district": "06",
    "scour_critical_item_113": "N",
    "open_closed_posted_item_41": "A"
   },
-  "A-13-001": {
+  "B-16-177": {
+   "maintainer": "State Highway Agency (MassDOT)",
+   "owner": "State Highway Agency (MassDOT)",
+   "highway_district": "06",
+   "scour_critical_item_113": "7",
+   "open_closed_posted_item_41": "A"
+  },
+  "B-16-649": {
+   "maintainer": "State Highway Agency (MassDOT)",
+   "owner": "State Highway Agency (MassDOT)",
+   "highway_district": "06",
+   "scour_critical_item_113": "N",
+   "open_closed_posted_item_41": "A"
+  },
+  "B-28-004": {
    "maintainer": "State Highway Agency (MassDOT)",
    "owner": "State Highway Agency (MassDOT)",
    "highway_district": "01",
-   "scour_critical_item_113": "8",
-   "open_closed_posted_item_41": "A"
+   "scour_critical_item_113": "4",
+   "open_closed_posted_item_41": "P"
   },
-  "B-16-061": {
+  "S-26-015": {
    "maintainer": "State Highway Agency (MassDOT)",
    "owner": "State Highway Agency (MassDOT)",
-   "highway_district": "06",
+   "highway_district": "01",
    "scour_critical_item_113": "N",
    "open_closed_posted_item_41": "A"
   },
-  "B-16-052": {
-   "maintainer": "State Highway Agency (MassDOT)",
-   "owner": "State Highway Agency (MassDOT)",
-   "highway_district": "06",
-   "scour_critical_item_113": "N",
-   "open_closed_posted_item_41": "A"
+  "C-15-003": {
+   "maintainer": "Town or Township Highway Agency",
+   "owner": "Town or Township Highway Agency",
+   "highway_district": "01",
+   "scour_critical_item_113": "4",
+   "open_closed_posted_item_41": "P"
   },
   "B-16-016": {
    "maintainer": "City or Municipal Highway Agency",
@@ -7359,76 +7513,6 @@
    "scour_critical_item_113": "N",
    "open_closed_posted_item_41": "A"
   },
-  "S-17-019": {
-   "maintainer": "State Highway Agency (MassDOT)",
-   "owner": "State Highway Agency (MassDOT)",
-   "highway_district": "04",
-   "scour_critical_item_113": "N",
-   "open_closed_posted_item_41": "A"
-  },
-  "B-16-596": {
-   "maintainer": "State Highway Agency (MassDOT)",
-   "owner": "State Highway Agency (MassDOT)",
-   "highway_district": "06",
-   "scour_critical_item_113": "N",
-   "open_closed_posted_item_41": "A"
-  },
-  "B-16-649": {
-   "maintainer": "State Highway Agency (MassDOT)",
-   "owner": "State Highway Agency (MassDOT)",
-   "highway_district": "06",
-   "scour_critical_item_113": "N",
-   "open_closed_posted_item_41": "A"
-  },
-  "B-16-097": {
-   "maintainer": "Other State Agencies",
-   "owner": "Other State Agencies",
-   "highway_district": "06",
-   "scour_critical_item_113": "N",
-   "open_closed_posted_item_41": "A"
-  },
-  "S-03-002": {
-   "maintainer": "Town or Township Highway Agency",
-   "owner": "Town or Township Highway Agency",
-   "highway_district": "01",
-   "scour_critical_item_113": "8",
-   "open_closed_posted_item_41": "A"
-  },
-  "W-22-007": {
-   "maintainer": "State Highway Agency (MassDOT)",
-   "owner": "State Highway Agency (MassDOT)",
-   "highway_district": "01",
-   "scour_critical_item_113": "8",
-   "open_closed_posted_item_41": "A"
-  },
-  "C-15-003": {
-   "maintainer": "Town or Township Highway Agency",
-   "owner": "Town or Township Highway Agency",
-   "highway_district": "01",
-   "scour_critical_item_113": "4",
-   "open_closed_posted_item_41": "P"
-  },
-  "N-05-009": {
-   "maintainer": "State Highway Agency (MassDOT)",
-   "owner": "State Highway Agency (MassDOT)",
-   "highway_district": "01",
-   "scour_critical_item_113": "5",
-   "open_closed_posted_item_41": "A"
-  },
-  "S-17-036": {
-   "maintainer": "State Highway Agency (MassDOT)",
-   "owner": "State Highway Agency (MassDOT)",
-   "highway_district": "04",
-   "scour_critical_item_113": "N",
-   "open_closed_posted_item_41": "A"
-  },
-  "B-16-590": {
-   "maintainer": "State Highway Agency (MassDOT)",
-   "owner": "State Highway Agency (MassDOT)",
-   "highway_district": "06",
-   "scour_critical_item_113": "N",
-   "open_closed_posted_item_41": "A"
-  },
   "A-13-027": {
    "maintainer": "Town or Township Highway Agency",
    "owner": "Town or Township Highway Agency",
@@ -7436,100 +7520,23 @@
    "scour_critical_item_113": "8",
    "open_closed_posted_item_41": "A"
   },
-  "B-16-562": {
-   "maintainer": "Other State Agencies",
-   "owner": "Other State Agencies",
-   "highway_district": "06",
-   "scour_critical_item_113": "N",
-   "open_closed_posted_item_41": "A"
-  },
-  "B-16-586": {
-   "maintainer": "State Highway Agency (MassDOT)",
-   "owner": "State Highway Agency (MassDOT)",
-   "highway_district": "06",
-   "scour_critical_item_113": "N",
-   "open_closed_posted_item_41": "A"
-  },
-  "C-10-003": {
-   "maintainer": "Town or Township Highway Agency",
-   "owner": "Town or Township Highway Agency",
-   "highway_district": "01",
-   "scour_critical_item_113": "4",
-   "open_closed_posted_item_41": "A"
-  },
-  "S-17-039": {
-   "maintainer": "State Highway Agency (MassDOT)",
-   "owner": "State Highway Agency (MassDOT)",
-   "highway_district": "04",
-   "scour_critical_item_113": "N",
-   "open_closed_posted_item_41": "D"
-  },
-  "B-16-080": {
-   "maintainer": "State Highway Agency (MassDOT)",
-   "owner": "State Highway Agency (MassDOT)",
-   "highway_district": "06",
-   "scour_critical_item_113": "N",
-   "open_closed_posted_item_41": "A"
-  },
-  "B-16-044": {
-   "maintainer": "State Highway Agency (MassDOT)",
-   "owner": "State Highway Agency (MassDOT)",
-   "highway_district": "06",
-   "scour_critical_item_113": "N",
-   "open_closed_posted_item_41": "A"
-  },
-  "S-17-011": {
-   "maintainer": "State Highway Agency (MassDOT)",
-   "owner": "State Highway Agency (MassDOT)",
-   "highway_district": "04",
-   "scour_critical_item_113": "N",
-   "open_closed_posted_item_41": "A"
-  },
-  "S-26-015": {
-   "maintainer": "State Highway Agency (MassDOT)",
-   "owner": "State Highway Agency (MassDOT)",
-   "highway_district": "01",
-   "scour_critical_item_113": "N",
-   "open_closed_posted_item_41": "A"
-  },
-  "S-17-009": {
-   "maintainer": "State Highway Agency (MassDOT)",
-   "owner": "State Highway Agency (MassDOT)",
-   "highway_district": "04",
-   "scour_critical_item_113": "N",
-   "open_closed_posted_item_41": "A"
-  },
-  "N-14-007": {
+  "B-16-034": {
    "maintainer": "City or Municipal Highway Agency",
    "owner": "City or Municipal Highway Agency",
-   "highway_district": "01",
+   "highway_district": "06",
    "scour_critical_item_113": "8",
-   "open_closed_posted_item_41": "K"
+   "open_closed_posted_item_41": "A"
   },
-  "B-16-081": {
+  "B-16-365": {
    "maintainer": "State Highway Agency (MassDOT)",
    "owner": "State Highway Agency (MassDOT)",
    "highway_district": "06",
-   "scour_critical_item_113": "N",
+   "scour_critical_item_113": "5",
    "open_closed_posted_item_41": "A"
   },
   "B-16-095": {
    "maintainer": "Other State Agencies",
    "owner": "Other State Agencies",
-   "highway_district": "06",
-   "scour_critical_item_113": "N",
-   "open_closed_posted_item_41": "A"
-  },
-  "B-16-117": {
-   "maintainer": "State Highway Agency (MassDOT)",
-   "owner": "State Highway Agency (MassDOT)",
-   "highway_district": "06",
-   "scour_critical_item_113": "N",
-   "open_closed_posted_item_41": "A"
-  },
-  "B-16-181": {
-   "maintainer": "State Highway Agency (MassDOT)",
-   "owner": "State Highway Agency (MassDOT)",
    "highway_district": "06",
    "scour_critical_item_113": "N",
    "open_closed_posted_item_41": "A"
@@ -7541,41 +7548,6 @@
    "scour_critical_item_113": "N",
    "open_closed_posted_item_41": "A"
   },
-  "B-28-004": {
-   "maintainer": "State Highway Agency (MassDOT)",
-   "owner": "State Highway Agency (MassDOT)",
-   "highway_district": "01",
-   "scour_critical_item_113": "4",
-   "open_closed_posted_item_41": "P"
-  },
-  "N-08-005": {
-   "maintainer": "Town or Township Highway Agency",
-   "owner": "Town or Township Highway Agency",
-   "highway_district": "01",
-   "scour_critical_item_113": "4",
-   "open_closed_posted_item_41": "P"
-  },
-  "B-16-385": {
-   "maintainer": "Other State Agencies",
-   "owner": "Other State Agencies",
-   "highway_district": "06",
-   "scour_critical_item_113": "N",
-   "open_closed_posted_item_41": "A"
-  },
-  "B-16-043": {
-   "maintainer": "State Highway Agency (MassDOT)",
-   "owner": "State Highway Agency (MassDOT)",
-   "highway_district": "06",
-   "scour_critical_item_113": "N",
-   "open_closed_posted_item_41": "A"
-  },
-  "S-10-034": {
-   "maintainer": "State Highway Agency (MassDOT)",
-   "owner": "State Highway Agency (MassDOT)",
-   "highway_district": "01",
-   "scour_critical_item_113": "5",
-   "open_closed_posted_item_41": "A"
-  },
   "B-16-068": {
    "maintainer": "State Highway Agency (MassDOT)",
    "owner": "State Highway Agency (MassDOT)",
@@ -7583,19 +7555,47 @@
    "scour_critical_item_113": "N",
    "open_closed_posted_item_41": "A"
   },
-  "B-16-177": {
+  "C-01-039": {
    "maintainer": "State Highway Agency (MassDOT)",
    "owner": "State Highway Agency (MassDOT)",
    "highway_district": "06",
-   "scour_critical_item_113": "7",
+   "scour_critical_item_113": "8",
+   "open_closed_posted_item_41": "R"
+  },
+  "C-18-036": {
+   "maintainer": "Town or Township Highway Agency",
+   "owner": "Town or Township Highway Agency",
+   "highway_district": "01",
+   "scour_critical_item_113": "4",
    "open_closed_posted_item_41": "A"
+  },
+  "B-16-052": {
+   "maintainer": "State Highway Agency (MassDOT)",
+   "owner": "State Highway Agency (MassDOT)",
+   "highway_district": "06",
+   "scour_critical_item_113": "N",
+   "open_closed_posted_item_41": "A"
+  },
+  "W-22-007": {
+   "maintainer": "State Highway Agency (MassDOT)",
+   "owner": "State Highway Agency (MassDOT)",
+   "highway_district": "01",
+   "scour_critical_item_113": "8",
+   "open_closed_posted_item_41": "A"
+  },
+  "S-17-039": {
+   "maintainer": "State Highway Agency (MassDOT)",
+   "owner": "State Highway Agency (MassDOT)",
+   "highway_district": "04",
+   "scour_critical_item_113": "N",
+   "open_closed_posted_item_41": "D"
   }
  },
  "rules": [
   {
    "id": "urgency-codes",
-   "source": "MassDOT Bridge Inspection Handbook 4.6.4",
-   "text": "P = Prioritize: shall be prioritized by District Bridge Engineer or the Responsible Party (if not a State bridge) and repairs should be made when funds and/or manpower available. A = As soon as possible: action/repair should be initiated by District Bridge Engineer or the Responsible Party (if not a State bridge) upon receipt of the Inspection Report. I = Immediate corrective action; only for C-S and C-H deficiencies."
+   "source": "MassDOT inspection report form, deficiency key (handbook 4.6.4)",
+   "text": "P = Prioritize: shall be prioritized by District Maintenance Engineer or the Responsible Party (if not a State owned bridge) and repairs made when funds and/or manpower is available. A = ASAP: action/repair should be initiated by District Maintenance Engineer or the Responsible Party (if not a State owned bridge) upon receipt of the Inspection Report. I = Immediate corrective action; only for C-S and C-H deficiencies. (The 2015 handbook names the District Bridge Engineer; the report forms in use name the District Maintenance Engineer.)"
   },
   {
    "id": "severity-codes",
@@ -7605,7 +7605,7 @@
   {
    "id": "corrective-action",
    "source": "MassDOT Bridge Inspection Handbook 4.7",
-   "text": "All reports shall be given to the DBIE who after review of the report shall forward it to the District Bridge Engineer (DBE) for corrective action. For critical deficiencies the site shall not be left unattended until the custodial owners are responding with safety precautions."
+   "text": "All reports shall be given to the DBIE who after review of the report shall forward it to the district for corrective action (the handbook names the District Bridge Engineer; the report forms in use name the District Maintenance Engineer). For critical deficiencies the site shall not be left unattended until the custodial owners are responding with safety precautions."
   },
   {
    "id": "municipal-bridges",

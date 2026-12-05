@@ -1,0 +1,57 @@
+/* Draggable divider between the list and detail panes (components/Splitter.tsx). */
+
+.body.split {
+  /* Columns are set inline: list | divider (0 wide) | detail. */
+  position: relative;
+}
+
+.splitter {
+  position: relative;
+  z-index: 4;
+  width: 0;
+  outline: none;
+}
+
+/* Wide, invisible grab area centred on the pane border. */
+.splitter::before {
+  position: absolute;
+  inset: 0 -6px;
+  content: '';
+  cursor: col-resize;
+}
+
+/* The visible line: shown on hover, focus and while dragging. */
+.splitter::after {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -1.5px;
+  width: 3px;
+  background: transparent;
+  content: '';
+  pointer-events: none;
+  transition: background 120ms;
+}
+
+.splitter:hover::after,
+.splitter:focus-visible::after,
+.splitter.dragging::after {
+  background: var(--accent);
+}
+
+/* While dragging: no text selection, resize cursor everywhere, no grid animation lag. */
+html.resizing,
+html.resizing * {
+  cursor: col-resize !important;
+  user-select: none !important;
+}
+
+@media (max-width: 900px) {
+  .body.split {
+    grid-template-columns: 1fr !important;
+  }
+
+  .splitter {
+    display: none;
+  }
+}
