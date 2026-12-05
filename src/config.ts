@@ -33,4 +33,7 @@ export const config = {
   grokModel: 'grok-4.7',
   // grokFastModel: faster model with strong tool calling. Use it for bulk extraction and drafts.
   grokFastModel: 'grok-4.3',
+  // Model for the routing agent (many tool calls, then one JSON answer). In our tests grok-4.3 answered
+  // in 8-15 s; grok-4.7 took over 80 s, too slow for an engineer waiting on a screen.
+  routingModel: 'grok-4.3',
 }

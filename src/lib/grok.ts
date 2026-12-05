@@ -272,7 +272,12 @@ export interface AgentStep {
 export async function runAgent<T = unknown>(
   input: string | InputItem[],
   tools: AgentTool[],
-  opts: RespondOptions & { maxTurns?: number; onStep?: (step: AgentStep) => void } = {},
+  opts: RespondOptions & {
+    maxTurns?: number
+    onStep?: (step: AgentStep) => void
+    /** Tool choice for the first turn only, e.g. 'required' so Grok looks things up before answering. */
+    firstTurnToolChoice?: ToolChoice
+  } = {},
 ): Promise<GrokResult<T> & { steps: AgentStep[] }> {
   const byName = new Map(tools.map((t) => [t.name, t]))
   const toolDefs: Tool[] = [
@@ -283,7 +288,8 @@ export async function runAgent<T = unknown>(
   const steps: AgentStep[] = []
 
   for (let turn = 0; turn < (opts.maxTurns ?? 8); turn++) {
-    const result = await respond<T>(items, { ...opts, tools: toolDefs })
+    const toolChoice = turn === 0 && opts.firstTurnToolChoice ? opts.firstTurnToolChoice : opts.toolChoice
+    const result = await respond<T>(items, { ...opts, tools: toolDefs, toolChoice })
     if (!result.calls.length) return { ...result, steps }
 
     const outputs: FunctionCallOutput[] = []

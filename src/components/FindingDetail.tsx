@@ -10,6 +10,7 @@ import {
   reportUrl,
   unhandled,
 } from '../lib/punchlist'
+import { RoutePanel } from './RoutePanel'
 
 interface Event {
   date: string
@@ -124,6 +125,8 @@ export function FindingDetail({ f, asOf }: { f: Finding; asOf: string }) {
           </p>
         )}
       </section>
+
+      <RoutePanel f={f} />
 
       <section>
         <h3>Bridge</h3>

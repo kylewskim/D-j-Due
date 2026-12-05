@@ -673,3 +673,183 @@ body,
     flex-wrap: wrap;
   }
 }
+
+/* Routing agent panel */
+
+.route {
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+.route h4 {
+  margin: 12px 0 4px;
+  font-size: 13px;
+}
+
+.rec-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.route-pill {
+  padding: 2px 9px;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.r-district_crew {
+  background: #1d4ed8;
+}
+
+.r-on_call_contractor {
+  background: #7c3aed;
+}
+
+.r-advertised_contract {
+  background: #b45309;
+}
+
+.r-municipality {
+  background: #0f766e;
+}
+
+.conf {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.headline {
+  margin: 8px 0 !important;
+  font-weight: 600;
+}
+
+.route .facts small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.route .ok {
+  color: #15803d;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.route .late {
+  color: var(--late);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.interim {
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: #fff7ed;
+}
+
+.reasons {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13px;
+}
+
+.reasons li {
+  margin-bottom: 4px;
+}
+
+.reasons cite {
+  margin-left: 4px;
+  padding: 0 5px;
+  border-radius: 4px;
+  background: #e5e7eb;
+  color: #374151;
+  font-size: 11px;
+  font-style: normal;
+  white-space: nowrap;
+}
+
+.decide {
+  margin-top: 10px !important;
+  padding: 8px 10px;
+  border-left: 3px solid #111827;
+  background: var(--bg);
+}
+
+.steps {
+  margin-top: 10px;
+  font-size: 12px;
+}
+
+.steps summary {
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.steps ol {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  color: var(--muted);
+}
+
+.route-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.route-actions button {
+  padding: 7px 14px;
+  border: 1px solid #111827;
+  border-radius: 6px;
+  background: var(--bg);
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.route-actions button.primary {
+  background: #111827;
+  color: #fff;
+}
+
+.route-actions button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.error.inline {
+  margin: 10px 0 0;
+}
+
+.reasons cite.judgment {
+  background: #fef3c7;
+  color: #854d0e;
+}
+
+.checks {
+  margin: 0;
+  padding: 0;
+  font-size: 12px;
+  list-style: none;
+}
+
+.checks .ok {
+  color: #15803d;
+}
+
+.checks .bad {
+  color: var(--late);
+  font-weight: 600;
+}
+
+.checks .fixed {
+  color: #92400e;
+}
